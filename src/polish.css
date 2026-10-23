@@ -1,0 +1,140 @@
+/* 2026-10-14: journal map, restart confirmation and touch layout. */
+.save-summary { color: var(--jade); font-size: 12px; line-height: 1.7; max-width: 440px; }
+.restart-dialog { width: min(520px, 92vw); padding: 28px; background: #112730; color: var(--paper); border: 1px solid var(--gold); border-radius: 8px; }
+.restart-dialog::backdrop { background: #04121bdd; }
+.restart-dialog h2 { font-family: "KaiTi", serif; font-size: 28px; font-weight: 400; }
+.restart-dialog p { line-height: 1.8; }
+.restart-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.restart-actions button { flex: 1; }
+.journal-panel { display: flex; flex-direction: column; }
+.journal-panel > .eyebrow, .journal-heading, .journal-tabs, #close-journal { flex-shrink: 0; }
+.journal-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#clues-page, #map-page, #controls-page { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 6px; }
+#close-journal { align-self: flex-start; margin-top: 16px; }
+.journal-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.journal-tabs .quiet[aria-selected="true"] { border-color: var(--gold); background: #d6b47522; color: var(--gold); }
+.journal-tabs .quiet { padding: 8px 12px; border-radius: 4px; }
+#quest-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; background: transparent; color: var(--paper); padding: 0 2px; font: inherit; cursor: pointer; }
+#quest-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.map-legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: 11px; color: var(--muted); margin: 12px 0; }
+.map-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; list-style: none; padding: 0; }
+.map-room { display: grid; grid-template-columns: 20px 1fr; gap: 5px 8px; padding: 12px; border: 1px solid #758b8544; border-radius: 5px; background: #081e2666; }
+.map-room strong { font-size: 13px; font-weight: 500; }
+.map-symbol { grid-row: span 2; color: var(--muted); }
+.map-status { font-size: 11px; color: var(--muted); }
+.map-room.current { border-color: var(--gold); background: #d6b47514; }
+.map-room.current .map-symbol, .map-room.current strong { color: var(--gold); }
+.map-room.complete .map-status { color: var(--jade); }
+.map-note { font-size: 12px; color: var(--muted); }
+.map-objective { padding: 12px; border-left: 2px solid var(--gold); background: #dfba7710; }
+.pipe-direction { min-width: 0; padding: 8px 14px; font-size: 12px; }
+button.held, .practice-touch button.held { background: #b09a60; color: #10232c; }
+.practice-touch { display: none; max-width: 800px; margin: 12px auto 30px; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.practice-touch button { min-width: 48px; min-height: 48px; padding: 10px 12px; border-radius: 6px; border: 1px solid #c8b17c88; background: #142e38; user-select: none; touch-action: none; }
+nav button[aria-pressed="true"] { border-color: var(--jade); background: #304c47; }
+@media (pointer: coarse) {
+  .practice-touch { display: flex; }
+  #touch-controls { bottom: 3%; gap: 10px; }
+  #touch-controls > div { flex-wrap: wrap; gap: 5px; align-content: flex-end; }
+  #touch-controls > div:first-child { flex-wrap: nowrap; align-self: flex-end; }
+  #touch-controls > div:last-child { max-width: 300px; justify-content: flex-end; }
+  #touch-controls button { width: 48px; height: 42px; font-size: 12px; background: #09202de0; }
+  #touch-controls button[data-action="reset"] { width: 72px; }
+  #controls-hint { display: none; }
+}
+@media (max-width: 800px) {
+  .hud-actions button:first-child kbd { display: none; }
+}
+@media (max-width: 600px) {
+  #title-screen { overflow-y: auto; }
+  .title-top { top: 22px; font-size: 10px; letter-spacing: 1px; }
+  .title-copy { position: relative; top: auto; left: auto; margin: 95px 8% 100px; }
+  .title-actions { flex-wrap: wrap; margin-top: 20px; gap: 10px; }
+  .title-actions button { flex: 1; min-width: 130px; }
+  .title-bottom { position: relative; bottom: auto; left: auto; right: auto; margin: 0 8% 25px; gap: 12px; flex-wrap: wrap; }
+  .map-list { grid-template-columns: 1fr; }
+  .map-room strong { font-size: 14px; }
+}
+@media (max-height: 520px) and (min-width: 601px) {
+  .title-copy { top: 17%; }
+  .title-copy h1 { font-size: 64px; margin: 5px 0; }
+  .tagline { font-size: 16px; margin-bottom: 6px; }
+  .intro { margin: 6px 0; font-size: 12px; }
+  .title-actions { margin-top: 10px; }
+  .title-actions button { padding: 9px 20px; }
+  .title-notes { display: none; }
+  #load-caption, .save-summary { margin: 6px 0; }
+  .title-bottom { bottom: 2%; }
+}
+@media (pointer: coarse) and (orientation: portrait) {
+  /* Keep the scene at 16:9; overlay reading panels can use the whole viewport. */
+  #frame { overflow: visible; }
+  .modal { position: fixed; padding: 20px 12px; }
+  .journal-panel, .puzzle-panel, .pause-panel, .choice-panel, .ending-panel { width: min(700px, 100%); max-height: calc(100dvh - 40px); overflow-y: auto; }
+  .dialogue { position: fixed; bottom: max(16px, env(safe-area-inset-bottom)); left: 12px; right: 12px; padding: 16px; min-height: 165px; z-index: 15; }
+  .hud { top: -100px; left: 12px; right: 12px; gap: 8px; }
+  .hud-left { min-width: 80px; }
+  .hud-actions { flex-direction: column; }
+  .quest { max-width: 52%; }
+  #touch-controls { bottom: -140px; left: 12px; right: 12px; }
+  #touch-controls > div:last-child { max-width: 240px; }
+  #touch-controls button { height: 48px; }
+  #room-intro { font-size: 15px; }
+  #toast { position: fixed; left: 12px; right: 12px; bottom: 170px; font-size: 13px; z-index: 10; }
+  #interact-prompt { font-size: 11px; padding: 6px 9px; }
+  #puzzle-status { font-size: 9px; max-width: 160px; }
+  .modal p { font-size: 13px; }
+  .journal-panel { padding: 18px; }
+  .puzzle-panel .pipe-grid { width: min(100%, 330px); }
+  .pipe-tile { height: 90px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pipe-art, .gauge-water { transition: none; }
+  .flowing .channel-light, .nudge { animation: none; }
+}
+.reduced-motion .pipe-art, .reduced-motion .gauge-water { transition: none; }
+.reduced-motion .flowing .channel-light, .reduced-motion .nudge { animation: none; }
+
+/* Shared by every nearby character, object and mechanism. Keep the map visible. */
+#interact-prompt {
+  bottom: auto;
+  width: max-content;
+  max-width: min(320px, calc(100% - 16px));
+  height: auto;
+  min-height: 0;
+  padding: 5px 9px;
+  gap: 7px;
+  align-items: center;
+  border: 1px solid #dbc07b55;
+  border-radius: 4px;
+  background: #0a1e27d9;
+  box-shadow: 0 2px 8px #03101533;
+  color: #f0dfb6;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.45;
+  white-space: normal;
+  pointer-events: none;
+}
+#interact-prompt kbd {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-color: #d6b47580;
+  background: #d6b47512;
+  font-size: 11px;
+  line-height: 1;
+  white-space: nowrap;
+}
+#interact-prompt > span {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+@media (max-width: 800px) {
+  #interact-prompt { padding: 4px 8px; gap: 6px; font-size: 11px; }
+  #interact-prompt kbd { min-width: 20px; height: 20px; font-size: 10px; }
+}

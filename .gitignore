@@ -1,0 +1,16 @@
+node_modules/
+__pycache__/
+*.pyc
+*.zip
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
+/docs/*
+!/docs/.gitkeep
+/tools/
+/素材补充/
+/文件清单.json
+/package_game.py
+/先读我.md
