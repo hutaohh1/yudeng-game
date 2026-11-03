@@ -1,0 +1,128 @@
+﻿id,中文名,类别,文件,"取图矩形[x,y,w,h]",状态
+azhao_idle_0,阿照·提灯待机1,azhao,01_角色/azhao_actions.png,"[93, 11, 176, 294]",prototype_keyframe
+azhao_idle_1,阿照·提灯待机2,azhao,01_角色/azhao_actions.png,"[408, 15, 169, 290]",prototype_keyframe
+azhao_idle_2,阿照·提灯待机3,azhao,01_角色/azhao_actions.png,"[717, 15, 177, 290]",prototype_keyframe
+azhao_idle_3,阿照·提灯待机4,azhao,01_角色/azhao_actions.png,"[1023, 15, 186, 290]",prototype_keyframe
+azhao_run_0,阿照·提灯跑步1,azhao,01_角色/azhao_actions.png,"[41, 363, 260, 249]",prototype_keyframe
+azhao_run_1,阿照·提灯跑步2,azhao,01_角色/azhao_actions.png,"[366, 349, 243, 262]",prototype_keyframe
+azhao_run_2,阿照·提灯跑步3,azhao,01_角色/azhao_actions.png,"[679, 347, 245, 259]",prototype_keyframe
+azhao_run_3,阿照·提灯跑步4,azhao,01_角色/azhao_actions.png,"[985, 358, 260, 254]",prototype_keyframe
+azhao_jump_start,阿照·起跳,azhao,01_角色/azhao_actions.png,"[23, 707, 271, 214]",prototype_keyframe
+azhao_jump_apex,阿照·腾空,azhao,01_角色/azhao_actions.png,"[353, 618, 268, 282]",prototype_keyframe
+azhao_fall,阿照·下落,azhao,01_角色/azhao_actions.png,"[653, 645, 275, 269]",prototype_keyframe
+azhao_land,阿照·落地,azhao,01_角色/azhao_actions.png,"[980, 674, 260, 249]",prototype_keyframe
+azhao_attack_windup,阿照·攻击蓄力,azhao,01_角色/azhao_actions.png,"[22, 940, 277, 273]",prototype_keyframe
+azhao_attack_strike,阿照·攻击打出,azhao,01_角色/azhao_actions.png,"[346, 987, 363, 226]",prototype_keyframe
+azhao_attack_recover,阿照·攻击收势,azhao,01_角色/azhao_actions.png,"[700, 964, 237, 251]",prototype_keyframe
+azhao_dodge,阿照·闪避,azhao,01_角色/azhao_actions.png,"[976, 1038, 265, 173]",prototype_keyframe
+azhao_unlit_walk_0,阿照·无灯行走1,azhao_unlit,01_角色/azhao_unlit_actions.png,"[75, 24, 184, 284]",prototype_keyframe
+azhao_unlit_walk_1,阿照·无灯行走2,azhao_unlit,01_角色/azhao_unlit_actions.png,"[367, 26, 222, 282]",prototype_keyframe
+azhao_unlit_walk_2,阿照·无灯行走3,azhao_unlit,01_角色/azhao_unlit_actions.png,"[679, 30, 226, 277]",prototype_keyframe
+azhao_unlit_walk_3,阿照·无灯行走4,azhao_unlit,01_角色/azhao_unlit_actions.png,"[1003, 28, 210, 275]",prototype_keyframe
+azhao_unlit_idle,阿照·无灯待机,azhao_unlit,01_角色/azhao_unlit_actions.png,"[81, 333, 151, 290]",prototype_keyframe
+azhao_unlit_jump,阿照·无灯起跳,azhao_unlit,01_角色/azhao_unlit_actions.png,"[356, 331, 229, 284]",prototype_keyframe
+azhao_unlit_fall,阿照·无灯下落,azhao_unlit,01_角色/azhao_unlit_actions.png,"[667, 354, 234, 259]",prototype_keyframe
+azhao_unlit_land,阿照·无灯落地,azhao_unlit,01_角色/azhao_unlit_actions.png,"[985, 415, 221, 185]",prototype_keyframe
+azhao_climb_0,阿照·攀爬左手,azhao_unlit,01_角色/azhao_unlit_actions.png,"[74, 633, 197, 315]",prototype_keyframe
+azhao_climb_1,阿照·攀爬右手,azhao_unlit,01_角色/azhao_unlit_actions.png,"[378, 627, 194, 321]",prototype_keyframe
+azhao_hang,阿照·挂灯交互,azhao_unlit,01_角色/azhao_unlit_actions.png,"[677, 634, 219, 314]",prototype_keyframe
+azhao_pull,阿照·拉闸交互,azhao_unlit,01_角色/azhao_unlit_actions.png,"[983, 703, 230, 245]",prototype_keyframe
+azhao_unlit_attack_windup,阿照·无灯蓄力,azhao_unlit,01_角色/azhao_unlit_actions.png,"[32, 958, 278, 267]",prototype_keyframe
+azhao_unlit_attack,阿照·无灯攻击,azhao_unlit,01_角色/azhao_unlit_actions.png,"[350, 989, 327, 237]",prototype_keyframe
+azhao_hurt,阿照·受击,azhao_unlit,01_角色/azhao_unlit_actions.png,"[701, 982, 209, 247]",prototype_keyframe
+azhao_recover,阿照·恢复,azhao_unlit,01_角色/azhao_unlit_actions.png,"[978, 1030, 246, 190]",prototype_keyframe
+qiliang_walk_0,七两·行走1,support,01_角色/supporting_characters.png,"[70, 6, 206, 374]",prototype_keyframe
+qiliang_walk_1,七两·行走2,support,01_角色/supporting_characters.png,"[369, 9, 207, 372]",prototype_keyframe
+qiliang_walk_2,七两·行走3,support,01_角色/supporting_characters.png,"[655, 6, 245, 377]",prototype_keyframe
+qiliang_walk_3,七两·行走4,support,01_角色/supporting_characters.png,"[978, 5, 233, 378]",prototype_keyframe
+qiliang_idle,七两·看账簿,support,01_角色/supporting_characters.png,"[65, 394, 220, 370]",prototype_keyframe
+qiliang_inspect,七两·检查机关,support,01_角色/supporting_characters.png,"[342, 481, 260, 282]",prototype_keyframe
+qiliang_channel,七两·入灯施法,support,01_角色/supporting_characters.png,"[686, 396, 284, 367]",prototype_keyframe
+qiliang_rest,七两·休息,support,01_角色/supporting_characters.png,"[976, 517, 266, 247]",prototype_keyframe
+dupo_idle,渡婆·待机,support,01_角色/supporting_characters.png,"[20, 800, 271, 441]",prototype_keyframe
+dupo_command,渡婆·唤水,support,01_角色/supporting_characters.png,"[341, 800, 261, 437]",prototype_keyframe
+grain_keeper,粮仓管事·禾婶,support,01_角色/supporting_characters.png,"[658, 771, 220, 472]",prototype_keyframe
+ferryman,渡夫·周叔,support,01_角色/supporting_characters.png,"[948, 770, 286, 469]",prototype_keyframe
+lantern_on,手提灯·亮,props,03_物件与机关/river_objects.png,"[95, 34, 158, 320]",prototype_static
+lantern_off,手提灯·灭,props,03_物件与机关/river_objects.png,"[389, 33, 158, 321]",prototype_static
+lantern_post,挂灯柱,props,03_物件与机关/river_objects.png,"[687, 7, 185, 349]",prototype_static
+town_lamp,镇灯,props,03_物件与机关/river_objects.png,"[941, 7, 263, 349]",prototype_static
+stone_bridge,石桥,props,03_物件与机关/river_objects.png,"[8, 451, 348, 180]",prototype_static
+courtyard_wall,院墙,props,03_物件与机关/river_objects.png,"[365, 420, 262, 212]",prototype_static
+willow_tree,古柳,props,03_物件与机关/river_objects.png,"[658, 371, 322, 292]",prototype_static
+rock_arch,岩拱,props,03_物件与机关/river_objects.png,"[977, 393, 271, 268]",prototype_static
+sluice_closed,水闸·关闭,props,03_物件与机关/river_objects.png,"[19, 682, 303, 280]",prototype_static
+sluice_open,水闸·开启,props,03_物件与机关/river_objects.png,"[344, 682, 303, 280]",prototype_static
+waterwheel,水车,props,03_物件与机关/river_objects.png,"[666, 683, 277, 289]",prototype_static
+lever,拉杆,props,03_物件与机关/river_objects.png,"[953, 777, 273, 183]",prototype_static
+ferry_boat,渡船,props,03_物件与机关/river_objects.png,"[8, 1023, 374, 170]",prototype_static
+cargo_crate,货箱,props,03_物件与机关/river_objects.png,"[398, 1028, 252, 179]",prototype_static
+grain_sacks,粮袋,props,03_物件与机关/river_objects.png,"[673, 1010, 259, 204]",prototype_static
+old_contract,旧契卷轴,props,03_物件与机关/river_objects.png,"[956, 986, 294, 245]",prototype_static
+river_beast_walk_0,水兽·潜行1,enemy,04_敌人与特效/river_beast_fx.png,"[31, 197, 292, 235]",prototype_keyframe
+river_beast_walk_1,水兽·潜行2,enemy,04_敌人与特效/river_beast_fx.png,"[339, 199, 289, 239]",prototype_keyframe
+river_beast_walk_2,水兽·潜行3,enemy,04_敌人与特效/river_beast_fx.png,"[623, 221, 296, 216]",prototype_keyframe
+river_beast_walk_3,水兽·潜行4,enemy,04_敌人与特效/river_beast_fx.png,"[922, 205, 304, 231]",prototype_keyframe
+river_beast_alert,水兽·警觉,enemy,04_敌人与特效/river_beast_fx.png,"[29, 577, 280, 242]",prototype_keyframe
+river_beast_windup,水兽·蓄力,enemy,04_敌人与特效/river_beast_fx.png,"[339, 548, 278, 272]",prototype_keyframe
+river_beast_lunge,水兽·扑击,enemy,04_敌人与特效/river_beast_fx.png,"[595, 571, 382, 216]",prototype_keyframe
+river_beast_hurt,水兽·受击,enemy,04_敌人与特效/river_beast_fx.png,"[999, 582, 231, 246]",prototype_keyframe
+fx_ignite,特效·点灯,enemy,04_敌人与特效/river_beast_fx.png,"[45, 917, 252, 279]",prototype_keyframe
+fx_splash,特效·水花,enemy,04_敌人与特效/river_beast_fx.png,"[343, 914, 256, 275]",prototype_keyframe
+fx_light_ring,特效·光环,enemy,04_敌人与特效/river_beast_fx.png,"[628, 921, 286, 270]",prototype_keyframe
+fx_spirits,特效·灵光,enemy,04_敌人与特效/river_beast_fx.png,"[970, 918, 251, 271]",prototype_keyframe
+stone_end_left,石岸·左端,terrain,02_场景/terrain_modules.png,"[24, 39, 357, 243]",prototype_static
+stone_middle,石岸·中段,terrain,02_场景/terrain_modules.png,"[411, 107, 600, 170]",prototype_static
+stone_end_right,石岸·右端,terrain,02_场景/terrain_modules.png,"[1045, 42, 334, 239]",prototype_static
+stone_steps,石阶,terrain,02_场景/terrain_modules.png,"[1425, 92, 325, 174]",prototype_static
+wood_dock,木栈道,terrain,02_场景/terrain_modules.png,"[24, 400, 457, 178]",prototype_static
+rope_bridge,绳桥,terrain,02_场景/terrain_modules.png,"[517, 357, 501, 197]",prototype_static
+tile_roof,瓦屋顶,terrain,02_场景/terrain_modules.png,"[1059, 323, 452, 267]",prototype_static
+ladder,木梯,terrain,02_场景/terrain_modules.png,"[1583, 283, 114, 322]",prototype_static
+branch_platform,树枝平台,terrain,02_场景/terrain_modules.png,"[24, 625, 664, 197]",prototype_static
+rock_ledge,岩台,terrain,02_场景/terrain_modules.png,"[714, 628, 365, 224]",prototype_static
+hanging_roots,垂根,terrain,02_场景/terrain_modules.png,"[1134, 588, 161, 287]",prototype_static
+water_strip,水面,terrain,02_场景/terrain_modules.png,"[1348, 728, 403, 99]",prototype_static
+footstep_stone,脚步·石面,audio,06_音频/footstep_stone.wav,,prototype_synthesized
+footstep_wood,脚步·木板,audio,06_音频/footstep_wood.wav,,prototype_synthesized
+lantern_hang,挂灯·铜环,audio,06_音频/lantern_hang.wav,,prototype_synthesized
+lever_pull,机关·拉杆,audio,06_音频/lever_pull.wav,,prototype_synthesized
+staff_hit,灯杆·击中,audio,06_音频/staff_hit.wav,,prototype_synthesized
+water_splash,水花,audio,06_音频/water_splash.wav,,prototype_synthesized
+ui_confirm,界面·确认,audio,06_音频/ui_confirm.wav,,prototype_synthesized
+ui_back,界面·返回,audio,06_音频/ui_back.wav,,prototype_synthesized
+staff_swing,灯杆·挥动,audio,06_音频/staff_swing.wav,,prototype_synthesized
+lantern_ignite,灯火·点亮,audio,06_音频/lantern_ignite.wav,,prototype_synthesized
+quest_complete,任务·完成,audio,06_音频/quest_complete.wav,,prototype_synthesized
+sluice_open,水闸·开启,audio,06_音频/sluice_open.wav,,prototype_synthesized
+amb_river_loop,河水环境·循环16秒,audio,06_音频/amb_river_loop.wav,,prototype_synthesized
+amb_night_loop,夜间环境·循环16秒,audio,06_音频/amb_night_loop.wav,,prototype_synthesized
+music_river_sketch_loop,河镇主题动机·循环24秒,audio,06_音频/music_river_sketch_loop.wav,,prototype_synthesized
+river_town_day,河镇·白天,background,02_场景/river_town_day.png,,prototype_background
+river_town_night,河镇·夜晚,background,02_场景/river_town_night.png,,prototype_background
+granary_interior,粮仓地下,background,02_场景/granary_interior.png,,prototype_background
+arrow,arrow,ui,05_界面/icons/arrow.svg,,editable_vector
+boat,boat,ui,05_界面/icons/boat.svg,,editable_vector
+check,check,ui,05_界面/icons/check.svg,,editable_vector
+contract,contract,ui,05_界面/icons/contract.svg,,editable_vector
+gear,gear,ui,05_界面/icons/gear.svg,,editable_vector
+health,health,ui,05_界面/icons/health.svg,,editable_vector
+interact,interact,ui,05_界面/icons/interact.svg,,editable_vector
+journal,journal,ui,05_界面/icons/journal.svg,,editable_vector
+lantern,lantern,ui,05_界面/icons/lantern.svg,,editable_vector
+light_radius,light_radius,ui,05_界面/icons/light_radius.svg,,editable_vector
+map,map,ui,05_界面/icons/map.svg,,editable_vector
+moon,moon,ui,05_界面/icons/moon.svg,,editable_vector
+pause,pause,ui,05_界面/icons/pause.svg,,editable_vector
+return,return,ui,05_界面/icons/return.svg,,editable_vector
+save,save,ui,05_界面/icons/save.svg,,editable_vector
+sound,sound,ui,05_界面/icons/sound.svg,,editable_vector
+sun,sun,ui,05_界面/icons/sun.svg,,editable_vector
+warning,warning,ui,05_界面/icons/warning.svg,,editable_vector
+button_focus,button_focus,ui,05_界面/panels/button_focus.svg,,editable_vector
+button_normal,button_normal,ui,05_界面/panels/button_normal.svg,,editable_vector
+dialogue_panel,dialogue_panel,ui,05_界面/panels/dialogue_panel.svg,,editable_vector
+item_slot,item_slot,ui,05_界面/panels/item_slot.svg,,editable_vector
+quest_panel,quest_panel,ui,05_界面/panels/quest_panel.svg,,editable_vector
+interaction_ring,interaction_ring,effect,04_敌人与特效/interaction_ring.svg,,editable_vector
+light_mask,light_mask,effect,04_敌人与特效/light_mask.svg,,editable_vector

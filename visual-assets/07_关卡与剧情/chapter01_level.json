@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "status": "engine-neutral blockout plan, not an imported scene",
+  "unit": "logical pixel",
+  "tile_unit": 64,
+  "reference_resolution": [
+    1920,
+    1080
+  ],
+  "player_height": 160,
+  "regions": [
+    {
+      "id": "ferry",
+      "bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "background": "02_场景/river_town_day.png",
+      "spawns": [
+        {
+          "actor": "azhao",
+          "position": [
+            240,
+            760
+          ]
+        },
+        {
+          "actor": "ferryman",
+          "position": [
+            580,
+            760
+          ]
+        }
+      ],
+      "purpose": "移动、跳跃、对话、镇灯检查"
+    },
+    {
+      "id": "courtyard",
+      "bounds": [
+        1920,
+        0,
+        1920,
+        1080
+      ],
+      "background": "02_场景/river_town_night.png",
+      "purpose": "核心挂灯地形切换"
+    },
+    {
+      "id": "granary",
+      "bounds": [
+        3840,
+        0,
+        2400,
+        1080
+      ],
+      "background": "02_场景/granary_interior.png",
+      "purpose": "水兽绕行、找契、水闸机关"
+    },
+    {
+      "id": "river_altar",
+      "bounds": [
+        6240,
+        0,
+        1920,
+        1080
+      ],
+      "background": "02_场景/river_town_night.png",
+      "purpose": "与渡婆谈判、结算、渡船出口"
+    }
+  ],
+  "switch_groups": [
+    {
+      "id": "wall_tree",
+      "position": [
+        2700,
+        620
+      ],
+      "human_asset": "courtyard_wall",
+      "wild_asset": "willow_tree",
+      "human_collision": {
+        "shape": "rect",
+        "size": [
+          280,
+          310
+        ]
+      },
+      "wild_collision": {
+        "shape": "one_way_segments",
+        "segments": [
+          [
+            0,
+            210,
+            170,
+            210
+          ],
+          [
+            120,
+            130,
+            290,
+            130
+          ],
+          [
+            190,
+            40,
+            370,
+            40
+          ]
+        ]
+      },
+      "light_test": "sample at group anchor; enter 0.65 exit 0.35 hysteresis",
+      "transition_seconds": 0.3,
+      "safety": "defer solidifying if player overlaps; never crush player"
+    },
+    {
+      "id": "bridge_river",
+      "position": [
+        4300,
+        800
+      ],
+      "human_asset": "stone_bridge",
+      "wild_asset": "water_strip",
+      "human_collision": {
+        "shape": "one_way_segments",
+        "segments": [
+          [
+            0,
+            0,
+            400,
+            0
+          ]
+        ]
+      },
+      "wild_collision": {
+        "shape": "shallow_water_area",
+        "size": [
+          400,
+          110
+        ]
+      },
+      "safety": "reset to nearest safe bank after deep-water fall; no instant death"
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "hang_post_01",
+      "asset": "lantern_post",
+      "position": [
+        2420,
+        720
+      ],
+      "action": "hang_or_retrieve",
+      "radius": 350
+    },
+    {
+      "id": "sluice_01",
+      "asset_closed": "sluice_closed",
+      "asset_open": "sluice_open",
+      "position": [
+        5480,
+        650
+      ],
+      "requires": [
+        "low_street_evacuated"
+      ],
+      "states": [
+        "closed",
+        "opening",
+        "open"
+      ]
+    },
+    {
+      "id": "lever_01",
+      "asset": "lever",
+      "position": [
+        5200,
+        720
+      ],
+      "target": "sluice_01"
+    }
+  ],
+  "enemy": {
+    "asset_prefix": "river_beast",
+    "patrol_speed": 70,
+    "warning_seconds": 0.65,
+    "lunge_speed": 320,
+    "attack_cooldown": 2.5,
+    "damage": 1,
+    "stagger_seconds": 0.5,
+    "avoidance_route": "upper branch path",
+    "player_hp": 4
+  },
+  "collision_note": "These starter dimensions refer to displayed world size, not atlas pixels; tune in engine. Never derive collisions from backdrop."
+}

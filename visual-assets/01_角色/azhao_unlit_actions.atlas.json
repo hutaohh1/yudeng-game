@@ -1,0 +1,282 @@
+{
+  "image": "01_角色/azhao_unlit_actions.png",
+  "size": [
+    1254,
+    1254
+  ],
+  "coordinate_system": "top-left pixels; rect=[x,y,width,height]; pivot local to rect",
+  "frames": {
+    "azhao_unlit_walk_0": {
+      "id": "azhao_unlit_walk_0",
+      "name_zh": "阿照·无灯行走1",
+      "image": "01_角色/azhao_unlit_actions.png",
+      "rect": [
+        75,
+        24,
+        184,
+        284
+      ],
+      "pivot": [
+        92.0,
+        282
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao_unlit"
+    },
+    "azhao_unlit_walk_1": {
+      "id": "azhao_unlit_walk_1",
+      "name_zh": "阿照·无灯行走2",
+      "image": "01_角色/azhao_unlit_actions.png",
+      "rect": [
+        367,
+        26,
+        222,
+        282
+      ],
+      "pivot": [
+        111.0,
+        280
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao_unlit"
+    },
+    "azhao_unlit_walk_2": {
+      "id": "azhao_unlit_walk_2",
+      "name_zh": "阿照·无灯行走3",
+      "image": "01_角色/azhao_unlit_actions.png",
+      "rect": [
+        679,
+        30,
+        226,
+        277
+      ],
+      "pivot": [
+        113.0,
+        275
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao_unlit"
+    },
+    "azhao_unlit_walk_3": {
+      "id": "azhao_unlit_walk_3",
+      "name_zh": "阿照·无灯行走4",
+      "image": "01_角色/azhao_unlit_actions.png",
+      "rect": [
+        1003,
+        28,
+        210,
+        275
+      ],
+      "pivot": [
+        105.0,
+        273
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao_unlit"
+    },
+    "azhao_unlit_idle": {
+      "id": "azhao_unlit_idle",
+      "name_zh": "阿照·无灯待机",
+      "image": "01_角色/azhao_unlit_actions.png",
+      "rect": [
+        81,
+        333,
+        151,
+        290
+      ],
+      "pivot": [
+        75.5,
+        288
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao_unlit"
+    },
+    "azhao_unlit_jump": {
+      "id": "azhao_unlit_jump",
+      "name_zh": "阿照·无灯起跳",
+      "image": "01_角色/azhao_unlit_actions.png",
+      "rect": [
+        356,
+        331,
+        229,
+        284
+      ],
+      "pivot": [
+        114.5,
+        282
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao_unlit"
+    },
+    "azhao_unlit_fall": {
+      "id": "azhao_unlit_fall",
+      "name_zh": "阿照·无灯下落",
+      "image": "01_角色/azhao_unlit_actions.png",
+      "rect": [
+        667,
+        354,
+        234,
+        259
+      ],
+      "pivot": [
+        117.0,
+        257
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao_unlit"
+    },
+    "azhao_unlit_land": {
+      "id": "azhao_unlit_land",
+      "name_zh": "阿照·无灯落地",
+      "image": "01_角色/azhao_unlit_actions.png",
+      "rect": [
+        985,
+        415,
+        221,
+        185
+      ],
+      "pivot": [
+        110.5,
+        183
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao_unlit"
+    },
+    "azhao_climb_0": {
+      "id": "azhao_climb_0",
+      "name_zh": "阿照·攀爬左手",
+      "image": "01_角色/azhao_unlit_actions.png",
+      "rect": [
+        74,
+        633,
+        197,
+        315
+      ],
+      "pivot": [
+        98.5,
+        313
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao_unlit"
+    },
+    "azhao_climb_1": {
+      "id": "azhao_climb_1",
+      "name_zh": "阿照·攀爬右手",
+      "image": "01_角色/azhao_unlit_actions.png",
+      "rect": [
+        378,
+        627,
+        194,
+        321
+      ],
+      "pivot": [
+        97.0,
+        319
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao_unlit"
+    },
+    "azhao_hang": {
+      "id": "azhao_hang",
+      "name_zh": "阿照·挂灯交互",
+      "image": "01_角色/azhao_unlit_actions.png",
+      "rect": [
+        677,
+        634,
+        219,
+        314
+      ],
+      "pivot": [
+        109.5,
+        312
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao_unlit"
+    },
+    "azhao_pull": {
+      "id": "azhao_pull",
+      "name_zh": "阿照·拉闸交互",
+      "image": "01_角色/azhao_unlit_actions.png",
+      "rect": [
+        983,
+        703,
+        230,
+        245
+      ],
+      "pivot": [
+        115.0,
+        243
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao_unlit"
+    },
+    "azhao_unlit_attack_windup": {
+      "id": "azhao_unlit_attack_windup",
+      "name_zh": "阿照·无灯蓄力",
+      "image": "01_角色/azhao_unlit_actions.png",
+      "rect": [
+        32,
+        958,
+        278,
+        267
+      ],
+      "pivot": [
+        139.0,
+        265
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao_unlit"
+    },
+    "azhao_unlit_attack": {
+      "id": "azhao_unlit_attack",
+      "name_zh": "阿照·无灯攻击",
+      "image": "01_角色/azhao_unlit_actions.png",
+      "rect": [
+        350,
+        989,
+        327,
+        237
+      ],
+      "pivot": [
+        163.5,
+        235
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao_unlit"
+    },
+    "azhao_hurt": {
+      "id": "azhao_hurt",
+      "name_zh": "阿照·受击",
+      "image": "01_角色/azhao_unlit_actions.png",
+      "rect": [
+        701,
+        982,
+        209,
+        247
+      ],
+      "pivot": [
+        104.5,
+        245
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao_unlit"
+    },
+    "azhao_recover": {
+      "id": "azhao_recover",
+      "name_zh": "阿照·恢复",
+      "image": "01_角色/azhao_unlit_actions.png",
+      "rect": [
+        978,
+        1030,
+        246,
+        190
+      ],
+      "pivot": [
+        123.0,
+        188
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao_unlit"
+    }
+  }
+}

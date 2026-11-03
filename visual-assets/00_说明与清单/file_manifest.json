@@ -1,0 +1,444 @@
+{
+  "file_count_excluding_self": 73,
+  "scope": "GitHub Pages visual asset collection, with local generation records excluded",
+  "files": [
+    {
+      "path": "00_说明与清单/atlas_catalog.json",
+      "bytes": 74551,
+      "sha256": "ce34a3dd6188085132ace5657ad645c5bfcf6774fc742a790dcd2f7292f168ee",
+      "runtime_candidate": true
+    },
+    {
+      "path": "00_说明与清单/validation_report.json",
+      "bytes": 1066,
+      "sha256": "d3ee8e8076ae2c35e492ec37866a2690f853ee99651abf31114fcf63be51d85c",
+      "runtime_candidate": true
+    },
+    {
+      "path": "00_说明与清单/后续精修清单.md",
+      "bytes": 1186,
+      "sha256": "9d462b0a74bbaa704106ed6cec13ae2c094d3dc89e9a1e5904073eb71769e71a",
+      "runtime_candidate": false
+    },
+    {
+      "path": "00_说明与清单/来源说明.md",
+      "bytes": 627,
+      "sha256": "4c53ebd52e7b4dcb25ea871e501e7523a8319a4a445bf5ca547c8b5339e3a0a7",
+      "runtime_candidate": false
+    },
+    {
+      "path": "00_说明与清单/美术与导入规范.md",
+      "bytes": 2223,
+      "sha256": "fff7bb323b95f8644c6cdd4ea451d6e178c6d5f3aa599a3520840dbdfc9a59ed",
+      "runtime_candidate": false
+    },
+    {
+      "path": "00_说明与清单/资产索引.csv",
+      "bytes": 12839,
+      "sha256": "6d8e2f6c381cd82b3fbca4c5dc58f3f2e5449d72c82d5d88a2a194db871a30ea",
+      "runtime_candidate": false
+    },
+    {
+      "path": "01_角色/animations.json",
+      "bytes": 2122,
+      "sha256": "56ea26b248af04ed297335d0c4653053b6673ab9da642d251a1883f534f0fc1e",
+      "runtime_candidate": true
+    },
+    {
+      "path": "01_角色/azhao_actions.atlas.json",
+      "bytes": 5867,
+      "sha256": "16bc3936b3c145ff00e2b18321dfee14f858b0df7d1c39e9d32dd237b9f1371b",
+      "runtime_candidate": true
+    },
+    {
+      "path": "01_角色/azhao_actions.png",
+      "bytes": 1370080,
+      "sha256": "bea2f164b22f0f8c4e65d40519955e8bdf8842fe90684dceca879df21968daa3",
+      "runtime_candidate": true
+    },
+    {
+      "path": "01_角色/azhao_unlit_actions.atlas.json",
+      "bytes": 6151,
+      "sha256": "f19739dc0deb42050c248df9da1666baab356f291ce7788bbc3b70d39b620e5c",
+      "runtime_candidate": true
+    },
+    {
+      "path": "01_角色/azhao_unlit_actions.png",
+      "bytes": 1320081,
+      "sha256": "31f840afa4c7aa503fa471fc56cdd4f22f7f788bdf4004157f311a91815f3bdd",
+      "runtime_candidate": true
+    },
+    {
+      "path": "01_角色/supporting_characters.atlas.json",
+      "bytes": 4527,
+      "sha256": "77131d105452e21d8483ebb53ff01013846d712b6926d2dc4e92be1f39fe9b7d",
+      "runtime_candidate": true
+    },
+    {
+      "path": "01_角色/supporting_characters.png",
+      "bytes": 2130451,
+      "sha256": "f2a8f2274fd5eeb8b62e78ff86f88012d47503d03dc7413396f8a24774ca5cc5",
+      "runtime_candidate": true
+    },
+    {
+      "path": "02_场景/granary_interior.png",
+      "bytes": 2791105,
+      "sha256": "2fae0b66ac8262394f9aa35c37f6323353ab000ea4ee76c0344d463e662525ef",
+      "runtime_candidate": true
+    },
+    {
+      "path": "02_场景/river_town_day.png",
+      "bytes": 3504781,
+      "sha256": "c14da8307a9bf6e449edfe63530b4351e68d9836062af40c59278df2128009ae",
+      "runtime_candidate": true
+    },
+    {
+      "path": "02_场景/river_town_night.png",
+      "bytes": 2939955,
+      "sha256": "88ecb544d8aba572d9c4beab4be8dbd3d2c7e632f4b5749fe84afa02eb22929f",
+      "runtime_candidate": true
+    },
+    {
+      "path": "02_场景/terrain_modules.atlas.json",
+      "bytes": 4316,
+      "sha256": "a9e24c3603f091b9f2977103fe6c5ed5ebebd756d1394f7fb3b5b02f73d81aec",
+      "runtime_candidate": true
+    },
+    {
+      "path": "02_场景/terrain_modules.png",
+      "bytes": 1752233,
+      "sha256": "f4f6a5aa2da7d53f0b1ab1ce5bc9101d1053aa34ccddb44023396d8d475fbc2a",
+      "runtime_candidate": true
+    },
+    {
+      "path": "03_物件与机关/light_switch_rules.json",
+      "bytes": 810,
+      "sha256": "d8b2a9362b66e8ae2095be9e25d27a271e3ccb07a91a053e45a8b528f8c0a017",
+      "runtime_candidate": true
+    },
+    {
+      "path": "03_物件与机关/river_objects.atlas.json",
+      "bytes": 5743,
+      "sha256": "30728c72901a4819648f6846f45ed7231cfa2f30159cad47bddb68c1bea14794",
+      "runtime_candidate": true
+    },
+    {
+      "path": "03_物件与机关/river_objects.png",
+      "bytes": 2052716,
+      "sha256": "2f3b146f23dac9aa970931c9974cf3266c81533d2b4770100feab853a96ef683",
+      "runtime_candidate": true
+    },
+    {
+      "path": "04_敌人与特效/interaction_ring.svg",
+      "bytes": 273,
+      "sha256": "90645cdca1eb84eaf14d5c79bf093ede51ead6920cf116846d49f597b8b4b345",
+      "runtime_candidate": true
+    },
+    {
+      "path": "04_敌人与特效/light_mask.svg",
+      "bytes": 326,
+      "sha256": "cfd7304ffa88a5c9c6cfbd868eb8e6f298ac9c013a12d859e26672e9ec7be6e8",
+      "runtime_candidate": true
+    },
+    {
+      "path": "04_敌人与特效/river_beast_fx.atlas.json",
+      "bytes": 4576,
+      "sha256": "2db7f65234ff9b8ad7dc3e0650531bae33f4feed903c97e2d7af5d0b44a022b1",
+      "runtime_candidate": true
+    },
+    {
+      "path": "04_敌人与特效/river_beast_fx.png",
+      "bytes": 1658545,
+      "sha256": "51ea12d0862dc2a9e3fce67273122900c143074a6fd80d05db8113ace6243e8d",
+      "runtime_candidate": true
+    },
+    {
+      "path": "05_界面/icons/arrow.svg",
+      "bytes": 227,
+      "sha256": "dc0e74d00118edbaedd3e9fa2560c832f74b7e5693a287c8643d9a5fd8d00bad",
+      "runtime_candidate": true
+    },
+    {
+      "path": "05_界面/icons/boat.svg",
+      "bytes": 277,
+      "sha256": "161d6c3b08ce7eca2d8afcd815dc6c4e00e589b6fefd6709743927475073157c",
+      "runtime_candidate": true
+    },
+    {
+      "path": "05_界面/icons/check.svg",
+      "bytes": 219,
+      "sha256": "eb0863f1acdcf0ae90007e91ac0443f76550f22096c646d5eebd3bd296898eb4",
+      "runtime_candidate": true
+    },
+    {
+      "path": "05_界面/icons/contract.svg",
+      "bytes": 319,
+      "sha256": "265127181c2b9053a9742f16a0cfddc5bff52e676a34f3cb4a9fd6fd03d3b6a8",
+      "runtime_candidate": true
+    },
+    {
+      "path": "05_界面/icons/gear.svg",
+      "bytes": 319,
+      "sha256": "574abfceaa05e60625706ef340a398a0554c67e68778dc303930546d264e58c8",
+      "runtime_candidate": true
+    },
+    {
+      "path": "05_界面/icons/health.svg",
+      "bytes": 248,
+      "sha256": "fde89a5d0107614d0d0c92af4b6c26b31974759be41a45706051e4aefa09f93f",
+      "runtime_candidate": true
+    },
+    {
+      "path": "05_界面/icons/interact.svg",
+      "bytes": 303,
+      "sha256": "7c31fdf76b9f07d5a2753c410f1b0f8a417174000950debd59a8162858cfa068",
+      "runtime_candidate": true
+    },
+    {
+      "path": "05_界面/icons/journal.svg",
+      "bytes": 277,
+      "sha256": "aac94b64e341d28e1a77d85aaa3edd869752ea1222bb188f2e7e87241e9bee78",
+      "runtime_candidate": true
+    },
+    {
+      "path": "05_界面/icons/lantern.svg",
+      "bytes": 290,
+      "sha256": "f5851667599cbbee304d3dd960de93c4ab294701b523b9a052d371322bf9ac71",
+      "runtime_candidate": true
+    },
+    {
+      "path": "05_界面/icons/light_radius.svg",
+      "bytes": 317,
+      "sha256": "2d81726cc534f4f632b1ea9070cb5712b8d451b5d903b5735e12ed49ebb80a35",
+      "runtime_candidate": true
+    },
+    {
+      "path": "05_界面/icons/map.svg",
+      "bytes": 260,
+      "sha256": "7dc7c8f7c3853559b5f7012603592454d9d78c2b033928fc088bfdd577e7c947",
+      "runtime_candidate": true
+    },
+    {
+      "path": "05_界面/icons/moon.svg",
+      "bytes": 242,
+      "sha256": "4c61282bad13a3d68bc467319640a20ba4d3951f5902898e8498c7da7fdb8fe9",
+      "runtime_candidate": true
+    },
+    {
+      "path": "05_界面/icons/pause.svg",
+      "bytes": 219,
+      "sha256": "5df08749c5efc988dd92579cc6af2d758b386ada7bd11382e8bd70f0c8f1b60b",
+      "runtime_candidate": true
+    },
+    {
+      "path": "05_界面/icons/return.svg",
+      "bytes": 245,
+      "sha256": "18c758162b53af89418f500ea5358883eb88f42d960e8315475d1b4bff39e02f",
+      "runtime_candidate": true
+    },
+    {
+      "path": "05_界面/icons/save.svg",
+      "bytes": 254,
+      "sha256": "814c596763fa64248118c390e17e92a910cd932198b03a5feae425c0a8442616",
+      "runtime_candidate": true
+    },
+    {
+      "path": "05_界面/icons/sound.svg",
+      "bytes": 263,
+      "sha256": "35802ac37f693646fa62c7504a38ac4cda11d3e5ebb838d1d2b739c465a6bdae",
+      "runtime_candidate": true
+    },
+    {
+      "path": "05_界面/icons/sun.svg",
+      "bytes": 303,
+      "sha256": "2c18216b372c3385b81651958ac48a6f4fcf138491abf79bdbafe6c202d6f5f2",
+      "runtime_candidate": true
+    },
+    {
+      "path": "05_界面/icons/warning.svg",
+      "bytes": 232,
+      "sha256": "03fa585d14a7070fd09dc47912266361a92a02261a5c90cc5d82b731cc0cad30",
+      "runtime_candidate": true
+    },
+    {
+      "path": "05_界面/panels/button_focus.svg",
+      "bytes": 319,
+      "sha256": "8da82417bb47d6af4a5a994207d42c0cd9c83d93a1b253106292a256006fe6e6",
+      "runtime_candidate": true
+    },
+    {
+      "path": "05_界面/panels/button_normal.svg",
+      "bytes": 319,
+      "sha256": "6293d8eba4fc3a69db1c644f72a2394dd2563cac8ed4ea0c5b9e315e8cb370c0",
+      "runtime_candidate": true
+    },
+    {
+      "path": "05_界面/panels/dialogue_panel.svg",
+      "bytes": 324,
+      "sha256": "8d3100c06f7d9ed9ee3dfd2bbe04d477f701d21101fd25a1d561363955e7e55f",
+      "runtime_candidate": true
+    },
+    {
+      "path": "05_界面/panels/item_slot.svg",
+      "bytes": 314,
+      "sha256": "1b72ea57cccc04939d7010273b039ec715e53a6eccd60a6d75b7f3f735ae97cb",
+      "runtime_candidate": true
+    },
+    {
+      "path": "05_界面/panels/quest_panel.svg",
+      "bytes": 324,
+      "sha256": "f3a5f287f90be2115f5b5dd10e2d37287f1fb649945fe53a52aa4c680e1ec211",
+      "runtime_candidate": true
+    },
+    {
+      "path": "05_界面/theme.json",
+      "bytes": 439,
+      "sha256": "1e93ab65ebf44b5a9e8e7e85c81f0708321ea25fa1317ad766db674a35fea653",
+      "runtime_candidate": true
+    },
+    {
+      "path": "06_音频/amb_night_loop.wav",
+      "bytes": 3072044,
+      "sha256": "d5f2fb9aa9a910e44fd81a34def5ff7c49eea7934d6446f559a0ba1f77bc7d59",
+      "runtime_candidate": true
+    },
+    {
+      "path": "06_音频/amb_river_loop.wav",
+      "bytes": 3072044,
+      "sha256": "0fe2b971a946f67b4d5ef13ce9ff5d7fdcf3db744748f57b6e5d88daf5da1239",
+      "runtime_candidate": true
+    },
+    {
+      "path": "06_音频/audio_manifest.json",
+      "bytes": 6400,
+      "sha256": "0aa22a0f3dc26000ee5e0fba2ea1385b0292ddcf795c4d39e659f08cffaccf98",
+      "runtime_candidate": true
+    },
+    {
+      "path": "06_音频/footstep_stone.wav",
+      "bytes": 34604,
+      "sha256": "f96cce16cdb0d91c6787cee3de96d4546c9d3229b277aa4eae98764642ffa081",
+      "runtime_candidate": true
+    },
+    {
+      "path": "06_音频/footstep_wood.wav",
+      "bytes": 42284,
+      "sha256": "52a6d40be750c8bb90770da1998301c79d33d2ab6bd8864e54369c6833f947fa",
+      "runtime_candidate": true
+    },
+    {
+      "path": "06_音频/lantern_hang.wav",
+      "bytes": 115244,
+      "sha256": "ad14ea41f9f99f9d3a6ef96cd36d23029df4d7e84f9f36fdffc890024edb0970",
+      "runtime_candidate": true
+    },
+    {
+      "path": "06_音频/lantern_ignite.wav",
+      "bytes": 230444,
+      "sha256": "995384be24276f4c97d31eee436beb90921a897c6131f4307a5cfe5f3ec02b88",
+      "runtime_candidate": true
+    },
+    {
+      "path": "06_音频/lever_pull.wav",
+      "bytes": 124844,
+      "sha256": "020eb05ada0191f8d3671ca87cf8affa20e2239c4de352da8836bf3f52fae58e",
+      "runtime_candidate": true
+    },
+    {
+      "path": "06_音频/music_river_sketch_loop.wav",
+      "bytes": 4608044,
+      "sha256": "e4ab60f51baec453f36274f411c4018aa1dc50648e261a2c1413afbeb4c81150",
+      "runtime_candidate": true
+    },
+    {
+      "path": "06_音频/quest_complete.wav",
+      "bytes": 460844,
+      "sha256": "20c4d98a5db1467f3964aaefd8a88453e740ba6905ecb197d408eb9c7ca3d8d5",
+      "runtime_candidate": true
+    },
+    {
+      "path": "06_音频/sluice_open.wav",
+      "bytes": 384044,
+      "sha256": "37137b41b76e26eb38cec617cf73926f249f55a0560542fe1de5431101654bee",
+      "runtime_candidate": true
+    },
+    {
+      "path": "06_音频/staff_hit.wav",
+      "bytes": 48044,
+      "sha256": "62fca2b4328a2fc71aebae06a910f65e58bcd53a19950697d909c21e7e7a6e8e",
+      "runtime_candidate": true
+    },
+    {
+      "path": "06_音频/staff_swing.wav",
+      "bytes": 96044,
+      "sha256": "6391ab40ba4fc3e0f7d0c8b8c4f9de8763e7b7d73766075c960bd025d576ff62",
+      "runtime_candidate": true
+    },
+    {
+      "path": "06_音频/ui_back.wav",
+      "bytes": 57644,
+      "sha256": "7cd1a6fcb462cdd6a11b1738ede57a9a4dae323f815a2f8b3418da030eb70a52",
+      "runtime_candidate": true
+    },
+    {
+      "path": "06_音频/ui_confirm.wav",
+      "bytes": 76844,
+      "sha256": "ca2d822d1c5e373646b1f402724a9692252bbd41a61f1a728d3dc4c6c1f167f7",
+      "runtime_candidate": true
+    },
+    {
+      "path": "06_音频/water_splash.wav",
+      "bytes": 172844,
+      "sha256": "bc0008051000e3a79f117d1ee3e1f6c920dbf12a01da4c50281b5e3722eda61b",
+      "runtime_candidate": true
+    },
+    {
+      "path": "07_关卡与剧情/chapter01_level.json",
+      "bytes": 4103,
+      "sha256": "7fe0629b24c07090cc3115093331816e961fcc21d6d58ba3a9daff0cae597ff5",
+      "runtime_candidate": true
+    },
+    {
+      "path": "07_关卡与剧情/characters.json",
+      "bytes": 1291,
+      "sha256": "da4fd278d5658ab6749c5b14307c1fce0c66ee85c11cfd3e1b0626dd0872b71f",
+      "runtime_candidate": true
+    },
+    {
+      "path": "07_关卡与剧情/dialogue_zh_CN.csv",
+      "bytes": 2118,
+      "sha256": "7834a2dd121180daf871f20e73126a024d042002da78ce3ae47034ff22b47668",
+      "runtime_candidate": false
+    },
+    {
+      "path": "07_关卡与剧情/dialogue_zh_CN.json",
+      "bytes": 3820,
+      "sha256": "2bc388e242fd60bdb4e09ee8bbd2baadf798db0f2daf1fb87d352ced43d14318",
+      "runtime_candidate": true
+    },
+    {
+      "path": "07_关卡与剧情/quest_flow.json",
+      "bytes": 2354,
+      "sha256": "5e17a65d3ccc197e6083a2c22dfd77d7f9e3f3b9453e66599919cf73b77a9203",
+      "runtime_candidate": true
+    },
+    {
+      "path": "07_关卡与剧情/第一章关卡说明.md",
+      "bytes": 1040,
+      "sha256": "8530b422623ce790631df44781fa728ee3f574baf6b8c7b6a8d49289a4223e73",
+      "runtime_candidate": false
+    },
+    {
+      "path": "index.html",
+      "bytes": 34090,
+      "sha256": "3e46bee9e52ddb5168d61be7cb71937d0a8d7844cfc3fd8feec8fb8d028a8589",
+      "runtime_candidate": true
+    },
+    {
+      "path": "README.md",
+      "bytes": 372,
+      "sha256": "94dd7e0319bd3cd14c9bbd900b2233c15c6b10acb0bc3de3e1b0f9caa10722b3",
+      "runtime_candidate": false
+    }
+  ]
+}

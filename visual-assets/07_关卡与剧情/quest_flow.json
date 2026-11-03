@@ -1,0 +1,109 @@
+{
+  "chapter": "第一章·河镇",
+  "expected_minutes": [
+    25,
+    40
+  ],
+  "start": "arrival",
+  "flags": [
+    "met_ferryman",
+    "ledger_found",
+    "old_contract_found",
+    "low_street_evacuated",
+    "grain_moved",
+    "sluice_open",
+    "pact_renewed"
+  ],
+  "stages": [
+    {
+      "id": "arrival",
+      "objective": "抵达渡口，检查镇灯",
+      "sets": [
+        "met_ferryman"
+      ],
+      "next": "investigate"
+    },
+    {
+      "id": "investigate",
+      "objective": "与禾婶交谈，取得扩建账册",
+      "requires": [
+        "met_ferryman"
+      ],
+      "sets": [
+        "ledger_found"
+      ],
+      "next": "night"
+    },
+    {
+      "id": "night",
+      "objective": "在驿站进入夜间，挂灯使院墙变回古树",
+      "requires": [
+        "ledger_found"
+      ],
+      "next": "undercroft"
+    },
+    {
+      "id": "undercroft",
+      "objective": "通过旧河道，取回刻有原始约定的契文",
+      "sets": [
+        "old_contract_found"
+      ],
+      "next": "negotiate"
+    },
+    {
+      "id": "negotiate",
+      "objective": "与渡婆商议；撤离低街居民",
+      "requires": [
+        "old_contract_found"
+      ],
+      "sets": [
+        "low_street_evacuated"
+      ],
+      "next": "choose_plan"
+    },
+    {
+      "id": "choose_plan",
+      "choices": [
+        {
+          "id": "safe_plan",
+          "label": "先搬粮，再开闸",
+          "cost": "额外完成一次搬运机关，无限时惩罚",
+          "sets": [
+            "grain_moved"
+          ]
+        },
+        {
+          "id": "fast_plan",
+          "label": "人员撤离后立即开闸",
+          "cost": "部分存粮损毁；后续需要筹粮，不致死"
+        }
+      ],
+      "requires": [
+        "low_street_evacuated"
+      ],
+      "next": "open_sluice"
+    },
+    {
+      "id": "open_sluice",
+      "requires": [
+        "low_street_evacuated"
+      ],
+      "sets": [
+        "sluice_open"
+      ],
+      "next": "resolved"
+    },
+    {
+      "id": "resolved",
+      "objective": "重订河契，恢复渡船",
+      "sets": [
+        "pact_renewed"
+      ],
+      "rewards": [
+        "ferry_route",
+        "river_town_support"
+      ],
+      "next": null
+    }
+  ]
+}

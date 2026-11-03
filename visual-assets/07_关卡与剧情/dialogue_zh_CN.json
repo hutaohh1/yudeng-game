@@ -1,0 +1,140 @@
+[
+  {
+    "id": "arrival_01",
+    "speaker": "周叔",
+    "text": "姑娘，渡口今晚不走人。水昨天进了我家灶台。",
+    "stage": "arrival"
+  },
+  {
+    "id": "arrival_02",
+    "speaker": "阿照",
+    "text": "我先看灯。真要搬，也得先给大家找好落脚的地方。",
+    "stage": "arrival"
+  },
+  {
+    "id": "arrival_03",
+    "speaker": "七两",
+    "text": "先别签收灯文书。少一页旧契，账可对不上。",
+    "stage": "arrival"
+  },
+  {
+    "id": "town_01",
+    "speaker": "禾婶",
+    "text": "仓里是全镇过冬的粮。你让我拆墙，总得告诉我往哪儿搬。",
+    "stage": "investigate"
+  },
+  {
+    "id": "town_02",
+    "speaker": "阿照",
+    "text": "墙先不拆。扩建时的图纸，还留着吗？",
+    "stage": "investigate"
+  },
+  {
+    "id": "town_03",
+    "speaker": "禾婶",
+    "text": "梁上那个木匣。别摔了，里头还有去年的欠账。",
+    "stage": "investigate"
+  },
+  {
+    "id": "clue_01",
+    "speaker": "七两",
+    "text": "这里画着一道水口。新仓的墙，正好压在它上面。",
+    "stage": "clue"
+  },
+  {
+    "id": "clue_02",
+    "speaker": "阿照",
+    "text": "不是灯油不够。是有人把河的路堵了。",
+    "stage": "clue"
+  },
+  {
+    "id": "night_01",
+    "speaker": "阿照",
+    "text": "墙后有树。把灯挂远一点，也许就能上去。",
+    "stage": "night"
+  },
+  {
+    "id": "night_02",
+    "speaker": "七两",
+    "text": "你先站稳。我可不负责把摔坏的人记成完好的。",
+    "stage": "night"
+  },
+  {
+    "id": "beast_01",
+    "speaker": "七两",
+    "text": "它一直盯着水口。给它留条路，别急着动手。",
+    "stage": "beast"
+  },
+  {
+    "id": "contract_01",
+    "speaker": "阿照",
+    "text": "旧契写着：留水路三丈，夜不侵民居。",
+    "stage": "contract"
+  },
+  {
+    "id": "dupo_01",
+    "speaker": "渡婆",
+    "text": "人把河口封了，却怪水找上门。",
+    "stage": "negotiate"
+  },
+  {
+    "id": "dupo_02",
+    "speaker": "阿照",
+    "text": "堵河的人要拆墙。可你明知道会淹屋，也该先说一声。",
+    "stage": "negotiate"
+  },
+  {
+    "id": "dupo_03",
+    "speaker": "渡婆",
+    "text": "说过。河岸边的刻石，早被拿去垫了仓脚。",
+    "stage": "negotiate"
+  },
+  {
+    "id": "dupo_04",
+    "speaker": "七两",
+    "text": "那就换个大家都能听见的法子。别再拿一条街试水。",
+    "stage": "negotiate"
+  },
+  {
+    "id": "plan_safe_01",
+    "speaker": "阿照",
+    "text": "先搬粮、撤出低街，再开闸。给我们一夜，水路还给你。",
+    "stage": "safe_plan"
+  },
+  {
+    "id": "plan_safe_02",
+    "speaker": "渡婆",
+    "text": "可以。今夜我压住上游。此后每年涨水，我先敲渡口的钟。",
+    "stage": "safe_plan"
+  },
+  {
+    "id": "plan_fast_01",
+    "speaker": "阿照",
+    "text": "低街已经撤空。先开旧闸救灯，粮仓的损失我会如实写进报告。",
+    "stage": "fast_plan"
+  },
+  {
+    "id": "plan_fast_02",
+    "speaker": "禾婶",
+    "text": "人都出来就好。粮没了还能筹，别把这笔账也藏起来。",
+    "stage": "fast_plan"
+  },
+  {
+    "id": "resolve_01",
+    "speaker": "七两",
+    "text": "这份文书怎么写？收灯没办成，还搭进去不少灯油。",
+    "stage": "resolved"
+  },
+  {
+    "id": "resolve_02",
+    "speaker": "阿照",
+    "text": "写修复完成。该花多少、谁帮了忙，都写上。",
+    "stage": "resolved"
+  },
+  {
+    "id": "resolve_03",
+    "speaker": "周叔",
+    "text": "船能走了。下一程，我送你们。",
+    "stage": "resolved"
+  }
+]

@@ -1,0 +1,214 @@
+{
+  "image": "04_敌人与特效/river_beast_fx.png",
+  "size": [
+    1254,
+    1254
+  ],
+  "coordinate_system": "top-left pixels; rect=[x,y,width,height]; pivot local to rect",
+  "frames": {
+    "river_beast_walk_0": {
+      "id": "river_beast_walk_0",
+      "name_zh": "水兽·潜行1",
+      "image": "04_敌人与特效/river_beast_fx.png",
+      "rect": [
+        31,
+        197,
+        292,
+        235
+      ],
+      "pivot": [
+        146.0,
+        233
+      ],
+      "status": "prototype_keyframe",
+      "category": "enemy"
+    },
+    "river_beast_walk_1": {
+      "id": "river_beast_walk_1",
+      "name_zh": "水兽·潜行2",
+      "image": "04_敌人与特效/river_beast_fx.png",
+      "rect": [
+        339,
+        199,
+        289,
+        239
+      ],
+      "pivot": [
+        144.5,
+        237
+      ],
+      "status": "prototype_keyframe",
+      "category": "enemy"
+    },
+    "river_beast_walk_2": {
+      "id": "river_beast_walk_2",
+      "name_zh": "水兽·潜行3",
+      "image": "04_敌人与特效/river_beast_fx.png",
+      "rect": [
+        623,
+        221,
+        296,
+        216
+      ],
+      "pivot": [
+        148.0,
+        214
+      ],
+      "status": "prototype_keyframe",
+      "category": "enemy"
+    },
+    "river_beast_walk_3": {
+      "id": "river_beast_walk_3",
+      "name_zh": "水兽·潜行4",
+      "image": "04_敌人与特效/river_beast_fx.png",
+      "rect": [
+        922,
+        205,
+        304,
+        231
+      ],
+      "pivot": [
+        152.0,
+        229
+      ],
+      "status": "prototype_keyframe",
+      "category": "enemy"
+    },
+    "river_beast_alert": {
+      "id": "river_beast_alert",
+      "name_zh": "水兽·警觉",
+      "image": "04_敌人与特效/river_beast_fx.png",
+      "rect": [
+        29,
+        577,
+        280,
+        242
+      ],
+      "pivot": [
+        140.0,
+        240
+      ],
+      "status": "prototype_keyframe",
+      "category": "enemy"
+    },
+    "river_beast_windup": {
+      "id": "river_beast_windup",
+      "name_zh": "水兽·蓄力",
+      "image": "04_敌人与特效/river_beast_fx.png",
+      "rect": [
+        339,
+        548,
+        278,
+        272
+      ],
+      "pivot": [
+        139.0,
+        270
+      ],
+      "status": "prototype_keyframe",
+      "category": "enemy"
+    },
+    "river_beast_lunge": {
+      "id": "river_beast_lunge",
+      "name_zh": "水兽·扑击",
+      "image": "04_敌人与特效/river_beast_fx.png",
+      "rect": [
+        595,
+        571,
+        382,
+        216
+      ],
+      "pivot": [
+        191.0,
+        214
+      ],
+      "status": "prototype_keyframe",
+      "category": "enemy"
+    },
+    "river_beast_hurt": {
+      "id": "river_beast_hurt",
+      "name_zh": "水兽·受击",
+      "image": "04_敌人与特效/river_beast_fx.png",
+      "rect": [
+        999,
+        582,
+        231,
+        246
+      ],
+      "pivot": [
+        115.5,
+        244
+      ],
+      "status": "prototype_keyframe",
+      "category": "enemy"
+    },
+    "fx_ignite": {
+      "id": "fx_ignite",
+      "name_zh": "特效·点灯",
+      "image": "04_敌人与特效/river_beast_fx.png",
+      "rect": [
+        45,
+        917,
+        252,
+        279
+      ],
+      "pivot": [
+        126.0,
+        277
+      ],
+      "status": "prototype_keyframe",
+      "category": "enemy"
+    },
+    "fx_splash": {
+      "id": "fx_splash",
+      "name_zh": "特效·水花",
+      "image": "04_敌人与特效/river_beast_fx.png",
+      "rect": [
+        343,
+        914,
+        256,
+        275
+      ],
+      "pivot": [
+        128.0,
+        273
+      ],
+      "status": "prototype_keyframe",
+      "category": "enemy"
+    },
+    "fx_light_ring": {
+      "id": "fx_light_ring",
+      "name_zh": "特效·光环",
+      "image": "04_敌人与特效/river_beast_fx.png",
+      "rect": [
+        628,
+        921,
+        286,
+        270
+      ],
+      "pivot": [
+        143.0,
+        268
+      ],
+      "status": "prototype_keyframe",
+      "category": "enemy"
+    },
+    "fx_spirits": {
+      "id": "fx_spirits",
+      "name_zh": "特效·灵光",
+      "image": "04_敌人与特效/river_beast_fx.png",
+      "rect": [
+        970,
+        918,
+        251,
+        271
+      ],
+      "pivot": [
+        125.5,
+        269
+      ],
+      "status": "prototype_keyframe",
+      "category": "enemy"
+    }
+  }
+}

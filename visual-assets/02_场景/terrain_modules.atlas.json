@@ -1,0 +1,214 @@
+{
+  "image": "02_场景/terrain_modules.png",
+  "size": [
+    1774,
+    887
+  ],
+  "coordinate_system": "top-left pixels; rect=[x,y,width,height]; pivot local to rect",
+  "frames": {
+    "stone_end_left": {
+      "id": "stone_end_left",
+      "name_zh": "石岸·左端",
+      "image": "02_场景/terrain_modules.png",
+      "rect": [
+        24,
+        39,
+        357,
+        243
+      ],
+      "pivot": [
+        178.5,
+        241
+      ],
+      "status": "prototype_static",
+      "category": "terrain"
+    },
+    "stone_middle": {
+      "id": "stone_middle",
+      "name_zh": "石岸·中段",
+      "image": "02_场景/terrain_modules.png",
+      "rect": [
+        411,
+        107,
+        600,
+        170
+      ],
+      "pivot": [
+        300.0,
+        168
+      ],
+      "status": "prototype_static",
+      "category": "terrain"
+    },
+    "stone_end_right": {
+      "id": "stone_end_right",
+      "name_zh": "石岸·右端",
+      "image": "02_场景/terrain_modules.png",
+      "rect": [
+        1045,
+        42,
+        334,
+        239
+      ],
+      "pivot": [
+        167.0,
+        237
+      ],
+      "status": "prototype_static",
+      "category": "terrain"
+    },
+    "stone_steps": {
+      "id": "stone_steps",
+      "name_zh": "石阶",
+      "image": "02_场景/terrain_modules.png",
+      "rect": [
+        1425,
+        92,
+        325,
+        174
+      ],
+      "pivot": [
+        162.5,
+        172
+      ],
+      "status": "prototype_static",
+      "category": "terrain"
+    },
+    "wood_dock": {
+      "id": "wood_dock",
+      "name_zh": "木栈道",
+      "image": "02_场景/terrain_modules.png",
+      "rect": [
+        24,
+        400,
+        457,
+        178
+      ],
+      "pivot": [
+        228.5,
+        176
+      ],
+      "status": "prototype_static",
+      "category": "terrain"
+    },
+    "rope_bridge": {
+      "id": "rope_bridge",
+      "name_zh": "绳桥",
+      "image": "02_场景/terrain_modules.png",
+      "rect": [
+        517,
+        357,
+        501,
+        197
+      ],
+      "pivot": [
+        250.5,
+        195
+      ],
+      "status": "prototype_static",
+      "category": "terrain"
+    },
+    "tile_roof": {
+      "id": "tile_roof",
+      "name_zh": "瓦屋顶",
+      "image": "02_场景/terrain_modules.png",
+      "rect": [
+        1059,
+        323,
+        452,
+        267
+      ],
+      "pivot": [
+        226.0,
+        265
+      ],
+      "status": "prototype_static",
+      "category": "terrain"
+    },
+    "ladder": {
+      "id": "ladder",
+      "name_zh": "木梯",
+      "image": "02_场景/terrain_modules.png",
+      "rect": [
+        1583,
+        283,
+        114,
+        322
+      ],
+      "pivot": [
+        57.0,
+        320
+      ],
+      "status": "prototype_static",
+      "category": "terrain"
+    },
+    "branch_platform": {
+      "id": "branch_platform",
+      "name_zh": "树枝平台",
+      "image": "02_场景/terrain_modules.png",
+      "rect": [
+        24,
+        625,
+        664,
+        197
+      ],
+      "pivot": [
+        332.0,
+        195
+      ],
+      "status": "prototype_static",
+      "category": "terrain"
+    },
+    "rock_ledge": {
+      "id": "rock_ledge",
+      "name_zh": "岩台",
+      "image": "02_场景/terrain_modules.png",
+      "rect": [
+        714,
+        628,
+        365,
+        224
+      ],
+      "pivot": [
+        182.5,
+        222
+      ],
+      "status": "prototype_static",
+      "category": "terrain"
+    },
+    "hanging_roots": {
+      "id": "hanging_roots",
+      "name_zh": "垂根",
+      "image": "02_场景/terrain_modules.png",
+      "rect": [
+        1134,
+        588,
+        161,
+        287
+      ],
+      "pivot": [
+        80.5,
+        285
+      ],
+      "status": "prototype_static",
+      "category": "terrain"
+    },
+    "water_strip": {
+      "id": "water_strip",
+      "name_zh": "水面",
+      "image": "02_场景/terrain_modules.png",
+      "rect": [
+        1348,
+        728,
+        403,
+        99
+      ],
+      "pivot": [
+        201.5,
+        97
+      ],
+      "status": "prototype_static",
+      "category": "terrain"
+    }
+  }
+}

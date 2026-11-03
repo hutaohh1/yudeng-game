@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "status": "keyframe prototype; anchor and anatomy cleanup required for production",
+  "animations": {
+    "azhao_carry_idle": {
+      "frames": [
+        "azhao_idle_0",
+        "azhao_idle_1",
+        "azhao_idle_2",
+        "azhao_idle_3"
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "azhao_carry_run": {
+      "frames": [
+        "azhao_run_0",
+        "azhao_run_1",
+        "azhao_run_2",
+        "azhao_run_3"
+      ],
+      "fps": 8,
+      "loop": true
+    },
+    "azhao_carry_jump": {
+      "frames": [
+        "azhao_jump_start",
+        "azhao_jump_apex",
+        "azhao_fall",
+        "azhao_land"
+      ],
+      "fps": 6,
+      "loop": false,
+      "note": "In engine select by vertical motion, not timer."
+    },
+    "azhao_carry_attack": {
+      "frames": [
+        "azhao_attack_windup",
+        "azhao_attack_strike",
+        "azhao_attack_recover"
+      ],
+      "fps": 8,
+      "loop": false,
+      "hit_frame": 1
+    },
+    "azhao_unlit_walk": {
+      "frames": [
+        "azhao_unlit_walk_0",
+        "azhao_unlit_walk_1",
+        "azhao_unlit_walk_2",
+        "azhao_unlit_walk_3"
+      ],
+      "fps": 8,
+      "loop": true
+    },
+    "azhao_climb": {
+      "frames": [
+        "azhao_climb_0",
+        "azhao_climb_1"
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "qiliang_walk": {
+      "frames": [
+        "qiliang_walk_0",
+        "qiliang_walk_1",
+        "qiliang_walk_2",
+        "qiliang_walk_3"
+      ],
+      "fps": 7,
+      "loop": true
+    },
+    "river_beast_walk": {
+      "frames": [
+        "river_beast_walk_0",
+        "river_beast_walk_1",
+        "river_beast_walk_2",
+        "river_beast_walk_3"
+      ],
+      "fps": 6,
+      "loop": true
+    },
+    "river_beast_attack": {
+      "frames": [
+        "river_beast_windup",
+        "river_beast_lunge",
+        "river_beast_hurt"
+      ],
+      "fps": 6,
+      "loop": false,
+      "hit_frame": 1,
+      "note": "Last frame is temporary recoil recovery; replace for final animation."
+    }
+  }
+}

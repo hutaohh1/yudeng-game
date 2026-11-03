@@ -1,0 +1,282 @@
+{
+  "image": "01_角色/azhao_actions.png",
+  "size": [
+    1254,
+    1254
+  ],
+  "coordinate_system": "top-left pixels; rect=[x,y,width,height]; pivot local to rect",
+  "frames": {
+    "azhao_idle_0": {
+      "id": "azhao_idle_0",
+      "name_zh": "阿照·提灯待机1",
+      "image": "01_角色/azhao_actions.png",
+      "rect": [
+        93,
+        11,
+        176,
+        294
+      ],
+      "pivot": [
+        88.0,
+        292
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao"
+    },
+    "azhao_idle_1": {
+      "id": "azhao_idle_1",
+      "name_zh": "阿照·提灯待机2",
+      "image": "01_角色/azhao_actions.png",
+      "rect": [
+        408,
+        15,
+        169,
+        290
+      ],
+      "pivot": [
+        84.5,
+        288
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao"
+    },
+    "azhao_idle_2": {
+      "id": "azhao_idle_2",
+      "name_zh": "阿照·提灯待机3",
+      "image": "01_角色/azhao_actions.png",
+      "rect": [
+        717,
+        15,
+        177,
+        290
+      ],
+      "pivot": [
+        88.5,
+        288
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao"
+    },
+    "azhao_idle_3": {
+      "id": "azhao_idle_3",
+      "name_zh": "阿照·提灯待机4",
+      "image": "01_角色/azhao_actions.png",
+      "rect": [
+        1023,
+        15,
+        186,
+        290
+      ],
+      "pivot": [
+        93.0,
+        288
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao"
+    },
+    "azhao_run_0": {
+      "id": "azhao_run_0",
+      "name_zh": "阿照·提灯跑步1",
+      "image": "01_角色/azhao_actions.png",
+      "rect": [
+        41,
+        363,
+        260,
+        249
+      ],
+      "pivot": [
+        130.0,
+        247
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao"
+    },
+    "azhao_run_1": {
+      "id": "azhao_run_1",
+      "name_zh": "阿照·提灯跑步2",
+      "image": "01_角色/azhao_actions.png",
+      "rect": [
+        366,
+        349,
+        243,
+        262
+      ],
+      "pivot": [
+        121.5,
+        260
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao"
+    },
+    "azhao_run_2": {
+      "id": "azhao_run_2",
+      "name_zh": "阿照·提灯跑步3",
+      "image": "01_角色/azhao_actions.png",
+      "rect": [
+        679,
+        347,
+        245,
+        259
+      ],
+      "pivot": [
+        122.5,
+        257
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao"
+    },
+    "azhao_run_3": {
+      "id": "azhao_run_3",
+      "name_zh": "阿照·提灯跑步4",
+      "image": "01_角色/azhao_actions.png",
+      "rect": [
+        985,
+        358,
+        260,
+        254
+      ],
+      "pivot": [
+        130.0,
+        252
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao"
+    },
+    "azhao_jump_start": {
+      "id": "azhao_jump_start",
+      "name_zh": "阿照·起跳",
+      "image": "01_角色/azhao_actions.png",
+      "rect": [
+        23,
+        707,
+        271,
+        214
+      ],
+      "pivot": [
+        135.5,
+        212
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao"
+    },
+    "azhao_jump_apex": {
+      "id": "azhao_jump_apex",
+      "name_zh": "阿照·腾空",
+      "image": "01_角色/azhao_actions.png",
+      "rect": [
+        353,
+        618,
+        268,
+        282
+      ],
+      "pivot": [
+        134.0,
+        280
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao"
+    },
+    "azhao_fall": {
+      "id": "azhao_fall",
+      "name_zh": "阿照·下落",
+      "image": "01_角色/azhao_actions.png",
+      "rect": [
+        653,
+        645,
+        275,
+        269
+      ],
+      "pivot": [
+        137.5,
+        267
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao"
+    },
+    "azhao_land": {
+      "id": "azhao_land",
+      "name_zh": "阿照·落地",
+      "image": "01_角色/azhao_actions.png",
+      "rect": [
+        980,
+        674,
+        260,
+        249
+      ],
+      "pivot": [
+        130.0,
+        247
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao"
+    },
+    "azhao_attack_windup": {
+      "id": "azhao_attack_windup",
+      "name_zh": "阿照·攻击蓄力",
+      "image": "01_角色/azhao_actions.png",
+      "rect": [
+        22,
+        940,
+        277,
+        273
+      ],
+      "pivot": [
+        138.5,
+        271
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao"
+    },
+    "azhao_attack_strike": {
+      "id": "azhao_attack_strike",
+      "name_zh": "阿照·攻击打出",
+      "image": "01_角色/azhao_actions.png",
+      "rect": [
+        346,
+        987,
+        363,
+        226
+      ],
+      "pivot": [
+        181.5,
+        224
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao"
+    },
+    "azhao_attack_recover": {
+      "id": "azhao_attack_recover",
+      "name_zh": "阿照·攻击收势",
+      "image": "01_角色/azhao_actions.png",
+      "rect": [
+        700,
+        964,
+        237,
+        251
+      ],
+      "pivot": [
+        118.5,
+        249
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao"
+    },
+    "azhao_dodge": {
+      "id": "azhao_dodge",
+      "name_zh": "阿照·闪避",
+      "image": "01_角色/azhao_actions.png",
+      "rect": [
+        976,
+        1038,
+        265,
+        173
+      ],
+      "pivot": [
+        132.5,
+        171
+      ],
+      "status": "prototype_keyframe",
+      "category": "azhao"
+    }
+  }
+}

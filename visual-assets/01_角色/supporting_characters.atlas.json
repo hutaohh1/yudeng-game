@@ -1,0 +1,214 @@
+{
+  "image": "01_角色/supporting_characters.png",
+  "size": [
+    1254,
+    1254
+  ],
+  "coordinate_system": "top-left pixels; rect=[x,y,width,height]; pivot local to rect",
+  "frames": {
+    "qiliang_walk_0": {
+      "id": "qiliang_walk_0",
+      "name_zh": "七两·行走1",
+      "image": "01_角色/supporting_characters.png",
+      "rect": [
+        70,
+        6,
+        206,
+        374
+      ],
+      "pivot": [
+        103.0,
+        372
+      ],
+      "status": "prototype_keyframe",
+      "category": "support"
+    },
+    "qiliang_walk_1": {
+      "id": "qiliang_walk_1",
+      "name_zh": "七两·行走2",
+      "image": "01_角色/supporting_characters.png",
+      "rect": [
+        369,
+        9,
+        207,
+        372
+      ],
+      "pivot": [
+        103.5,
+        370
+      ],
+      "status": "prototype_keyframe",
+      "category": "support"
+    },
+    "qiliang_walk_2": {
+      "id": "qiliang_walk_2",
+      "name_zh": "七两·行走3",
+      "image": "01_角色/supporting_characters.png",
+      "rect": [
+        655,
+        6,
+        245,
+        377
+      ],
+      "pivot": [
+        122.5,
+        375
+      ],
+      "status": "prototype_keyframe",
+      "category": "support"
+    },
+    "qiliang_walk_3": {
+      "id": "qiliang_walk_3",
+      "name_zh": "七两·行走4",
+      "image": "01_角色/supporting_characters.png",
+      "rect": [
+        978,
+        5,
+        233,
+        378
+      ],
+      "pivot": [
+        116.5,
+        376
+      ],
+      "status": "prototype_keyframe",
+      "category": "support"
+    },
+    "qiliang_idle": {
+      "id": "qiliang_idle",
+      "name_zh": "七两·看账簿",
+      "image": "01_角色/supporting_characters.png",
+      "rect": [
+        65,
+        394,
+        220,
+        370
+      ],
+      "pivot": [
+        110.0,
+        368
+      ],
+      "status": "prototype_keyframe",
+      "category": "support"
+    },
+    "qiliang_inspect": {
+      "id": "qiliang_inspect",
+      "name_zh": "七两·检查机关",
+      "image": "01_角色/supporting_characters.png",
+      "rect": [
+        342,
+        481,
+        260,
+        282
+      ],
+      "pivot": [
+        130.0,
+        280
+      ],
+      "status": "prototype_keyframe",
+      "category": "support"
+    },
+    "qiliang_channel": {
+      "id": "qiliang_channel",
+      "name_zh": "七两·入灯施法",
+      "image": "01_角色/supporting_characters.png",
+      "rect": [
+        686,
+        396,
+        284,
+        367
+      ],
+      "pivot": [
+        142.0,
+        365
+      ],
+      "status": "prototype_keyframe",
+      "category": "support"
+    },
+    "qiliang_rest": {
+      "id": "qiliang_rest",
+      "name_zh": "七两·休息",
+      "image": "01_角色/supporting_characters.png",
+      "rect": [
+        976,
+        517,
+        266,
+        247
+      ],
+      "pivot": [
+        133.0,
+        245
+      ],
+      "status": "prototype_keyframe",
+      "category": "support"
+    },
+    "dupo_idle": {
+      "id": "dupo_idle",
+      "name_zh": "渡婆·待机",
+      "image": "01_角色/supporting_characters.png",
+      "rect": [
+        20,
+        800,
+        271,
+        441
+      ],
+      "pivot": [
+        135.5,
+        439
+      ],
+      "status": "prototype_keyframe",
+      "category": "support"
+    },
+    "dupo_command": {
+      "id": "dupo_command",
+      "name_zh": "渡婆·唤水",
+      "image": "01_角色/supporting_characters.png",
+      "rect": [
+        341,
+        800,
+        261,
+        437
+      ],
+      "pivot": [
+        130.5,
+        435
+      ],
+      "status": "prototype_keyframe",
+      "category": "support"
+    },
+    "grain_keeper": {
+      "id": "grain_keeper",
+      "name_zh": "粮仓管事·禾婶",
+      "image": "01_角色/supporting_characters.png",
+      "rect": [
+        658,
+        771,
+        220,
+        472
+      ],
+      "pivot": [
+        110.0,
+        470
+      ],
+      "status": "prototype_keyframe",
+      "category": "support"
+    },
+    "ferryman": {
+      "id": "ferryman",
+      "name_zh": "渡夫·周叔",
+      "image": "01_角色/supporting_characters.png",
+      "rect": [
+        948,
+        770,
+        286,
+        469
+      ],
+      "pivot": [
+        143.0,
+        467
+      ],
+      "status": "prototype_keyframe",
+      "category": "support"
+    }
+  }
+}

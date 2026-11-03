@@ -1,0 +1,31 @@
+{
+  "atlas_regions": 84,
+  "backgrounds": 3,
+  "ui_icons": 18,
+  "ui_panels": 5,
+  "audio_files": 15,
+  "dialogue_lines": 23,
+  "checks": [
+    "All atlas rectangles inside image dimensions",
+    "All runtime sprite atlases have actual alpha transparency",
+    "All animation references resolve",
+    "All JSON parses",
+    "All WAV below digital clipping",
+    "Original images preserved",
+    "Both quest choice paths reach resolved state with evacuation prerequisite satisfied",
+    "Static preview image and document links resolve",
+    "Local HTTP browser preview visually checked; day/night and category controls work; no captured JS errors"
+  ],
+  "loop_boundary_jumps": {
+    "amb_river_loop": 0.005097,
+    "amb_night_loop": 0.001648,
+    "music_river_sketch_loop": 0.001709
+  },
+  "not_verified": [
+    "Engine runtime gameplay",
+    "Final animation continuity",
+    "Seamless terrain tiling",
+    "Final production audio mix",
+    "Direct file:// launch was not browser-tested; browser policy supports HTTP/HTTPS only"
+  ]
+}

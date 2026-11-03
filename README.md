@@ -26,6 +26,7 @@
 
 ## 更多入口
 
+- [视觉资产册](https://hutaohh1.github.io/yudeng-game/visual-assets/)：浏览角色、物件、场景、动作关键帧、界面与声音。
 - [机关练习](https://hutaohh1.github.io/yudeng-game/%E6%9C%BA%E5%85%B3%E7%BB%83%E4%B9%A0.html)：练习绞盘、证据案、分水石阵与闸机，不影响正式存档。
 - [美术预览](https://hutaohh1.github.io/yudeng-game/%E7%BE%8E%E6%9C%AF%E9%A2%84%E8%A7%88.html)：查看十四处地点和角色动作。
 

@@ -1,0 +1,26 @@
+{
+  "palette": {
+    "night": "#111f29",
+    "lantern": "#d6ae67",
+    "paper": "#f4e3bd",
+    "river": "#7cb7ab",
+    "danger": "#be685a"
+  },
+  "reference_resolution": [
+    1920,
+    1080
+  ],
+  "body_font": "system CJK sans-serif; not bundled",
+  "minimum_body_size_px": 24,
+  "panel_nine_slice_margins_px": [
+    40,
+    40,
+    40,
+    40
+  ],
+  "svg_import_scale": 1,
+  "icon_canvas": [
+    64,
+    64
+  ]
+}

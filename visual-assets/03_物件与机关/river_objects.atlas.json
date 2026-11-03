@@ -1,0 +1,282 @@
+{
+  "image": "03_物件与机关/river_objects.png",
+  "size": [
+    1254,
+    1254
+  ],
+  "coordinate_system": "top-left pixels; rect=[x,y,width,height]; pivot local to rect",
+  "frames": {
+    "lantern_on": {
+      "id": "lantern_on",
+      "name_zh": "手提灯·亮",
+      "image": "03_物件与机关/river_objects.png",
+      "rect": [
+        95,
+        34,
+        158,
+        320
+      ],
+      "pivot": [
+        79.0,
+        318
+      ],
+      "status": "prototype_static",
+      "category": "props"
+    },
+    "lantern_off": {
+      "id": "lantern_off",
+      "name_zh": "手提灯·灭",
+      "image": "03_物件与机关/river_objects.png",
+      "rect": [
+        389,
+        33,
+        158,
+        321
+      ],
+      "pivot": [
+        79.0,
+        319
+      ],
+      "status": "prototype_static",
+      "category": "props"
+    },
+    "lantern_post": {
+      "id": "lantern_post",
+      "name_zh": "挂灯柱",
+      "image": "03_物件与机关/river_objects.png",
+      "rect": [
+        687,
+        7,
+        185,
+        349
+      ],
+      "pivot": [
+        92.5,
+        347
+      ],
+      "status": "prototype_static",
+      "category": "props"
+    },
+    "town_lamp": {
+      "id": "town_lamp",
+      "name_zh": "镇灯",
+      "image": "03_物件与机关/river_objects.png",
+      "rect": [
+        941,
+        7,
+        263,
+        349
+      ],
+      "pivot": [
+        131.5,
+        347
+      ],
+      "status": "prototype_static",
+      "category": "props"
+    },
+    "stone_bridge": {
+      "id": "stone_bridge",
+      "name_zh": "石桥",
+      "image": "03_物件与机关/river_objects.png",
+      "rect": [
+        8,
+        451,
+        348,
+        180
+      ],
+      "pivot": [
+        174.0,
+        178
+      ],
+      "status": "prototype_static",
+      "category": "props"
+    },
+    "courtyard_wall": {
+      "id": "courtyard_wall",
+      "name_zh": "院墙",
+      "image": "03_物件与机关/river_objects.png",
+      "rect": [
+        365,
+        420,
+        262,
+        212
+      ],
+      "pivot": [
+        131.0,
+        210
+      ],
+      "status": "prototype_static",
+      "category": "props"
+    },
+    "willow_tree": {
+      "id": "willow_tree",
+      "name_zh": "古柳",
+      "image": "03_物件与机关/river_objects.png",
+      "rect": [
+        658,
+        371,
+        322,
+        292
+      ],
+      "pivot": [
+        161.0,
+        290
+      ],
+      "status": "prototype_static",
+      "category": "props"
+    },
+    "rock_arch": {
+      "id": "rock_arch",
+      "name_zh": "岩拱",
+      "image": "03_物件与机关/river_objects.png",
+      "rect": [
+        977,
+        393,
+        271,
+        268
+      ],
+      "pivot": [
+        135.5,
+        266
+      ],
+      "status": "prototype_static",
+      "category": "props"
+    },
+    "sluice_closed": {
+      "id": "sluice_closed",
+      "name_zh": "水闸·关闭",
+      "image": "03_物件与机关/river_objects.png",
+      "rect": [
+        19,
+        682,
+        303,
+        280
+      ],
+      "pivot": [
+        151.5,
+        278
+      ],
+      "status": "prototype_static",
+      "category": "props"
+    },
+    "sluice_open": {
+      "id": "sluice_open",
+      "name_zh": "水闸·开启",
+      "image": "03_物件与机关/river_objects.png",
+      "rect": [
+        344,
+        682,
+        303,
+        280
+      ],
+      "pivot": [
+        151.5,
+        278
+      ],
+      "status": "prototype_static",
+      "category": "props"
+    },
+    "waterwheel": {
+      "id": "waterwheel",
+      "name_zh": "水车",
+      "image": "03_物件与机关/river_objects.png",
+      "rect": [
+        666,
+        683,
+        277,
+        289
+      ],
+      "pivot": [
+        138.5,
+        287
+      ],
+      "status": "prototype_static",
+      "category": "props"
+    },
+    "lever": {
+      "id": "lever",
+      "name_zh": "拉杆",
+      "image": "03_物件与机关/river_objects.png",
+      "rect": [
+        953,
+        777,
+        273,
+        183
+      ],
+      "pivot": [
+        136.5,
+        181
+      ],
+      "status": "prototype_static",
+      "category": "props"
+    },
+    "ferry_boat": {
+      "id": "ferry_boat",
+      "name_zh": "渡船",
+      "image": "03_物件与机关/river_objects.png",
+      "rect": [
+        8,
+        1023,
+        374,
+        170
+      ],
+      "pivot": [
+        187.0,
+        168
+      ],
+      "status": "prototype_static",
+      "category": "props"
+    },
+    "cargo_crate": {
+      "id": "cargo_crate",
+      "name_zh": "货箱",
+      "image": "03_物件与机关/river_objects.png",
+      "rect": [
+        398,
+        1028,
+        252,
+        179
+      ],
+      "pivot": [
+        126.0,
+        177
+      ],
+      "status": "prototype_static",
+      "category": "props"
+    },
+    "grain_sacks": {
+      "id": "grain_sacks",
+      "name_zh": "粮袋",
+      "image": "03_物件与机关/river_objects.png",
+      "rect": [
+        673,
+        1010,
+        259,
+        204
+      ],
+      "pivot": [
+        129.5,
+        202
+      ],
+      "status": "prototype_static",
+      "category": "props"
+    },
+    "old_contract": {
+      "id": "old_contract",
+      "name_zh": "旧契卷轴",
+      "image": "03_物件与机关/river_objects.png",
+      "rect": [
+        956,
+        986,
+        294,
+        245
+      ],
+      "pivot": [
+        147.0,
+        243
+      ],
+      "status": "prototype_static",
+      "category": "props"
+    }
+  }
+}
