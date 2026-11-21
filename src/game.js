@@ -3,20 +3,25 @@
   const $=id=>document.getElementById(id), {Game,ROOMS}=window.YuCore, ASSETS=window.YU_ASSETS;
   const canvas=$('game'),ctx=canvas.getContext('2d'),images={},saveKey='yudeng_chapter1_game_v4';
   const portraitCtx=$('portrait').getContext('2d');
-  let model=null,playing=false,lastTime=0,accumulator=0,dialog=null,toastTime=0,roomTime=0,particles=[],hintTier=0,audioEnabled=true,currentAmbient=null,ambientNode=null,musicNode=null,objectiveLast='',healthLast=-1,loadedImages=0,transitionTime=0,questTime=0,saveFailed=false;
+  let model=null,playing=false,lastTime=0,accumulator=0,dialog=null,toastTime=0,roomTime=0,particles=[],hintTier=0,audioEnabled=true,currentAmbient=null,ambientNode=null,musicNode=null,objectiveLast='',healthLast=-1,transitionTime=0,questTime=0,saveFailed=false;
   const settings={largeText:false,reducedMotion:window.matchMedia('(prefers-reduced-motion: reduce)').matches,typewriter:true};
   try{audioEnabled=localStorage.getItem('yudeng_sound')!=='off';}catch{}
   try{const stored=JSON.parse(localStorage.getItem('yudeng_chapter1_settings')||'{}');for(const key of Object.keys(settings))if(typeof stored?.[key]==='boolean')settings[key]=stored[key];}catch{}
   const frames=ASSETS.frames;
   const keymap={KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',KeyW:'up',ArrowUp:'up',Space:'jump',KeyS:'down',ArrowDown:'down',KeyE:'interact',KeyQ:'recall',KeyJ:'attack',KeyR:'reset'};
   const blocked=()=>$('restart-confirmation').open||['dialogue','choice','journal','pause','ending','puzzle'].some(id=>!$(id).hidden);
-  function loadImage(name){return new Promise((ok,bad)=>{const i=new Image();i.onload=()=>{images[name]=i;loadedImages++;const progress=Math.round(loadedImages/ASSETS.images.length*100);$('load-progress').setAttribute('aria-valuenow',String(progress));$('load-progress').firstElementChild.style.width=progress+'%';$('load-caption').textContent='正为河镇点灯 · '+progress+'%';ok(i)};i.onerror=()=>bad(new Error(name));i.src='assets/'+name;});}
   function loadSave(){try{const v=JSON.parse(localStorage.getItem(saveKey));return v&&v.version===3&&Object.hasOwn(ROOMS,v.room)?v:null;}catch{return null;}}
   function progressText(saved){const minutes=Math.floor(Math.max(0,Number(saved.seconds)||0)/60);const stamp=Number.isFinite(saved.savedAt)?new Date(saved.savedAt).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'旧存档';return ROOMS[saved.room].name+' · 巡灯 '+minutes+' 分钟 · '+stamp;}
   function refreshSaveSummary(){const saved=loadSave();$('continue').hidden=!saved;$('save-summary').hidden=!saved;if(saved)$('save-summary').textContent='已记下：'+progressText(saved);}
   function save(snapshot){try{localStorage.setItem(saveKey,JSON.stringify({...snapshot,savedAt:Date.now()}));saveFailed=false;}catch{if(!saveFailed&&playing)showToast('进度暂时无法保存，请保留本页；可在暂停页查看状态。');saveFailed=true;}}
   let restartFocus=null;
-  function requestRestart(){const saved=loadSave();if(!saved){start();return;}restartFocus=document.activeElement;if(model)model.clearInput();$('restart-progress').textContent='已有行程：'+progressText(saved);$('restart-confirmation').showModal();$('restart-cancel').focus();}
+  function requestRestart(){const saved=loadSave();if(!saved){start();return;}restartFocus=document.activeElement;if(model)model.clearInput();$('restart-progress').textContent='已有行程：'+progressText(saved);const confirmation = $('restart-confirmation');
+    if (typeof confirmation.showModal === 'function') {
+      confirmation.showModal();
+      $('restart-cancel').focus();
+    } else if (window.confirm('重新巡灯会替换当前存档。确认重新开始吗？')) {
+      start();
+    }}
   function cancelRestart(){$('restart-confirmation').close();if(restartFocus?.isConnected)restartFocus.focus({preventScroll:true});}
   $('restart-cancel').onclick=cancelRestart;
   $('restart-confirm').onclick=()=>{$('restart-confirmation').close();start();};
@@ -127,5 +132,53 @@
   $('choice-safe').onclick=()=>{$('choice').hidden=true;model.choose('safe');consume();canvas.focus();};$('choice-fast').onclick=()=>{$('choice').hidden=true;model.choose('fast');consume();canvas.focus();};
   window.YuControls.bind({root:$('touch-controls'),getModel:()=>model,enabled:()=>!!model&&playing&&!blocked()});
   setInterval(()=>{if(model&&playing)save(model.snapshot());},15000);
-  applySettings();syncSound();refreshSaveSummary();$('continue').disabled=true;for(const id of ['choice','ending']){$(id).setAttribute('role','dialog');$(id).setAttribute('aria-modal','true');}Promise.all(ASSETS.images.map(loadImage)).then(()=>{$('start').disabled=false;$('continue').disabled=false;$('start').textContent='启程巡灯';$('load-progress').classList.add('complete');$('load-caption').textContent='进度自动保存在这台设备';if(dialog)drawPortrait(dialog.lines[dialog.index][0]);requestAnimationFrame(tick);}).catch(e=>{$('start').textContent='素材读取失败';$('load-error').hidden=false;$('load-error').textContent='有一个素材没有读到：'+e.message+'。请保持 assets 文件夹与游戏入口放在一起，解压完整游戏包后再打开。';});
+  applySettings();syncSound();refreshSaveSummary();$('continue').disabled=true;for(const id of ['choice','ending']){$(id).setAttribute('role','dialog');$(id).setAttribute('aria-modal','true');}
+  async function prepareGame() {
+    const progressBar = $('load-progress');
+    const retry = $('retry-load');
+    retry.disabled = true;
+    $('load-error').hidden = true;
+    $('start').textContent = '正在整理灯具…';
+    $('load-caption').textContent = '正在准备游戏素材';
+    const pending = ASSETS.images.filter(name => !images[name]);
+    let loaded = ASSETS.images.length - pending.length;
+    let failed = 0;
+    function updateProgress() {
+      const percent = Math.round(loaded / ASSETS.images.length * 100);
+      progressBar.setAttribute('aria-valuenow', String(percent));
+      progressBar.firstElementChild.style.width = percent + '%';
+      $('load-caption').textContent = '正在准备游戏素材 · ' + percent + '%';
+    }
+    updateProgress();
+    async function loadBatch() {
+      while (pending.length) {
+        const name = pending.shift();
+        try {
+          images[name] = await window.YuImages.gameImage(name);
+          loaded++;
+          updateProgress();
+        } catch (error) {
+          failed++;
+        }
+      }
+    }
+    // Limit concurrent downloads so the timeout does not include a long browser queue.
+    await Promise.all(Array.from({length: Math.min(4, pending.length)}, loadBatch));
+    if (failed) {
+      $('start').textContent = '素材读取失败';
+      $('load-caption').textContent = '部分素材未载入';
+      $('load-error-message').textContent = failed + ' 张图片未能载入。检查网络连接后，点击重试加载。';
+      $('load-error').hidden = false;
+      retry.disabled = false;
+      return;
+    }
+    $('start').disabled = false;
+    $('continue').disabled = false;
+    $('start').textContent = '启程巡灯';
+    progressBar.classList.add('complete');
+    $('load-caption').textContent = '进度自动保存在这台设备';
+    requestAnimationFrame(tick);
+  }
+  $('retry-load').onclick = prepareGame;
+  prepareGame();
 })();

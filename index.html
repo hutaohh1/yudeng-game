@@ -1,15 +1,16 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102329"><link rel="icon" href="assets/azhao.png"><title>余灯 · 第一章 河镇 · 精修版</title><link rel="stylesheet" href="src/style.css?v=polish-20261014-1"><link rel="stylesheet" href="src/polish.css?v=prompt-20261023-1"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102329"><link rel="icon" href="assets/web/favicon.png"><title>余灯 · 第一章 河镇 · 精修版</title><link rel="stylesheet" href="src/style.css?v=20261121-1"><link rel="stylesheet" href="src/polish.css?v=prompt-20261023-1"></head>
 <body>
 <main id="app">
   <section id="title-screen" class="screen">
-    <img class="title-art" src="assets/town_night.png" alt="长夜中的河镇与灯火">
+    <picture><source srcset="assets/web/town_night.webp" type="image/webp"><img class="title-art" src="assets/town_night.png" alt="长夜中的河镇与灯火"></picture>
     <div class="title-shade"></div><div class="title-top"><span>山川归夜 · 灯火留人</span><button id="title-sound" class="quiet">声音：开启</button></div>
     <div class="title-copy"><div class="eyebrow">第一章 · 河镇</div><h1>余灯</h1><p class="tagline">一盏灯，照两条路。</p><p class="intro">收灯令上只有一句话：放弃河镇。<br>而灯下的人，还在等一个天亮。</p>
     <div class="title-actions"><button id="start" class="primary" disabled>正在整理灯具…</button><button id="continue" class="outline" hidden>继续巡灯</button></div><p id="save-summary" class="save-summary" hidden></p><div id="load-progress" role="progressbar" aria-label="准备游戏素材" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div><p id="load-caption" class="small" role="status">正为河镇点灯</p><div class="title-notes"><span>十四处可探索场景</span><span>物证推理 · 光影机关 · 水路调度</span><span>线索可随时查阅，提示由你决定</span></div></div>
     <div class="title-bottom"><span>东方奇幻 · 横版探索 · 光影解谜</span><span>A / D 移动　空格跳跃　E 交互</span></div>
-    <div id="load-error" role="alert" hidden></div>
+    <div id="load-error" hidden><p id="load-error-message" role="alert"></p><button id="retry-load" class="quiet" type="button">重试加载</button></div>
+    <noscript><p class="title-bottom">请在支持 JavaScript 的浏览器中打开游戏。</p></noscript>
   </section>
   <section id="game-screen" class="screen" hidden>
     <div id="frame">
@@ -30,5 +31,5 @@
   </section>
 </main>
 <dialog id="restart-confirmation" class="restart-dialog" aria-labelledby="restart-heading"><div class="eyebrow">重新启程</div><h2 id="restart-heading">要重新巡灯吗？</h2><p>当前章节的存档将被新行程替换。取消可以继续已有进度。</p><p id="restart-progress" class="save-summary"></p><div class="restart-actions"><button id="restart-cancel" class="primary" autofocus>保留进度</button><button id="restart-confirm" class="outline">确认重新开始</button></div></dialog>
-<script src="src/asset_data.js?v=polish-20261014-1"></script><script src="src/core.js?v=polish-20261014-1"></script><script src="src/chapter.js?v=npc-20261023-1"></script><script src="src/nature.js?v=npc-20261023-1"></script><script src="src/puzzles.js?v=polish-20261014-1"></script><script src="src/controls.js?v=polish-20261014-1"></script><script src="src/game.js?v=prompt-20261023-1"></script>
+<script src="src/image-loader.js?v=20261121-1"></script><script src="src/asset_data.js?v=polish-20261014-1"></script><script src="src/core.js?v=polish-20261014-1"></script><script src="src/chapter.js?v=npc-20261023-1"></script><script src="src/nature.js?v=20261121-1"></script><script src="src/puzzles.js?v=polish-20261014-1"></script><script src="src/controls.js?v=polish-20261014-1"></script><script src="src/game.js?v=20261121-1"></script>
 </body></html>
