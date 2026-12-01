@@ -156,3 +156,17 @@ def export_zip(root, entries, metadata):
                 data = BytesIO()
                 cels[frame].save(data, "PNG", optimize=True)
                 output.writestr(f"关键帧/{action}/{index:02d}.png", data.getvalue())
+
+
+def export_previews(root, entries, animations):
+    directory = root / "visual-assets" / "motion"
+    directory.mkdir(exist_ok=True)
+    cels = {entry[0]: entry[2] for entry in entries}
+    for action, animation in animations.items():
+        images = [cels[key] for key in animation["frames"]]
+        width = max(image.width for image in images)
+        height = max(image.height for image in images)
+        sheet = Image.new("RGBA", (width * 4, height * 2))
+        for index, image in enumerate(images):
+            sheet.alpha_composite(image, (index % 4 * width, index // 4 * height))
+        sheet.save(directory / (action + ".webp"), quality=82, method=6)

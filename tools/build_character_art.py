@@ -6,7 +6,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from painted_motion import export_zip, replace_motion
+from painted_motion import export_previews, export_zip, replace_motion
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -167,6 +167,7 @@ if (window.YU_ASSETS) {
         encoding="utf-8", newline="\n",
     )
     export_zip(ROOT, entries, metadata)
+    export_previews(ROOT, entries, animations)
 
 
 if __name__ == "__main__":

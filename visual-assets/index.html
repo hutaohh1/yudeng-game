@@ -71,7 +71,32 @@ async function renderStage(){
   }
 }
 for(const id of ['day','night','spot'])document.getElementById(id).onclick=()=>{mode=id;for(const k of ['day','night','spot'])document.getElementById(k).setAttribute('aria-pressed',String(k===id));renderStage()};document.querySelector('#lampX').oninput=renderStage;
-async function gallery(filter='all'){const grid=document.querySelector('#grid');grid.replaceChildren();const list=stillAssets.filter(a=>filter==='all'||a.category===filter||(filter==='characters'&&['azhao','azhao_unlit','support'].includes(a.category)));for(const a of list){const card=document.createElement('article');card.className='card';const c=document.createElement('canvas');c.width=320;c.height=260;c.setAttribute('aria-label',a.name_zh);const caption=document.createElement('div');caption.className='caption';caption.innerHTML='<strong>'+a.name_zh+'</strong><small>'+a.id+'<br>'+a.rect.join(' / ')+'</small>';card.append(c,caption);grid.append(card);load(a.image).then(im=>draw(c.getContext('2d'),im,a,320,260)).catch(e=>{caption.textContent='加载失败 '+e.message})}}
+const stillCanvases=new WeakMap();
+const galleryObserver=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+    if(!entry.isIntersecting)continue;
+    const c=entry.target,a=stillCanvases.get(c);
+    galleryObserver.unobserve(c);
+    load(a.image).then(im=>draw(c.getContext('2d'),im,a,320,260)).catch(e=>{
+      if(c.isConnected)c.nextElementSibling.textContent='加载失败 '+e.message;
+    });
+  }
+},{rootMargin:'180px'});
+function gallery(filter='all'){
+  const grid=document.querySelector('#grid');
+  galleryObserver.disconnect();
+  grid.replaceChildren();
+  const list=stillAssets.filter(a=>filter==='all'||a.category===filter||(filter==='characters'&&['azhao','azhao_unlit','support'].includes(a.category)));
+  for(const a of list){
+    const card=document.createElement('article');card.className='card';
+    const c=document.createElement('canvas');c.width=320;c.height=260;c.setAttribute('aria-label',a.name_zh);
+    const caption=document.createElement('div');caption.className='caption';
+    caption.innerHTML='<strong>'+a.name_zh+'</strong><small>'+a.id+'<br>'+a.rect.join(' / ')+'</small>';
+    card.append(c,caption);grid.append(card);
+    stillCanvases.set(c,a);
+    galleryObserver.observe(c);
+  }
+}
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));gallery(b.dataset.filter)});
 const sel=document.querySelector('#animSelect'),seek=document.querySelector('#animFrame');
 const toggle=document.querySelector('#animToggle'),poseLabel=document.querySelector('#animPose');
@@ -91,8 +116,20 @@ function play(value){
   playing=value;
   toggle.textContent=playing?'暂停':'播放';
 }
+function loadMotion(action,id){
+  const frame=assetsById.get(id);
+  const clip=characterArt.animations[action];
+  if(!clip)return load(frame.image).then(image=>({image,frame}));
+  const index=clip.frames.indexOf(id);
+  const src=`./motion/${action}.webp?v=${characterArt.revision}`;
+  return YuImages.load(src).then(image=>{
+    const [,,w,h]=frame.rect;
+    const rect=[index%4*(image.width/4),Math.floor(index/4)*(image.height/2),w,h];
+    return {image,frame:{...frame,rect}};
+  }).catch(()=>load(frame.image).then(image=>({image,frame})));
+}
 function selectAnimation(){
-  const action=DATA.animations[sel.value];
+  const key=sel.value,action=DATA.animations[key];
   durations=action.durationMs||action.frames.map(()=>1000/action.fps);
   loopTime=0;
   starts=durations.map(duration=>{const start=loopTime;loopTime+=duration;return start;});
@@ -114,7 +151,7 @@ function selectAnimation(){
     button.title=frame.name_zh;
     button.append(canvas,label);
     button.onclick=()=>seekFrame(index);
-    load(frame.image).then(image=>{
+    loadMotion(key,id).then(({image,frame})=>{
       const ctx=canvas.getContext('2d');
       if(frame.displayHeight)drawMotion(ctx,image,frame,0,.39);
       else draw(ctx,image,frame,canvas.width,canvas.height);
@@ -145,7 +182,7 @@ function animate(t){
     seek.setAttribute('aria-valuetext',frame.name_zh);
     poseLabel.textContent=`${index+1} / ${action.frames.length} · ${frame.name_zh}`;
     Array.from(strip.children).forEach((button,n)=>button.setAttribute('aria-current',String(n===index)));
-    load(frame.image).then(image=>{
+    loadMotion(sel.value,id).then(({image,frame})=>{
       if(request===frameRequest){frameImage=image;activeFrame=frame;}
     }).catch(()=>{if(request===frameRequest)poseLabel.textContent='动作图片载入失败，请重新选择动作。';});
   }
