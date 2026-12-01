@@ -1,9 +1,9 @@
 {
   "image": "../../assets/river_town_cast.png",
-  "revision": "20261201-2",
+  "revision": "20261201-3",
   "size": [
     1500,
-    5907
+    5859
   ],
   "frames": [
     {
@@ -13,12 +13,12 @@
       "rect": [
         8,
         8,
-        265,
-        173
+        376,
+        242
       ],
       "pivot": [
-        151,
-        173
+        202,
+        242
       ],
       "displayHeight": 85,
       "category": "azhao"
@@ -28,7 +28,7 @@
       "name_zh": "七两·看账簿",
       "file": "river_town_cast.png",
       "rect": [
-        281,
+        392,
         8,
         220,
         343
@@ -45,7 +45,7 @@
       "name_zh": "七两·检查机关",
       "file": "river_town_cast.png",
       "rect": [
-        509,
+        620,
         8,
         260,
         253
@@ -62,7 +62,7 @@
       "name_zh": "七两·入灯施法",
       "file": "river_town_cast.png",
       "rect": [
-        777,
+        888,
         8,
         284,
         343
@@ -79,7 +79,7 @@
       "name_zh": "七两·休息",
       "file": "river_town_cast.png",
       "rect": [
-        1069,
+        1180,
         8,
         266,
         221
@@ -96,8 +96,8 @@
       "name_zh": "七两·蓄力",
       "file": "river_town_cast.png",
       "rect": [
-        1343,
         8,
+        359,
         120,
         187
       ],
@@ -113,16 +113,16 @@
       "name_zh": "七两·蹬地",
       "file": "river_town_cast.png",
       "rect": [
-        8,
+        136,
         359,
-        125,
-        196
+        135,
+        204
       ],
       "pivot": [
-        62,
-        199
+        81,
+        201
       ],
-      "displayHeight": 98.0,
+      "displayHeight": 102.0,
       "category": "support"
     },
     {
@@ -130,7 +130,7 @@
       "name_zh": "七两·上升收腿",
       "file": "river_town_cast.png",
       "rect": [
-        141,
+        279,
         359,
         121,
         180
@@ -147,16 +147,16 @@
       "name_zh": "七两·腾空屈膝",
       "file": "river_town_cast.png",
       "rect": [
-        270,
+        408,
         359,
-        119,
-        166
+        121,
+        177
       ],
       "pivot": [
-        61,
-        195
+        67,
+        197
       ],
-      "displayHeight": 83.0,
+      "displayHeight": 88.5,
       "category": "support"
     },
     {
@@ -164,13 +164,13 @@
       "name_zh": "七两·下落伸脚",
       "file": "river_town_cast.png",
       "rect": [
-        397,
+        537,
         359,
-        126,
+        134,
         197
       ],
       "pivot": [
-        63,
+        72,
         197
       ],
       "displayHeight": 98.5,
@@ -181,16 +181,16 @@
       "name_zh": "七两·触地屈膝",
       "file": "river_town_cast.png",
       "rect": [
-        531,
+        679,
         359,
-        125,
-        183
+        122,
+        186
       ],
       "pivot": [
-        60,
-        182
+        67,
+        183
       ],
-      "displayHeight": 91.5,
+      "displayHeight": 93.0,
       "category": "support"
     },
     {
@@ -198,7 +198,7 @@
       "name_zh": "七两·回稳",
       "file": "river_town_cast.png",
       "rect": [
-        664,
+        809,
         359,
         119,
         191
@@ -215,7 +215,7 @@
       "name_zh": "七两·左脚触地",
       "file": "river_town_cast.png",
       "rect": [
-        791,
+        936,
         359,
         117,
         196
@@ -232,7 +232,7 @@
       "name_zh": "七两·左脚承重",
       "file": "river_town_cast.png",
       "rect": [
-        916,
+        1061,
         359,
         118,
         193
@@ -249,7 +249,7 @@
       "name_zh": "七两·右脚过步",
       "file": "river_town_cast.png",
       "rect": [
-        1042,
+        1187,
         359,
         118,
         196
@@ -266,7 +266,7 @@
       "name_zh": "七两·左脚蹬地",
       "file": "river_town_cast.png",
       "rect": [
-        1168,
+        1313,
         359,
         117,
         196
@@ -283,8 +283,8 @@
       "name_zh": "七两·右脚触地",
       "file": "river_town_cast.png",
       "rect": [
-        1293,
-        359,
+        8,
+        571,
         120,
         196
       ],
@@ -300,8 +300,8 @@
       "name_zh": "七两·右脚承重",
       "file": "river_town_cast.png",
       "rect": [
-        8,
-        564,
+        136,
+        571,
         118,
         194
       ],
@@ -317,8 +317,8 @@
       "name_zh": "七两·左脚过步",
       "file": "river_town_cast.png",
       "rect": [
-        134,
-        564,
+        262,
+        571,
         118,
         197
       ],
@@ -334,8 +334,8 @@
       "name_zh": "七两·右脚蹬地",
       "file": "river_town_cast.png",
       "rect": [
-        260,
-        564,
+        388,
+        571,
         117,
         197
       ],
@@ -351,8 +351,8 @@
       "name_zh": "渡婆·左脚触地",
       "file": "river_town_cast.png",
       "rect": [
-        385,
-        564,
+        513,
+        571,
         164,
         259
       ],
@@ -368,8 +368,8 @@
       "name_zh": "渡婆·左脚承重",
       "file": "river_town_cast.png",
       "rect": [
-        557,
-        564,
+        685,
+        571,
         165,
         259
       ],
@@ -385,8 +385,8 @@
       "name_zh": "渡婆·右脚过步",
       "file": "river_town_cast.png",
       "rect": [
-        730,
-        564,
+        858,
+        571,
         165,
         260
       ],
@@ -402,8 +402,8 @@
       "name_zh": "渡婆·左脚蹬地",
       "file": "river_town_cast.png",
       "rect": [
-        903,
-        564,
+        1031,
+        571,
         164,
         260
       ],
@@ -419,8 +419,8 @@
       "name_zh": "渡婆·右脚触地",
       "file": "river_town_cast.png",
       "rect": [
-        1075,
-        564,
+        1203,
+        571,
         164,
         259
       ],
@@ -436,8 +436,8 @@
       "name_zh": "渡婆·右脚承重",
       "file": "river_town_cast.png",
       "rect": [
-        1247,
-        564,
+        8,
+        839,
         165,
         259
       ],
@@ -453,8 +453,8 @@
       "name_zh": "渡婆·左脚过步",
       "file": "river_town_cast.png",
       "rect": [
-        8,
-        832,
+        181,
+        839,
         165,
         259
       ],
@@ -470,8 +470,8 @@
       "name_zh": "渡婆·右脚蹬地",
       "file": "river_town_cast.png",
       "rect": [
-        181,
-        832,
+        354,
+        839,
         164,
         259
       ],
@@ -487,8 +487,8 @@
       "name_zh": "渡婆",
       "file": "river_town_cast.png",
       "rect": [
-        353,
-        832,
+        526,
+        839,
         271,
         429
       ],
@@ -504,8 +504,8 @@
       "name_zh": "渡婆·唤水",
       "file": "river_town_cast.png",
       "rect": [
-        632,
-        832,
+        805,
+        839,
         261,
         425
       ],
@@ -521,8 +521,8 @@
       "name_zh": "禾婶／搬运工·左脚触地",
       "file": "river_town_cast.png",
       "rect": [
-        901,
-        832,
+        1074,
+        839,
         117,
         242
       ],
@@ -538,8 +538,8 @@
       "name_zh": "禾婶／搬运工·左脚承重",
       "file": "river_town_cast.png",
       "rect": [
-        1026,
-        832,
+        1199,
+        839,
         117,
         240
       ],
@@ -555,8 +555,8 @@
       "name_zh": "禾婶／搬运工·右脚过步",
       "file": "river_town_cast.png",
       "rect": [
-        1151,
-        832,
+        1324,
+        839,
         117,
         243
       ],
@@ -572,8 +572,8 @@
       "name_zh": "禾婶／搬运工·左脚蹬地",
       "file": "river_town_cast.png",
       "rect": [
+        8,
         1276,
-        832,
         116,
         243
       ],
@@ -589,8 +589,8 @@
       "name_zh": "禾婶／搬运工·右脚触地",
       "file": "river_town_cast.png",
       "rect": [
-        8,
-        1269,
+        132,
+        1276,
         117,
         242
       ],
@@ -606,8 +606,8 @@
       "name_zh": "禾婶／搬运工·右脚承重",
       "file": "river_town_cast.png",
       "rect": [
-        133,
-        1269,
+        257,
+        1276,
         117,
         240
       ],
@@ -623,8 +623,8 @@
       "name_zh": "禾婶／搬运工·左脚过步",
       "file": "river_town_cast.png",
       "rect": [
-        258,
-        1269,
+        382,
+        1276,
         117,
         243
       ],
@@ -640,8 +640,8 @@
       "name_zh": "禾婶／搬运工·右脚蹬地",
       "file": "river_town_cast.png",
       "rect": [
-        383,
-        1269,
+        507,
+        1276,
         116,
         243
       ],
@@ -657,8 +657,8 @@
       "name_zh": "禾婶",
       "file": "river_town_cast.png",
       "rect": [
-        507,
-        1269,
+        631,
+        1276,
         220,
         461
       ],
@@ -674,16 +674,16 @@
       "name_zh": "周叔·左脚触地",
       "file": "river_town_cast.png",
       "rect": [
-        735,
-        1269,
-        154,
-        246
+        859,
+        1276,
+        163,
+        249
       ],
       "pivot": [
-        78,
-        245
+        88,
+        247
       ],
-      "displayHeight": 123.0,
+      "displayHeight": 124.5,
       "category": "support"
     },
     {
@@ -691,16 +691,16 @@
       "name_zh": "周叔·左脚承重",
       "file": "river_town_cast.png",
       "rect": [
-        897,
-        1269,
-        153,
-        244
+        1030,
+        1276,
+        162,
+        247
       ],
       "pivot": [
-        77,
-        243
+        87,
+        245
       ],
-      "displayHeight": 122.0,
+      "displayHeight": 123.5,
       "category": "support"
     },
     {
@@ -708,16 +708,16 @@
       "name_zh": "周叔·右脚过步",
       "file": "river_town_cast.png",
       "rect": [
-        1058,
-        1269,
-        153,
-        248
+        1200,
+        1276,
+        162,
+        250
       ],
       "pivot": [
-        77,
-        247
+        87,
+        248
       ],
-      "displayHeight": 124.0,
+      "displayHeight": 125.0,
       "category": "support"
     },
     {
@@ -725,16 +725,16 @@
       "name_zh": "周叔·左脚蹬地",
       "file": "river_town_cast.png",
       "rect": [
-        1219,
-        1269,
-        154,
-        248
+        8,
+        1745,
+        163,
+        250
       ],
       "pivot": [
-        78,
-        247
+        88,
+        248
       ],
-      "displayHeight": 124.0,
+      "displayHeight": 125.0,
       "category": "support"
     },
     {
@@ -742,16 +742,16 @@
       "name_zh": "周叔·右脚触地",
       "file": "river_town_cast.png",
       "rect": [
-        8,
-        1738,
-        154,
-        246
+        179,
+        1745,
+        163,
+        249
       ],
       "pivot": [
-        78,
-        245
+        88,
+        247
       ],
-      "displayHeight": 123.0,
+      "displayHeight": 124.5,
       "category": "support"
     },
     {
@@ -759,16 +759,16 @@
       "name_zh": "周叔·右脚承重",
       "file": "river_town_cast.png",
       "rect": [
-        170,
-        1738,
-        153,
-        242
+        350,
+        1745,
+        162,
+        247
       ],
       "pivot": [
-        77,
-        243
+        87,
+        245
       ],
-      "displayHeight": 121.0,
+      "displayHeight": 123.5,
       "category": "support"
     },
     {
@@ -776,16 +776,16 @@
       "name_zh": "周叔·左脚过步",
       "file": "river_town_cast.png",
       "rect": [
-        331,
-        1738,
-        153,
-        246
+        520,
+        1745,
+        162,
+        250
       ],
       "pivot": [
-        77,
-        247
+        87,
+        248
       ],
-      "displayHeight": 123.0,
+      "displayHeight": 125.0,
       "category": "support"
     },
     {
@@ -793,16 +793,16 @@
       "name_zh": "周叔·右脚蹬地",
       "file": "river_town_cast.png",
       "rect": [
-        492,
-        1738,
-        154,
-        246
+        690,
+        1745,
+        163,
+        250
       ],
       "pivot": [
-        78,
-        247
+        88,
+        248
       ],
-      "displayHeight": 123.0,
+      "displayHeight": 125.0,
       "category": "support"
     },
     {
@@ -810,8 +810,8 @@
       "name_zh": "周叔",
       "file": "river_town_cast.png",
       "rect": [
-        654,
-        1738,
+        861,
+        1745,
         286,
         457
       ],
@@ -827,8 +827,8 @@
       "name_zh": "沈先生·左脚触地",
       "file": "river_town_cast.png",
       "rect": [
-        948,
-        1738,
+        1155,
+        1745,
         137,
         245
       ],
@@ -844,8 +844,8 @@
       "name_zh": "沈先生·左脚承重",
       "file": "river_town_cast.png",
       "rect": [
-        1093,
-        1738,
+        1300,
+        1745,
         140,
         243
       ],
@@ -861,8 +861,8 @@
       "name_zh": "沈先生·右脚过步",
       "file": "river_town_cast.png",
       "rect": [
-        1241,
-        1738,
+        8,
+        2210,
         139,
         246
       ],
@@ -878,8 +878,8 @@
       "name_zh": "沈先生·左脚蹬地",
       "file": "river_town_cast.png",
       "rect": [
-        8,
-        2203,
+        155,
+        2210,
         138,
         246
       ],
@@ -895,8 +895,8 @@
       "name_zh": "沈先生·右脚触地",
       "file": "river_town_cast.png",
       "rect": [
-        154,
-        2203,
+        301,
+        2210,
         137,
         245
       ],
@@ -912,8 +912,8 @@
       "name_zh": "沈先生·右脚承重",
       "file": "river_town_cast.png",
       "rect": [
-        299,
-        2203,
+        446,
+        2210,
         140,
         243
       ],
@@ -929,8 +929,8 @@
       "name_zh": "沈先生·左脚过步",
       "file": "river_town_cast.png",
       "rect": [
-        447,
-        2203,
+        594,
+        2210,
         139,
         246
       ],
@@ -946,8 +946,8 @@
       "name_zh": "沈先生·右脚蹬地",
       "file": "river_town_cast.png",
       "rect": [
-        594,
-        2203,
+        741,
+        2210,
         138,
         246
       ],
@@ -963,8 +963,8 @@
       "name_zh": "沈先生",
       "file": "river_town_cast.png",
       "rect": [
-        740,
-        2203,
+        887,
+        2210,
         364,
         647
       ],
@@ -980,16 +980,16 @@
       "name_zh": "阿绫·左脚触地",
       "file": "river_town_cast.png",
       "rect": [
-        1112,
-        2203,
-        166,
-        192
+        1259,
+        2210,
+        174,
+        197
       ],
       "pivot": [
-        71,
-        191
+        74,
+        194
       ],
-      "displayHeight": 96.0,
+      "displayHeight": 98.5,
       "category": "support"
     },
     {
@@ -997,16 +997,16 @@
       "name_zh": "阿绫·左脚承重",
       "file": "river_town_cast.png",
       "rect": [
-        1286,
-        2203,
-        167,
-        189
+        8,
+        2865,
+        175,
+        195
       ],
       "pivot": [
-        70,
-        189
+        73,
+        192
       ],
-      "displayHeight": 94.5,
+      "displayHeight": 97.5,
       "category": "support"
     },
     {
@@ -1014,16 +1014,16 @@
       "name_zh": "阿绫·右脚过步",
       "file": "river_town_cast.png",
       "rect": [
-        8,
-        2858,
-        167,
-        193
+        191,
+        2865,
+        175,
+        198
       ],
       "pivot": [
-        71,
-        193
+        74,
+        195
       ],
-      "displayHeight": 96.5,
+      "displayHeight": 99.0,
       "category": "support"
     },
     {
@@ -1031,16 +1031,16 @@
       "name_zh": "阿绫·左脚蹬地",
       "file": "river_town_cast.png",
       "rect": [
-        183,
-        2858,
-        166,
-        192
+        374,
+        2865,
+        174,
+        198
       ],
       "pivot": [
-        71,
-        192
+        74,
+        195
       ],
-      "displayHeight": 96.0,
+      "displayHeight": 99.0,
       "category": "support"
     },
     {
@@ -1048,16 +1048,16 @@
       "name_zh": "阿绫·右脚触地",
       "file": "river_town_cast.png",
       "rect": [
-        357,
-        2858,
-        166,
-        192
+        556,
+        2865,
+        174,
+        197
       ],
       "pivot": [
-        71,
-        191
+        74,
+        194
       ],
-      "displayHeight": 96.0,
+      "displayHeight": 98.5,
       "category": "support"
     },
     {
@@ -1065,16 +1065,16 @@
       "name_zh": "阿绫·右脚承重",
       "file": "river_town_cast.png",
       "rect": [
-        531,
-        2858,
-        167,
-        190
+        738,
+        2865,
+        175,
+        195
       ],
       "pivot": [
-        70,
-        189
+        73,
+        192
       ],
-      "displayHeight": 95.0,
+      "displayHeight": 97.5,
       "category": "support"
     },
     {
@@ -1082,16 +1082,16 @@
       "name_zh": "阿绫·左脚过步",
       "file": "river_town_cast.png",
       "rect": [
-        706,
-        2858,
-        167,
-        194
+        921,
+        2865,
+        175,
+        198
       ],
       "pivot": [
-        71,
-        193
+        74,
+        195
       ],
-      "displayHeight": 97.0,
+      "displayHeight": 99.0,
       "category": "support"
     },
     {
@@ -1099,16 +1099,16 @@
       "name_zh": "阿绫·右脚蹬地",
       "file": "river_town_cast.png",
       "rect": [
-        881,
-        2858,
-        166,
-        193
+        1104,
+        2865,
+        174,
+        198
       ],
       "pivot": [
-        71,
-        192
+        74,
+        195
       ],
-      "displayHeight": 96.5,
+      "displayHeight": 99.0,
       "category": "support"
     },
     {
@@ -1116,8 +1116,8 @@
       "name_zh": "阿绫",
       "file": "river_town_cast.png",
       "rect": [
-        1055,
-        2858,
+        8,
+        3071,
         386,
         450
       ],
@@ -1133,8 +1133,8 @@
       "name_zh": "陈墨·左脚触地",
       "file": "river_town_cast.png",
       "rect": [
-        8,
-        3316,
+        402,
+        3071,
         138,
         251
       ],
@@ -1150,8 +1150,8 @@
       "name_zh": "陈墨·左脚承重",
       "file": "river_town_cast.png",
       "rect": [
-        154,
-        3316,
+        548,
+        3071,
         136,
         249
       ],
@@ -1167,8 +1167,8 @@
       "name_zh": "陈墨·右脚过步",
       "file": "river_town_cast.png",
       "rect": [
-        298,
-        3316,
+        692,
+        3071,
         137,
         253
       ],
@@ -1184,8 +1184,8 @@
       "name_zh": "陈墨·左脚蹬地",
       "file": "river_town_cast.png",
       "rect": [
-        443,
-        3316,
+        837,
+        3071,
         138,
         253
       ],
@@ -1201,8 +1201,8 @@
       "name_zh": "陈墨·右脚触地",
       "file": "river_town_cast.png",
       "rect": [
-        589,
-        3316,
+        983,
+        3071,
         138,
         251
       ],
@@ -1218,8 +1218,8 @@
       "name_zh": "陈墨·右脚承重",
       "file": "river_town_cast.png",
       "rect": [
-        735,
-        3316,
+        1129,
+        3071,
         136,
         248
       ],
@@ -1235,8 +1235,8 @@
       "name_zh": "陈墨·左脚过步",
       "file": "river_town_cast.png",
       "rect": [
-        879,
-        3316,
+        1273,
+        3071,
         137,
         252
       ],
@@ -1252,8 +1252,8 @@
       "name_zh": "陈墨·右脚蹬地",
       "file": "river_town_cast.png",
       "rect": [
-        1024,
-        3316,
+        8,
+        3529,
         138,
         252
       ],
@@ -1269,8 +1269,8 @@
       "name_zh": "陈墨",
       "file": "river_town_cast.png",
       "rect": [
-        8,
-        3577,
+        154,
+        3529,
         363,
         645
       ],
@@ -1286,16 +1286,16 @@
       "name_zh": "老严·左脚触地",
       "file": "river_town_cast.png",
       "rect": [
-        379,
-        3577,
-        156,
-        239
+        525,
+        3529,
+        160,
+        242
       ],
       "pivot": [
-        67,
-        237
+        69,
+        239
       ],
-      "displayHeight": 119.5,
+      "displayHeight": 121.0,
       "category": "support"
     },
     {
@@ -1303,16 +1303,16 @@
       "name_zh": "老严·左脚承重",
       "file": "river_town_cast.png",
       "rect": [
-        543,
-        3577,
-        156,
-        237
+        693,
+        3529,
+        161,
+        240
       ],
       "pivot": [
-        65,
-        235
+        68,
+        237
       ],
-      "displayHeight": 118.5,
+      "displayHeight": 120.0,
       "category": "support"
     },
     {
@@ -1320,16 +1320,16 @@
       "name_zh": "老严·右脚过步",
       "file": "river_town_cast.png",
       "rect": [
-        707,
-        3577,
-        156,
-        241
+        862,
+        3529,
+        160,
+        243
       ],
       "pivot": [
-        66,
-        239
+        68,
+        240
       ],
-      "displayHeight": 120.5,
+      "displayHeight": 121.5,
       "category": "support"
     },
     {
@@ -1337,16 +1337,16 @@
       "name_zh": "老严·左脚蹬地",
       "file": "river_town_cast.png",
       "rect": [
-        871,
-        3577,
-        155,
-        240
+        1030,
+        3529,
+        160,
+        243
       ],
       "pivot": [
-        66,
-        238
+        69,
+        240
       ],
-      "displayHeight": 120.0,
+      "displayHeight": 121.5,
       "category": "support"
     },
     {
@@ -1354,16 +1354,16 @@
       "name_zh": "老严·右脚触地",
       "file": "river_town_cast.png",
       "rect": [
-        1034,
-        3577,
-        156,
-        239
+        1198,
+        3529,
+        160,
+        242
       ],
       "pivot": [
-        67,
-        237
+        69,
+        239
       ],
-      "displayHeight": 119.5,
+      "displayHeight": 121.0,
       "category": "support"
     },
     {
@@ -1371,16 +1371,16 @@
       "name_zh": "老严·右脚承重",
       "file": "river_town_cast.png",
       "rect": [
-        1198,
-        3577,
-        156,
-        236
+        8,
+        4182,
+        161,
+        240
       ],
       "pivot": [
-        65,
-        235
+        68,
+        237
       ],
-      "displayHeight": 118.0,
+      "displayHeight": 120.0,
       "category": "support"
     },
     {
@@ -1388,16 +1388,16 @@
       "name_zh": "老严·左脚过步",
       "file": "river_town_cast.png",
       "rect": [
-        8,
-        4230,
-        156,
-        239
+        177,
+        4182,
+        160,
+        243
       ],
       "pivot": [
-        66,
-        239
+        68,
+        240
       ],
-      "displayHeight": 119.5,
+      "displayHeight": 121.5,
       "category": "support"
     },
     {
@@ -1405,16 +1405,16 @@
       "name_zh": "老严·右脚蹬地",
       "file": "river_town_cast.png",
       "rect": [
-        172,
-        4230,
-        155,
-        238
+        345,
+        4182,
+        160,
+        243
       ],
       "pivot": [
-        66,
-        238
+        69,
+        240
       ],
-      "displayHeight": 119.0,
+      "displayHeight": 121.5,
       "category": "support"
     },
     {
@@ -1422,8 +1422,8 @@
       "name_zh": "老严",
       "file": "river_town_cast.png",
       "rect": [
-        335,
-        4230,
+        513,
+        4182,
         359,
         546
       ],
@@ -1439,8 +1439,8 @@
       "name_zh": "茶婆·左脚触地",
       "file": "river_town_cast.png",
       "rect": [
-        702,
-        4230,
+        880,
+        4182,
         141,
         239
       ],
@@ -1456,8 +1456,8 @@
       "name_zh": "茶婆·左脚承重",
       "file": "river_town_cast.png",
       "rect": [
-        851,
-        4230,
+        1029,
+        4182,
         141,
         237
       ],
@@ -1473,8 +1473,8 @@
       "name_zh": "茶婆·右脚过步",
       "file": "river_town_cast.png",
       "rect": [
-        1000,
-        4230,
+        1178,
+        4182,
         141,
         241
       ],
@@ -1490,8 +1490,8 @@
       "name_zh": "茶婆·左脚蹬地",
       "file": "river_town_cast.png",
       "rect": [
-        1149,
-        4230,
+        1327,
+        4182,
         140,
         240
       ],
@@ -1507,8 +1507,8 @@
       "name_zh": "茶婆·右脚触地",
       "file": "river_town_cast.png",
       "rect": [
-        1297,
-        4230,
+        8,
+        4736,
         141,
         239
       ],
@@ -1524,8 +1524,8 @@
       "name_zh": "茶婆·右脚承重",
       "file": "river_town_cast.png",
       "rect": [
-        8,
-        4784,
+        157,
+        4736,
         141,
         236
       ],
@@ -1541,8 +1541,8 @@
       "name_zh": "茶婆·左脚过步",
       "file": "river_town_cast.png",
       "rect": [
-        157,
-        4784,
+        306,
+        4736,
         141,
         240
       ],
@@ -1558,8 +1558,8 @@
       "name_zh": "茶婆·右脚蹬地",
       "file": "river_town_cast.png",
       "rect": [
-        306,
-        4784,
+        455,
+        4736,
         140,
         239
       ],
@@ -1575,8 +1575,8 @@
       "name_zh": "茶婆",
       "file": "river_town_cast.png",
       "rect": [
-        454,
-        4784,
+        603,
+        4736,
         329,
         551
       ],
@@ -1592,16 +1592,16 @@
       "name_zh": "船工·左脚触地",
       "file": "river_town_cast.png",
       "rect": [
-        791,
-        4784,
-        154,
-        248
+        940,
+        4736,
+        159,
+        249
       ],
       "pivot": [
-        92,
-        246
+        88,
+        247
       ],
-      "displayHeight": 124.0,
+      "displayHeight": 124.5,
       "category": "support"
     },
     {
@@ -1609,16 +1609,16 @@
       "name_zh": "船工·左脚承重",
       "file": "river_town_cast.png",
       "rect": [
-        953,
-        4784,
-        154,
-        246
+        1107,
+        4736,
+        160,
+        247
       ],
       "pivot": [
-        90,
-        244
+        86,
+        245
       ],
-      "displayHeight": 123.0,
+      "displayHeight": 123.5,
       "category": "support"
     },
     {
@@ -1626,16 +1626,16 @@
       "name_zh": "船工·右脚过步",
       "file": "river_town_cast.png",
       "rect": [
-        1115,
-        4784,
-        154,
-        249
+        1275,
+        4736,
+        159,
+        250
       ],
       "pivot": [
-        91,
-        247
+        86,
+        248
       ],
-      "displayHeight": 124.5,
+      "displayHeight": 125.0,
       "category": "support"
     },
     {
@@ -1643,16 +1643,16 @@
       "name_zh": "船工·左脚蹬地",
       "file": "river_town_cast.png",
       "rect": [
-        1277,
-        4784,
-        154,
-        249
+        8,
+        5295,
+        159,
+        250
       ],
       "pivot": [
-        92,
-        247
+        87,
+        248
       ],
-      "displayHeight": 124.5,
+      "displayHeight": 125.0,
       "category": "support"
     },
     {
@@ -1660,16 +1660,16 @@
       "name_zh": "船工·右脚触地",
       "file": "river_town_cast.png",
       "rect": [
-        8,
-        5343,
-        154,
-        248
+        175,
+        5295,
+        159,
+        249
       ],
       "pivot": [
-        92,
-        246
+        88,
+        247
       ],
-      "displayHeight": 124.0,
+      "displayHeight": 124.5,
       "category": "support"
     },
     {
@@ -1677,16 +1677,16 @@
       "name_zh": "船工·右脚承重",
       "file": "river_town_cast.png",
       "rect": [
-        170,
-        5343,
-        154,
-        245
+        342,
+        5295,
+        160,
+        247
       ],
       "pivot": [
-        90,
-        244
+        86,
+        245
       ],
-      "displayHeight": 122.5,
+      "displayHeight": 123.5,
       "category": "support"
     },
     {
@@ -1694,16 +1694,16 @@
       "name_zh": "船工·左脚过步",
       "file": "river_town_cast.png",
       "rect": [
-        332,
-        5343,
-        154,
-        248
+        510,
+        5295,
+        159,
+        250
       ],
       "pivot": [
-        91,
-        247
+        86,
+        248
       ],
-      "displayHeight": 124.0,
+      "displayHeight": 125.0,
       "category": "support"
     },
     {
@@ -1711,16 +1711,16 @@
       "name_zh": "船工·右脚蹬地",
       "file": "river_town_cast.png",
       "rect": [
-        494,
-        5343,
-        154,
-        248
+        677,
+        5295,
+        159,
+        250
       ],
       "pivot": [
-        92,
-        247
+        87,
+        248
       ],
-      "displayHeight": 124.0,
+      "displayHeight": 125.0,
       "category": "support"
     },
     {
@@ -1728,8 +1728,8 @@
       "name_zh": "船工",
       "file": "river_town_cast.png",
       "rect": [
-        656,
-        5343,
+        844,
+        5295,
         352,
         556
       ],

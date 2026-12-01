@@ -4,10 +4,11 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance
 
 
 ROOT = Path(__file__).resolve().parents[1]
+ART_SOURCE = ROOT / "tools/art-source"
 ASSET = "river_town_cast.png"
 SOURCE = (ROOT / "src/asset_data.js").read_text(encoding="utf-8")
 FRAMES = json.loads(SOURCE.split("=", 1)[1].strip().rstrip(";"))["frames"]
@@ -65,6 +66,22 @@ JUMP = {
     "qiliang_fall": ("下落伸脚", -4, -4, (0, 16, 20), (3, 21, 3), 175, 76),
     "qiliang_land": ("触地屈膝", 24, 21, (20, 32, 2), (26, 6, 0), 85, 0),
     "qiliang_jump_recover": ("回稳", 9, 7, (8, 29, 0), (10, -4, 0), 100, 0),
+}
+
+# Pelvis-aligned pivots on the four Game Creator poses. All four share a scale.
+PAINTED_JUMP = {
+    "qiliang_jump_start": (0, 0, 344, 568),
+    "qiliang_jump_apex": (1, 0, 965, 566),
+    "qiliang_fall": (0, 1, 324, 1195),
+    "qiliang_land": (1, 1, 966, 1188),
+}
+
+PAINTED_RESIDENTS = {
+    "ferryman": (0, 0, (188, 389, 432, 490, 193, 174, 92, 273, 38)),
+    "child": (1, 0, (196, 366, 418, 475, 181, 176, 99, 262, 42)),
+    "boat_hand": (0, 1, (193, 466, 493, 516, 184, 188, 92, 301, 40)),
+    "old_man": (1, 1, (156, 443, 475, 513, 158, 164, 100, 232, 30,
+                       ((286, 443), (313, 443), (302, 545), (279, 545)))),
 }
 
 WALK_NAMES = ("左脚触地", "左脚承重", "右脚过步", "左脚蹬地",
@@ -218,27 +235,14 @@ class PaintedPose:
         return self.frame(bob, *offsets, lean=round((0, 1.1, .6, .2)[index % 4] / scale))
 
 
-def dodge():
-    image = crop("azhao_dodge")
-    # Reuse the painted lantern and rehang it from the end of the held staff.
-    lantern_mask = Image.new("L", image.size)
-    ImageDraw.Draw(lantern_mask).polygon(
-        [(6, 105), (17, 104), (30, 108), (45, 130), (39, 145), (47, 161),
-         (42, 166), (35, 162), (27, 148), (19, 151), (6, 143), (0, 123)],
-        fill=255,
-    )
-    lantern = Image.new("RGBA", image.size)
-    lantern.paste(image, mask=lantern_mask)
-    lantern = lantern.crop((0, 104, 48, 167))
-    ImageDraw.Draw(image).polygon(
-        [(0, 92), (43, 76), (48, 84), (42, 102), (53, 169), (0, 169)],
-        fill=(0, 0, 0, 0),
-    )
-    image.alpha_composite(lantern, (6, 22))
-    d = ImageDraw.Draw(image)
-    d.line([(22, 20), (21, 27), (19, 31)], fill="#5b3525", width=3)
-    d.line([(23, 21), (22, 27)], fill="#a67e4e", width=1)
-    return image
+def painted_palette(image):
+    return ImageEnhance.Color(image).enhance(.87)
+
+
+def sheet_cell(sheet, col, row):
+    width, height = sheet.width // 2, sheet.height // 2
+    left, top = col * width, row * height
+    return sheet.crop((left, top, left + width, top + height)), left, top
 
 
 def add(entries, key, name, image, display_height, category, foot_x=None, foot_y=None):
@@ -261,6 +265,17 @@ def add_pose(entries, key, name, rig, image):
     add(entries, key, name, image, height / 2, "support", anchor_x, anchor_y)
 
 
+def add_painted_jump(entries, key, name, sheet):
+    col, row, x, y = PAINTED_JUMP[key]
+    source, left, top = sheet_cell(sheet, col, row)
+    scale = .40
+    sprite = painted_palette(source).resize(
+        (round(source.width * scale), round(source.height * scale)), Image.Resampling.LANCZOS)
+    bbox = sprite.getbbox()
+    add(entries, key, name, sprite, (bbox[3] - bbox[1]) / 2, "support",
+        round((x - left) * scale), round((y - top) * scale))
+
+
 def add_walk(entries, animations, key, name, rig):
     keys = []
     for index, phase in enumerate(WALK_NAMES):
@@ -276,7 +291,9 @@ def add_walk(entries, animations, key, name, rig):
 def build():
     entries = []
     animations = {}
-    add(entries, "azhao_dodge", "阿照·闪避", dodge(), 85, "azhao", 151)
+    with Image.open(ART_SOURCE / "azhao_dodge.png") as source:
+        dodge = painted_palette(source).resize((376, 242), Image.Resampling.LANCZOS)
+        add(entries, "azhao_dodge", "阿照·闪避", dodge, 85, "azhao", 202)
     qiliang_rig = None
     for key, (center, collar) in QILIANG_HEADS.items():
         image = head_proportion(crop(key), center, collar, .77, .82)
@@ -293,14 +310,21 @@ def build():
         }[key]
         height = 97 if key.endswith(("idle", "channel")) else 71
         add(entries, key, name, image, height, "support")
-    for key, (name, bob, lean, left, right, _, _) in JUMP.items():
-        add_pose(entries, key, "七两·" + name, qiliang_rig, qiliang_rig.frame(bob, left, right, lean))
+    with Image.open(ART_SOURCE / "qiliang_jump.png") as jump_sheet:
+        for key, (name, bob, lean, left, right, _, _) in JUMP.items():
+            name = "七两·" + name
+            if key in PAINTED_JUMP:
+                add_painted_jump(entries, key, name, jump_sheet)
+            else:
+                add_pose(entries, key, name, qiliang_rig, qiliang_rig.frame(bob, left, right, lean))
     animations["qiliang_follow_jump"] = {
         "name_zh": "七两·跟跳", "frames": list(JUMP), "loop": False,
         "durationMs": [pose[-2] for pose in JUMP.values()],
         "previewLift": [pose[-1] for pose in JUMP.values()],
     }
     add_walk(entries, animations, "qiliang", "七两", qiliang_rig)
+    with Image.open(ART_SOURCE / "resident_walk.png") as source:
+        resident_sheet = source.copy()
     for key, (name, center, collar, height) in RESIDENTS.items():
         image = crop(key)
         scale = max(.76 if key == "child" else .90, min(1, .19 * image.height / collar))
@@ -311,8 +335,14 @@ def build():
             foot *= image.width
         if key in WALK:
             name = name.split("·")[-1] if key != "dupo_idle" else "渡婆"
-            rig = PaintedPose(image, crop(key).height, WALK[key], height)
-            foot = rig.anchor[0]
+            foot = WALK[key][0]
+            if key in PAINTED_RESIDENTS:
+                col, row, landmarks = PAINTED_RESIDENTS[key]
+                sprite, _, _ = sheet_cell(resident_sheet, col, row)
+                sprite = painted_palette(sprite.crop(sprite.getbbox()))
+                rig = PaintedPose(sprite, sprite.height, landmarks, height)
+            else:
+                rig = PaintedPose(image, crop(key).height, WALK[key], height)
             walk_name = "禾婶／搬运工" if key == "grain_keeper" else name
             add_walk(entries, animations, key, walk_name, rig)
         add(entries, key, name, image, height, "support", foot)
@@ -339,7 +369,7 @@ def build():
     sheet.save(ROOT / "assets/web" / ASSET.replace(".png", ".webp"), quality=88, method=6)
     metadata = {
         "image": "../../assets/" + ASSET,
-        "revision": "20261201-2",
+        "revision": "20261201-3",
         "size": list(sheet.size),
         "frames": [frame for frame, _ in placed],
         "animations": animations,
