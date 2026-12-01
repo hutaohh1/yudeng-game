@@ -6,6 +6,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from PIL import Image
 
+from motion_inbetweens import adjust_head, expand_motion
+
 
 WALK = ("第一步触地", "第一步承重", "第一步过步", "第一步前伸",
         "第二步触地", "第二步承重", "第二步过步", "第二步前伸")
@@ -55,6 +57,34 @@ STANDING_PIXELS = {
     "qiliang_follow_jump": 421,
 }
 
+# Measured on the painted model at standing scale. The first value locates
+# the head in game pixels in front of the hip; the second excludes hats and ties.
+HEAD_MODELS = {
+    "qiliang_follow_jump": (17, .224), "qiliang_walk": (8, .218),
+    "child": (9, .224), "dupo_idle": (13, .184), "ferryman": (17, .179),
+    "boat_hand": (20, .184), "old_man": (16, .187), "teacher": (10, .190),
+    "tea_woman": (5, .205), "grain_keeper": (8, .205), "craftsman": (9, .191),
+    "azhao_carry_run": (19, .210), "azhao_carry_jump": (19, .212),
+    "azhao_carry_attack": (9, .209), "azhao_unlit_attack": (8, .214),
+    "azhao_unlit_walk": (12, .211), "azhao_unlit_jump": (17, .215),
+    "azhao_climb": (5, .211), "azhao_dodge": (8, .210),
+    "azhao_pull": (8, .215), "azhao_hurt": (9, .215),
+}
+
+# These gaps cross big silhouette changes. Preserve the original drawings
+# across them to avoid smearing boots, crossing limbs, or bending a prop.
+UNSAFE_GAPS = {
+    "qiliang_follow_jump": (4,), "qiliang_walk": (2, 7),
+    "dupo_idle_walk": (6, 8), "grain_keeper_walk": (3, 7),
+    "ferryman_walk": (2, 7, 8), "teacher_walk": (3, 5, 7),
+    "child_walk": (2, 7), "craftsman_walk": (2, 6), "old_man_walk": (2, 5, 7, 8),
+    "tea_woman_walk": (2, 3, 8), "boat_hand_walk": (1, 2, 5, 7, 8),
+    "azhao_carry_run": (3, 4, 8), "azhao_carry_jump": (3, 7), "azhao_carry_attack": (6,),
+    "azhao_unlit_walk": (3, 5, 6, 7), "azhao_unlit_jump": (1, 4, 5, 6),
+    "azhao_unlit_attack": (4,), "azhao_climb": (3,), "azhao_dodge": (3, 4, 7),
+    "azhao_hang": (1, 2, 7), "azhao_hurt": (3,),
+}
+
 AZHAO = {
     "azhao_carry_idle": ("提灯待机", IDLE, [120] * 8, True, None, "azhao_idle_", ()),
     "azhao_carry_run": ("提灯跑步", WALK, [70] * 8, True, [1, 3, 7, 2, 1, 4, 7, 3], "azhao_run_", ()),
@@ -81,7 +111,7 @@ AZHAO = {
 }
 
 
-def painted_frames(source, key, height, indices=range(8)):
+def painted_frames(source, key, height, grade_cloth, indices=range(8)):
     with Image.open(source / (key + ".webp")) as sheet:
         width, row_height = sheet.size
         tile = width // 4
@@ -100,10 +130,17 @@ def painted_frames(source, key, height, indices=range(8)):
     factor = 2 * height / standing
     for cel, hip in cels:
         sprite = cel.resize(tuple(round(value * factor) for value in cel.size), Image.Resampling.LANCZOS)
-        yield sprite, round(hip * factor, 1)
+        hip = hip * factor
+        model = HEAD_MODELS.get(key)
+        if model:
+            offset, ratio = model
+            sprite, shift = adjust_head(sprite, hip + offset * 2, height * 2, ratio)
+            hip += shift
+        sprite = grade_cloth(sprite, round(height * .43), .36)
+        yield sprite, round(hip, 1)
 
 
-def replace_motion(entries, animations, source, add, residents):
+def replace_motion(entries, animations, source, add, residents, grade_cloth):
     jump = ("qiliang_jump_prepare", "qiliang_jump_start", "qiliang_jump_rise", "qiliang_jump_apex",
             "qiliang_fall", "qiliang_land", "qiliang_jump_recover")
     animations["qiliang_follow_jump"] = {
@@ -113,7 +150,7 @@ def replace_motion(entries, animations, source, add, residents):
     }
     jump_labels = ("蓄力", "蹬地", "上升收腿", "腾空", "下落伸脚", "触地屈膝", "回稳")
     for frame_id, label, (cel, hip) in zip(("qiliang_stand", *jump), ("站立", *jump_labels),
-                                           painted_frames(source, "qiliang_follow_jump", 97), strict=True):
+                                           painted_frames(source, "qiliang_follow_jump", 97, grade_cloth), strict=True):
         add(entries, frame_id, f"七两·{label}", cel, cel.height / 2, "support", hip, cel.height)
 
     walks = {"qiliang": ("七两", 97, 58)}
@@ -128,7 +165,7 @@ def replace_motion(entries, animations, source, add, residents):
             "name_zh": f"{title}·行走", "frames": ids, "durationMs": WALK_TIME, "fps": 9,
             "stride": stride, "loop": True,
         }
-        images = painted_frames(source, action if key == "qiliang" else key, height)
+        images = painted_frames(source, action if key == "qiliang" else key, height, grade_cloth)
         for frame_id, label, (cel, hip) in zip(ids, WALK, images, strict=True):
             add(entries, frame_id, f"{name}·{label}", cel, cel.height / 2, "support", hip, cel.height)
 
@@ -139,8 +176,15 @@ def replace_motion(entries, animations, source, add, residents):
         if lift:
             order["previewLift"] = lift
         animations[action] = order
-        for frame_id, label, (cel, hip) in zip(ids, labels, painted_frames(source, action, 122), strict=True):
+        for frame_id, label, (cel, hip) in zip(ids, labels, painted_frames(source, action, 122, grade_cloth), strict=True):
             add(entries, frame_id, f"阿照·{title}·{label}", cel, cel.height / 2, "azhao", hip, cel.height)
+
+    for action, animation in animations.items():
+        if action in ("azhao_carry_idle", "azhao_unlit_idle"):
+            continue
+        skipped = UNSAFE_GAPS.get(action, ())
+        selected = set(range(len(animation["frames"]))) - {i - 1 for i in skipped}
+        expand_motion(entries, animation, add, selected)
 
 
 def export_zip(root, entries, metadata):
@@ -166,7 +210,9 @@ def export_previews(root, entries, animations):
         images = [cels[key] for key in animation["frames"]]
         width = max(image.width for image in images)
         height = max(image.height for image in images)
-        sheet = Image.new("RGBA", (width * 4, height * 2))
+        columns = 4
+        rows = (len(images) + columns - 1) // columns
+        sheet = Image.new("RGBA", (width * columns, height * rows))
         for index, image in enumerate(images):
-            sheet.alpha_composite(image, (index % 4 * width, index // 4 * height))
-        sheet.save(directory / (action + ".webp"), quality=82, method=6)
+            sheet.alpha_composite(image, (index % columns * width, index // columns * height))
+        sheet.save(directory / (action + ".webp"), lossless=True, method=6, exact=True)

@@ -1,7 +1,7 @@
 (function(){'use strict';let ctx,model,images,frames,particles,speaker;const ROOMS=window.YuCore.ROOMS;
   const TAU=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   let lastModel=null,lastPlayer=null,lastDeaths=0,lastTime=0,runPhase=0,climbPhase=0;
-  const follower={x:0,groundY:0,face:1,distance:0,samples:[],wasAirborne:false,airTime:0,landing:0};
+  const follower={x:0,groundY:0,face:1,distance:0,samples:[],wasAirborne:false,landing:0};
   function pivot(f){const p=f.pivot||[.5,1];return[p[0]<=1?p[0]*f.rect[2]:p[0],p[1]<=1?p[1]*f.rect[3]:p[1]];}
   function drawFrame(id,x,y,scale=1,flip=false,alpha=1){const f=frames[id];if(!f)return;const [sx,sy,sw,sh]=f.rect,im=images[f.file];if(!im)return;const [px,py]=pivot(f);ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y);if(flip)ctx.scale(-1,1);ctx.drawImage(im,sx,sy,sw,sh,-px*scale,-py*scale,sw*scale,sh*scale);ctx.restore();}
   function drawFit(id,x,y,w,h,alpha=1){const f=frames[id];if(!f)return;const [sx,sy,sw,sh]=f.rect;if(!images[f.file])return;ctx.save();ctx.globalAlpha=alpha;ctx.drawImage(images[f.file],sx,sy,sw,sh,x-w/2,y-h,w,h);ctx.restore();}
@@ -40,10 +40,28 @@
   }
   function drawPlatform(o,day){let art=o.art||'wood_dock';if(art==='wood_dock'&&['teahouse','bellroof','lowstreet'].includes(model.room))art='tile_roof';if(art==='wood_dock'&&model.room==='reedbank')art='rock_ledge';const material=art==='branch_platform'?'root':art==='rock_ledge'?'rock':art==='tile_roof'?'roof':'wood';platformSupport(o,material);const h=material==='root'?45:material==='rock'?56:material==='roof'?54:44;ctx.save();ctx.beginPath();ctx.rect(o.x-4,o.y-2,o.w+8,h+7);ctx.clip();texturedStrip(frames['terrain_'+material]?'terrain_'+material:art,o.x-4,o.y-2,o.w+8,h,.98);ctx.restore();ctx.strokeStyle=day?'#d8c893ba':'#a2bea691';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(o.x+3,o.y+.5);ctx.lineTo(o.x+o.w-3,o.y+.5);ctx.stroke();}
   function drawWater(x,y,w,depth,time){if(depth<=0||w<=0)return;ctx.save();ctx.beginPath();ctx.rect(x,y,w,depth);ctx.clip();const fill=ctx.createLinearGradient(0,y,0,y+Math.max(1,depth));fill.addColorStop(0,'#376467c7');fill.addColorStop(1,'#092d39f0');ctx.fillStyle=fill;ctx.fillRect(x,y,w,depth);for(let i=0;i<9;i++){ctx.strokeStyle=i===0?'#abc9bd9c':'#719c9440';ctx.lineWidth=i===0?1.5:1;ctx.beginPath();for(let j=0;j<=w;j+=9){const yy=y+i*9+Math.sin(j*.03+time*1.2+i*.7)*(i?1.1:1.9);j===0?ctx.moveTo(x+j,yy):ctx.lineTo(x+j,yy);}ctx.stroke();}const l=model.lampPoint();if(l.x>x-80&&l.x<x+w+80){for(let i=0;i<12;i++){const width=(25+i*4)*(1+Math.sin(time*1.7+i)*.2);ctx.strokeStyle=`rgba(224,191,119,${.14*(1-i/12)})`;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(l.x-width*.5+Math.sin(time+i)*5,y+7+i*6);ctx.lineTo(l.x+width*.5+Math.sin(time+i)*5,y+7+i*6);ctx.stroke();}}ctx.restore();}
+  function phaseFrame(action,index,progress){
+    const keys=action.keyFrames||action.frames;
+    const id=keys[index];
+    const between=id+'_between';
+    return progress>=.5&&frames[between]?between:id;
+  }
+  function gaitFrame(action,cycles){
+    const count=(action.keyFrames||action.frames).length;
+    const phase=(cycles%1+1)%1*count;
+    const index=Math.floor(phase);
+    return phaseFrame(action,index,phase-index);
+  }
+  function airFrame(action,velocity,limits,first){
+    let phase=0;
+    while(phase<limits.length-2&&velocity>=limits[phase+1])phase++;
+    const from=limits[phase],to=limits[phase+1];
+    return phaseFrame(action,first+phase,(velocity-from)/(to-from));
+  }
   function actorFrame(){
     const p=model.player,t=p.animationTime,actions=window.YuCharacterArt.animations;
     const state=model.lamp?'azhao_unlit_':'azhao_carry_';
-    const jump=actions[state+'jump'].frames;
+    const jump=actions[state+'jump'];
     if(model.shadeControl)return 'azhao_pull';
     if(p.attack>0){
       const action=actions[state+'attack'];
@@ -55,19 +73,15 @@
       }
       return action.frames.at(-1);
     }
-    if(p.climbing){
-      const cels=actions.azhao_climb.frames;
-      return cels[(Math.floor(climbPhase)%cels.length+cels.length)%cels.length];
-    }
-    if(p.landingTimer>.02)return jump[p.landingTimer>.082?6:7];
+    if(p.climbing)return gaitFrame(actions.azhao_climb,climbPhase/actions.azhao_climb.keyFrames.length);
+    if(p.landingTimer>.02)return phaseFrame(jump,p.landingTimer>.082?6:7,(.16-p.landingTimer)/.078);
     if(p.invincible>.9){
       const cels=actions.azhao_hurt.frames;
       return cels[clamp(Math.floor((1.5-p.invincible)/.6*(cels.length-1))+1,1,cels.length-1)];
     }
-    if(!p.onGround)return jump[p.vy<-525?1:p.vy<-400?2:p.vy<-160?3:p.vy<185?4:5];
+    if(!p.onGround)return airFrame(jump,p.vy,[-820,-525,-400,-160,185,730],1);
     if(Math.abs(p.vx)>45){
-      const cels=actions[model.lamp?'azhao_unlit_walk':'azhao_carry_run'].frames;
-      return cels[Math.floor(runPhase*cels.length)%cels.length];
+      return gaitFrame(actions[model.lamp?'azhao_unlit_walk':'azhao_carry_run'],runPhase);
     }
     const cels=actions[state+'idle'].frames;
     return cels[Math.floor(t*8)%cels.length];
@@ -114,12 +128,11 @@
     const pose=samples[0],next=samples[1]||pose;
     const mix=next.time>pose.time?clamp((followTime-pose.time)/(next.time-pose.time),0,1):0;
     const y=pose.airborne?pose.y+(next.y-pose.y)*mix:pose.y;
+    const firstAirborne=pose.airborne&&!follower.wasAirborne;
     if(pose.airborne){
-      follower.airTime+=dt;
       follower.landing=0;
     }else{
       follower.landing=follower.wasAirborne&&pose.grounded ? .185 : Math.max(0,follower.landing-dt);
-      follower.airTime=0;
       if(pose.grounded)follower.groundY=y;
       if(moving){
         follower.face=Math.sign(dx);
@@ -129,19 +142,19 @@
       }
     }
     follower.wasAirborne=pose.airborne;
+    const actions=window.YuCharacterArt.animations,jump=actions.qiliang_follow_jump;
     let id='qiliang_stand';
     if(pose.airborne){
-      if(pose.vy>128)id='qiliang_fall';
-      else if(follower.airTime<.085&&pose.vy<-355)id='qiliang_jump_start';
-      else if(pose.vy<-355)id='qiliang_jump_rise';
-      else id='qiliang_jump_apex';
+      const velocity=next.airborne?pose.vy+mix*(next.vy-pose.vy):pose.vy;
+      id=firstAirborne&&velocity<-535?phaseFrame(jump,1,0):airFrame(jump,velocity,[-820,-535,-150,128,720],1);
     }else if(pose.grounded&&airborne&&p.vy<0){
-      id='qiliang_jump_prepare';
+      const launch=samples.find(sample=>sample.airborne);
+      id=phaseFrame(jump,0,(time-launch.time)/.076);
     }else if(follower.landing>0){
-      id=follower.landing>.10?'qiliang_land':'qiliang_jump_recover';
+      id=phaseFrame(jump,follower.landing>.085?5:6,(.185-follower.landing)/.10);
     }else if(moving){
-      const gait=window.YuCharacterArt.animations.qiliang_walk;
-      id=gait.frames[Math.floor(follower.distance/gait.stride*gait.frames.length)%gait.frames.length];
+      const gait=actions.qiliang_walk;
+      id=gaitFrame(gait,follower.distance/gait.stride);
     }
     const f=frames[id];
     if(!f)return;
@@ -230,8 +243,7 @@
     const walking=!talking&&Math.abs(a.walk)>.05&&gait;
     const airborne=a.grounded===false&&gait;
     const distance=(a.walkPhase||0)/TAU*42;
-    const index=gait?Math.floor(distance/gait.stride*gait.frames.length)%gait.frames.length:0;
-    const id=airborne?gait.frames[3]:walking?gait.frames[index]:base;
+    const id=airborne?phaseFrame(gait,3,0):walking?gaitFrame(gait,distance/gait.stride):base;
     const f=frames[id],idle=frames[base];
     if(!f||!idle||!images[f.file])return;
     const height=idle.displayHeight||120,scale=(f.displayHeight||height)/f.rect[3];
@@ -262,7 +274,7 @@
     const p=m.player,dt=clamp(time-lastTime,0,.05);
     if(lastModel!==m||lastPlayer!==p||lastDeaths!==m.deaths){
       runPhase=0;climbPhase=0;
-      Object.assign(follower,{x:clamp(p.x-72*p.face,32,1248),groundY:p.y,face:p.face,distance:0,samples:[],wasAirborne:false,airTime:0,landing:0});
+      Object.assign(follower,{x:clamp(p.x-72*p.face,32,1248),groundY:p.y,face:p.face,distance:0,samples:[],wasAirborne:false,landing:0});
       lastModel=m;lastPlayer=p;lastDeaths=m.deaths;
     }
     lastTime=time;

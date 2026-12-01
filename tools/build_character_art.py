@@ -6,7 +6,8 @@ from pathlib import Path
 
 from PIL import Image
 
-from painted_motion import export_previews, export_zip, replace_motion
+from motion_inbetweens import adjust_head
+from painted_motion import HEAD_MODELS, export_previews, export_zip, replace_motion
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -106,6 +107,7 @@ def build():
     animations = {}
     for key, (name, center, collar, height) in QILIANG.items():
         image = head_proportion(crop(key), center, collar, .77, .82)
+        image, _ = adjust_head(image, center, 97 * image.height / height, .220)
         add(entries, key, name, grade_cloth(image, round(collar * .77), .75), height, "support")
     for key, (name, center, collar, height, foot) in RESIDENTS.items():
         image = crop(key)
@@ -116,8 +118,13 @@ def build():
             foot = FRAMES[key]["pivot"][0]
             if foot <= 1:
                 foot *= image.width
+        profile = HEAD_MODELS.get("dupo_idle" if key == "dupo_command" else key)
+        if profile:
+            _, ratio = profile
+            image, shift = adjust_head(image, center, image.height, ratio)
+            foot += shift
         add(entries, key, name, image, height, "support", foot)
-    replace_motion(entries, animations, ART_SOURCE, add, RESIDENTS)
+    replace_motion(entries, animations, ART_SOURCE, add, RESIDENTS, grade_cloth)
 
     sprite_width = 2400
     padding = 8
@@ -141,7 +148,7 @@ def build():
     sheet.save(ROOT / "assets/web" / ASSET.replace(".png", ".webp"), quality=88, method=6)
     metadata = {
         "image": "../../assets/" + ASSET,
-        "revision": "20261201-4",
+        "revision": "20261201-6",
         "size": list(sheet.size),
         "frames": [frame for frame, _ in placed],
         "animations": animations,
