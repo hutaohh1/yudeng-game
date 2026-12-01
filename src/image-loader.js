@@ -37,7 +37,11 @@
   }
 
   function gameImage(name, base = 'assets/') {
-    return load(base + name, base + 'web/' + name.replace(/\.png$/, '.webp'));
+    const art = window.YuCharacterArt;
+    const revision = art?.image.endsWith('/' + name) ? '?v=' + art.revision : '';
+    const source = base + name;
+    const optimized = base + 'web/' + name.replace(/\.png$/, '.webp');
+    return revision ? load(source + revision, optimized + revision) : load(source, optimized);
   }
 
   window.YuImages = { load, gameImage };

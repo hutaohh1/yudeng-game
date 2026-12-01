@@ -1,7 +1,7 @@
 (function(){'use strict';let ctx,model,images,frames,particles,speaker;const ROOMS=window.YuCore.ROOMS;
   const TAU=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   let lastModel=null,lastPlayer=null,lastDeaths=0,lastTime=0,runPhase=0;
-  const follower={x:0,y:0,groundY:0,wasAirborne:false,airTime:0,landing:0};
+  const follower={x:0,groundY:0,face:1,distance:0,samples:[],wasAirborne:false,airTime:0,landing:0};
   function pivot(f){const p=f.pivot||[.5,1];return[p[0]<=1?p[0]*f.rect[2]:p[0],p[1]<=1?p[1]*f.rect[3]:p[1]];}
   function drawFrame(id,x,y,scale=1,flip=false,alpha=1){const f=frames[id];if(!f)return;const [sx,sy,sw,sh]=f.rect,im=images[f.file];if(!im)return;const [px,py]=pivot(f);ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y);if(flip)ctx.scale(-1,1);ctx.drawImage(im,sx,sy,sw,sh,-px*scale,-py*scale,sw*scale,sh*scale);ctx.restore();}
   function drawFit(id,x,y,w,h,alpha=1){const f=frames[id];if(!f)return;const [sx,sy,sw,sh]=f.rect;if(!images[f.file])return;ctx.save();ctx.globalAlpha=alpha;ctx.drawImage(images[f.file],sx,sy,sw,sh,x-w/2,y-h,w,h);ctx.restore();}
@@ -75,36 +75,50 @@
   }
   function drawFollower(p,time,dt){
     const airborne=!p.onGround&&!p.climbing&&!model.shadeControl;
-    follower.x+=(clamp(p.x-72*p.face,32,1248)-follower.x)*(1-Math.exp(-dt*8));
-    follower.y+=(p.y-follower.y)*(1-Math.exp(-dt*23));
-    if(airborne){
+    const oldX=follower.x,targetX=clamp(p.x-72*p.face,32,1248);
+    follower.x+=(targetX-follower.x)*(1-Math.exp(-dt*8));
+    const dx=follower.x-oldX,moving=Math.abs(dx)>dt*16;
+
+    // Keep the arc from the physics update and give the companion time to plant before following.
+    const samples=follower.samples,followTime=time-.076;
+    samples.push({time,y:p.y,vy:p.vy,airborne,grounded:p.onGround});
+    while(samples.length>1&&samples[1].time<=followTime)samples.shift();
+    const pose=samples[0],next=samples[1]||pose;
+    const mix=next.time>pose.time?clamp((followTime-pose.time)/(next.time-pose.time),0,1):0;
+    const y=pose.airborne?pose.y+(next.y-pose.y)*mix:pose.y;
+    if(pose.airborne){
       follower.airTime+=dt;
       follower.landing=0;
     }else{
-      if(follower.wasAirborne&&p.onGround){
-        follower.y=p.y;
-        follower.landing=.12;
-      }else{
-        follower.landing=Math.max(0,follower.landing-dt);
-      }
+      follower.landing=follower.wasAirborne&&pose.grounded ? .185 : Math.max(0,follower.landing-dt);
       follower.airTime=0;
-      if(p.onGround)follower.groundY=p.y;
+      if(pose.grounded)follower.groundY=y;
+      if(moving){
+        follower.face=Math.sign(dx);
+        follower.distance+=Math.abs(dx);
+      }else{
+        follower.distance=0;
+      }
     }
-    follower.wasAirborne=airborne;
+    follower.wasAirborne=pose.airborne;
     let id='qiliang_idle';
-    if(airborne){
-      id=p.vy>90?'qiliang_fall':follower.airTime<.095?'qiliang_jump_start':'qiliang_jump_apex';
+    if(pose.airborne){
+      if(pose.vy>128)id='qiliang_fall';
+      else if(follower.airTime<.085&&pose.vy<-355)id='qiliang_jump_start';
+      else if(pose.vy<-355)id='qiliang_jump_rise';
+      else id='qiliang_jump_apex';
+    }else if(pose.grounded&&airborne&&p.vy<0){
+      id='qiliang_jump_prepare';
     }else if(follower.landing>0){
-      id='qiliang_land';
-    }else if(Math.abs(p.vx)>50){
-      id='qiliang_walk_'+(Math.floor(p.animationTime*7)%4);
+      id=follower.landing>.10?'qiliang_land':'qiliang_jump_recover';
+    }else if(moving){
+      const gait=window.YuCharacterArt.animations.qiliang_walk;
+      id=gait.frames[Math.floor(follower.distance/gait.stride*gait.frames.length)%gait.frames.length];
     }
     const f=frames[id];
     if(!f)return;
-    const ground=airborne?follower.groundY:follower.y;
-    groundShadow(follower.x,ground,15,airborne?.11:.22);
-    const breath=!airborne&&follower.landing===0?Math.sin(time*2.2)*.45:0;
-    drawFrame(id,follower.x,follower.y+breath,(f.displayHeight||97)/f.rect[3],p.face<0,.94);
+    groundShadow(follower.x,pose.airborne?follower.groundY:y,15,pose.airborne?.11:.22);
+    drawFrame(id,follower.x,y,(f.displayHeight||97)/f.rect[3],follower.face<0,.94);
   }
   function drawParticles(){
     for(const a of particles){
@@ -182,18 +196,28 @@
   function drawWaterFlow(time){const states=[model.group('water_inlet').human,model.group('water_outlet_a').human,model.group('water_outlet_b').human];sign(350,265,'上游 · '+(states[0]?'封石':'来水'));sign(670,415,'下游一 · '+(states[1]?'堵':'通'));sign(760,488,'下游二 · '+(states[2]?'堵':'通'));ctx.save();const paths=[[[350,415],[560,460],[640,550]],[[660,550],[670,570],[830,610]],[[640,625],[760,625],[830,625]]];for(let i=0;i<paths.length;i++){const points=paths[i];ctx.strokeStyle=states[i]?'#8ba19855':'#7fc9c9bb';ctx.lineWidth=states[i]?1:3;ctx.setLineDash(states[i]?[3,5]:[10,9]);ctx.lineDashOffset=-time*24;ctx.beginPath();points.forEach(([x,y],n)=>n?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();if(!states[i]){const [x,y]=points[2];ctx.setLineDash([]);ctx.fillStyle='#abd9d2';ctx.beginPath();ctx.moveTo(x+5,y);ctx.lineTo(x-5,y-4);ctx.lineTo(x-5,y+4);ctx.fill();}}ctx.restore();}
 
   const nameMap={ferryman:'周叔',grain_keeper:'禾婶',teacher:'沈先生',child:'阿绫',tea_woman:'茶婆',craftsman:'陈墨',old_man:'老严',dupo_idle:'渡婆'};
-  function drawNPC(a,t,speaking){const talking=speaking===nameMap[a.id],walking=talking?0:a.walk||0,phase=a.walkPhase||0,moving=Math.abs(walking)>.05,cycle=Math.floor(phase/(Math.PI*2)*4)%4,animated=frames[a.id+'_walk_'+cycle]&&moving;const id=animated?a.id+'_walk_'+cycle:frames[a.id]?a.id:a.id==='porter'?'grain_keeper':a.id==='boat_hand'?'ferryman':'qiliang_idle';const f=frames[id];if(!f||!images[f.file])return;const [sx,sy,sw,sh]=f.rect,height=f.displayHeight||({child:96,dupo_idle:128,craftsman:122,teacher:122,old_man:118,tea_woman:118})[a.id]||120,scale=height/sh,width=sw*scale,swing=Math.sin(phase)*Math.abs(walking);
-    groundShadow(a.x,a.y,height*.17,.3);ctx.save();ctx.translate(a.x,a.y);ctx.scale(a.face<0?-1:1,1);ctx.rotate(walking*.008);ctx.globalAlpha=.98;
-    if(animated){drawFrame(id,0,0,scale,false,.98);ctx.restore();return;}
-    // Overlapping joints use a very small arc; grounded feet and cloth remain connected.
-    function patch(x0,y0,w,h,px,py,rotation=0){ctx.save();ctx.translate(px,py);ctx.rotate(rotation);ctx.drawImage(images[f.file],sx+x0,sy+y0,w,h,-width/2+x0*scale-px,-height+y0*scale-py,w*scale,h*scale);ctx.restore();}
-    const cut=sh*.69,mid=sw*.51;
-    patch(0,cut-2,mid+2,sh-cut+2,-width*.12,-height*.31,swing*.075);
-    patch(mid-2,cut-2,sw-mid+2,sh-cut+2,width*.12,-height*.31,-swing*.075);
-    patch(0,sh*.24,sw,sh*.455,0,-height*.31,Math.sin(t*1.45+(a.phase||0))*.003+(talking?Math.sin(t*2.8)*.006:0));
-    patch(0,0,sw,sh*.247,0,-height*.76,(talking?Math.sin(t*2.7)*.014:Math.sin(t*.7+(a.phase||0))*.004));ctx.restore();
-    if(talking){ctx.save();ctx.strokeStyle='#e5c28a7c';ctx.lineWidth=1;const q=Math.sin(t*3)*.1;ctx.beginPath();ctx.arc(a.x+width*.4,a.y-height+12,7+q,Math.PI*1.7,Math.PI*.2);ctx.stroke();ctx.restore();}
-    if(Math.abs(model.player.x-a.x)<155&&Math.abs(model.player.y-a.y)<110)sign(a.x,a.y-height-12,nameMap[a.id]||'');
+  function drawNPC(a,t,speaking){
+    const talking=!!speaking&&speaking===nameMap[a.id],base=a.id==='porter'?'grain_keeper':a.id;
+    const gait=window.YuCharacterArt.animations[base+'_walk'];
+    const walking=!talking&&Math.abs(a.walk)>.05&&gait;
+    const airborne=a.grounded===false&&gait;
+    const distance=(a.walkPhase||0)/TAU*42;
+    const index=gait?Math.floor(distance/gait.stride*gait.frames.length)%gait.frames.length:0;
+    const id=airborne?gait.frames[3]:walking?gait.frames[index]:base;
+    const f=frames[id],idle=frames[base];
+    if(!f||!idle||!images[f.file])return;
+    const height=idle.displayHeight||120,scale=(f.displayHeight||height)/f.rect[3];
+    groundShadow(a.x,a.y,height*.17,airborne?.10:.3);
+    ctx.save();
+    ctx.translate(a.x,a.y);
+    if(!walking&&!airborne){
+      const breath=Math.sin(t*(talking?3:1.8)+(a.phase||0))*(talking?.006:.003);
+      const turn=a.turnTo&&a.turnTimer>0?1-(1-clamp(a.turnTimer/.2,0,1))*.10:1;
+      ctx.scale(turn,1+breath);
+    }
+    drawFrame(id,0,0,scale,a.face<0,.98);
+    ctx.restore();
+    if(nameMap[a.id]&&Math.abs(model.player.x-a.x)<155&&Math.abs(model.player.y-a.y)<110)sign(a.x,a.y-height-12,nameMap[a.id]);
   }
   function drawExtra(t){const id=model.room,p=model.player;
     if(id==='teahouse'){if(!model.flags.kite_found){drawFit('old_contract',970,348,38,35);ctx.strokeStyle='#b97554';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(970,348);ctx.quadraticCurveTo(985,360+Math.sin(t)*7,967,385);ctx.stroke();}sign(980,280,'屋檐上的纸鸢');for(let i=0;i<3;i++){ctx.strokeStyle='#dfd6bd44';ctx.beginPath();ctx.moveTo(910+i*8,480);ctx.quadraticCurveTo(900+Math.sin(t+i)*7,462,910+i*9,438);ctx.stroke();}}
@@ -210,7 +234,7 @@
     const p=m.player,dt=clamp(time-lastTime,0,.05);
     if(lastModel!==m||lastPlayer!==p||lastDeaths!==m.deaths){
       runPhase=0;
-      Object.assign(follower,{x:clamp(p.x-72*p.face,32,1248),y:p.y,groundY:p.y,wasAirborne:false,airTime:0,landing:0});
+      Object.assign(follower,{x:clamp(p.x-72*p.face,32,1248),groundY:p.y,face:p.face,distance:0,samples:[],wasAirborne:false,airTime:0,landing:0});
       lastModel=m;lastPlayer=p;lastDeaths=m.deaths;
     }
     lastTime=time;

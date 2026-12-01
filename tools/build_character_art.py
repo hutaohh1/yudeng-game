@@ -4,7 +4,7 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,12 +38,37 @@ RESIDENTS = {
     "boat_hand": ("船工", 173, 135, 122),
 }
 
-JUMP = {
-    "qiliang_jump_start": ("七两·起跳", "qiliang_walk_0", -10, 20, 85, 98),
-    "qiliang_jump_apex": ("七两·腾空", "qiliang_walk_2", -7, 12, 56, 94),
-    "qiliang_fall": ("七两·下落", "qiliang_walk_3", 3, 5, 96, 100),
-    "qiliang_land": ("七两·落地", "qiliang_walk_1", -12, 21, 75, 87),
+# Landmarks in the unretouched paintings: hip X, split Y, knee Y, ankle Y,
+# seam X at the split and at the ankle, foot centers, and world stride.
+# The optional outline preserves the part of the walking stick below the cut.
+WALK = {
+    "qiliang": (109, 286, 315, 342, 97, 83, 35, 151, 58),
+    "ferryman": (144, 350, 383, 422, 148, 139, 101, 191, 38),
+    "grain_keeper": (132, 420, 443, 452, 124, 125, 111, 147, 24),
+    "dupo_idle": (115, 355, 381, 407, 112, 111, 72, 163, 25,
+                  ((125, 355), (147, 355), (118, 440), (100, 440))),
+    "teacher": (165, 542, 583, 621, 170, 170, 119, 235, 28),
+    "child": (169, 327, 371, 424, 120, 106, 59, 190, 42),
+    "craftsman": (181, 519, 552, 610, 162, 149, 78, 264, 37),
+    "old_man": (151, 448, 477, 517, 155, 156, 107, 217, 30,
+                ((272, 448), (299, 448), (290, 551), (260, 551))),
+    "tea_woman": (144, 494, 515, 538, 157, 159, 128, 191, 24),
+    "boat_hand": (216, 439, 472, 524, 201, 192, 115, 285, 40),
 }
+
+# Body bob and each leg's knee travel, foot travel and lift, in source pixels.
+JUMP = {
+    "qiliang_jump_prepare": ("蓄力", 16, 11, (18, 24, 0), (17, -8, 0), 76, 0),
+    "qiliang_jump_start": ("蹬地", -6, 18, (-9, -6, 6), (22, 1, 28), 78, 14),
+    "qiliang_jump_rise": ("上升收腿", -4, 13, (7, 16, 33), (27, -16, 51), 135, 66),
+    "qiliang_jump_apex": ("腾空屈膝", 0, 8, (15, 32, 53), (30, -26, 66), 145, 113),
+    "qiliang_fall": ("下落伸脚", -4, -4, (0, 16, 20), (3, 21, 3), 175, 76),
+    "qiliang_land": ("触地屈膝", 24, 21, (20, 32, 2), (26, 6, 0), 85, 0),
+    "qiliang_jump_recover": ("回稳", 9, 7, (8, 29, 0), (10, -4, 0), 100, 0),
+}
+
+WALK_NAMES = ("左脚触地", "左脚承重", "右脚过步", "左脚蹬地",
+              "右脚触地", "右脚承重", "左脚过步", "右脚蹬地")
 
 
 @lru_cache()
@@ -107,22 +132,90 @@ def grade_cloth(image, collar, intensity):
     return out
 
 
-def pose(image, turn, lean, leg_length, torso_length):
-    # Keep the face intact while shifting the hips and pulling the feet upward on the jump.
-    w, h = image.size
-    split = round(h * .69)
-    top_height = round(split * torso_length / 100)
-    bottom_height = round((h - split) * leg_length / 100)
-    pad = 32
-    foot_lean = round(-lean * .40)
-    quad = (
-        ((0, 0, w + 2 * pad, top_height),
-         (-pad - lean, 0, -pad, split, w + pad, split, w + pad - lean, 0)),
-        ((0, top_height, w + 2 * pad, top_height + bottom_height),
-         (-pad, split, -pad - foot_lean, h, w + pad - foot_lean, h, w + pad, split)),
-    )
-    shifted = image.transform((w + 2 * pad, top_height + bottom_height), Image.Transform.MESH, quad, resample=RESAMPLE)
-    return shifted.rotate(turn, resample=RESAMPLE, expand=True)
+class PaintedPose:
+    pad = 108
+
+    def __init__(self, image, original_height, landmarks, display_height):
+        hip, cut, knee, ankle, seam_top, seam_foot, left, right, stride, *prop = landmarks
+        shift = original_height - image.height
+        self.cut, self.knee, self.ankle = (value - shift for value in (cut, knee, ankle))
+        self.image = image
+        self.height = display_height
+        self.stride = stride
+        self.feet = left, right
+        self.anchor = hip, image.getbbox()[3]
+        self.scale = display_height / self.anchor[1]
+
+        lower = Image.new("L", image.size)
+        ImageDraw.Draw(lower).rectangle((0, self.cut, image.width, image.height), fill=255)
+        prop_mask = Image.new("L", image.size)
+        if prop:
+            ImageDraw.Draw(prop_mask).polygon([(x, y - shift) for x, y in prop[0]], fill=255)
+        lower = ImageChops.subtract(lower, prop_mask)
+        left_mask = Image.new("L", image.size)
+        ImageDraw.Draw(left_mask).polygon(
+            [(0, self.cut), (seam_top, self.cut), (seam_foot, self.ankle),
+             (seam_foot, image.height), (0, image.height)], fill=255)
+        right_mask = ImageChops.subtract(lower, left_mask)
+        self.legs = tuple(self.mask(mask) for mask in (ImageChops.multiply(lower, left_mask), right_mask))
+        self.soles = tuple(leg.getbbox()[3] for leg in self.legs)
+        self.prop = self.mask(prop_mask)
+        self.size = image.width + 2 * self.pad, image.height + 2 * self.pad
+
+    def mask(self, mask):
+        layer = self.image.copy()
+        layer.putalpha(ImageChops.multiply(layer.getchannel("A"), mask))
+        return layer
+
+    def frame(self, bob, left, right, lean=0):
+        result = Image.new("RGBA", self.size)
+        w = self.size[0]
+        top = self.pad + bob
+        shoulder = round(self.cut * .50)
+        a, b = self.pad + lean, self.pad
+        upper_mesh = [
+            ((0, top, w, top + shoulder), (-a, 0, -a, shoulder, w-a, shoulder, w-a, 0)),
+            ((0, top + shoulder, w, top + self.cut),
+             (-a, shoulder, -b, self.cut, w-b, self.cut, w-a, shoulder)),
+        ]
+        result.alpha_composite(self.image.transform(self.size, Image.Transform.MESH, upper_mesh, resample=RESAMPLE))
+        for index in (0, 1):
+            knee_x, foot_x, lift = (left, right)[index]
+            floor_offset = self.anchor[1] - self.soles[index] - lift
+            # A rigid shoe, a flexible shin, and a shared upper seam.
+            rows = [(self.cut, 0, bob),
+                    (self.knee, knee_x, round(bob * .55 + floor_offset * .30)),
+                    (self.ankle, foot_x, floor_offset),
+                    (self.image.height, foot_x, floor_offset)]
+            mesh = []
+            for (y0, x0, dy0), (y1, x1, dy1) in zip(rows, rows[1:]):
+                # Keep the row transform invertible for a sharply tucked knee.
+                top = self.pad + y0 + dy0
+                bottom = max(top + 1, self.pad + y1 + dy1)
+                a, b = self.pad + x0, self.pad + x1
+                mesh.append(((0, top, w, bottom), (-a, y0, -b, y1, w-b, y1, w-a, y0)))
+            layer = self.legs[index].transform(self.size, Image.Transform.MESH, mesh, resample=RESAMPLE)
+            result.alpha_composite(layer)
+        result.alpha_composite(self.prop, (self.pad, self.pad + bob))
+        return result
+
+    def walk(self, index):
+        phase = index % 4 / 4
+        scale = self.scale
+        half_step = self.stride / (4 * scale)
+        travel = half_step * (1 - 2 * phase)
+        lift = (0, .70, 1, .63)[index % 4] * min(7, self.stride * .14) / scale
+        bob = round((0, 1.0, -.6, -.5)[index % 4] / scale)
+        stance = index // 4
+        offsets = []
+        for leg, source_foot in enumerate(self.feet):
+            depth = (-.7 if leg == 0 else .7) / scale
+            x = self.anchor[0] + depth - source_foot
+            planted = leg == stance
+            foot = x + (travel if planted else -travel)
+            knee = foot * .39 + (0 if planted else lift * .46)
+            offsets.append((round(knee), round(foot), round(0 if planted else lift)))
+        return self.frame(bob, *offsets, lean=round((0, 1.1, .6, .2)[index % 4] / scale))
 
 
 def dodge():
@@ -148,35 +241,66 @@ def dodge():
     return image
 
 
-def add(entries, key, name, image, display_height, category, foot_x=None):
+def add(entries, key, name, image, display_height, category, foot_x=None, foot_y=None):
     bbox = image.getbbox(alpha_only=True)
     if bbox is None:
         raise ValueError(f"Empty sprite: {key}")
     if foot_x is None:
         foot_x = (bbox[0] + bbox[2]) / 2
-    entries.append((key, name, image.crop(bbox), [round(foot_x - bbox[0], 1), bbox[3] - bbox[1]], display_height, category))
+    if foot_y is None:
+        foot_y = bbox[3]
+    entries.append((key, name, image.crop(bbox), [round(foot_x - bbox[0], 1), foot_y - bbox[1]], display_height, category))
+
+
+def add_pose(entries, key, name, rig, image):
+    # Bake all frames at the same two pixels per game unit before tight packing.
+    factor = rig.scale * 2
+    image = image.resize(tuple(round(n * factor) for n in image.size), Image.Resampling.LANCZOS)
+    anchor_x, anchor_y = (round((rig.pad + point) * factor) for point in rig.anchor)
+    height = image.getbbox()[3] - image.getbbox()[1]
+    add(entries, key, name, image, height / 2, "support", anchor_x, anchor_y)
+
+
+def add_walk(entries, animations, key, name, rig):
+    keys = []
+    for index, phase in enumerate(WALK_NAMES):
+        frame_id = f"{key}_walk_{index}"
+        add_pose(entries, frame_id, f"{name}·{phase}", rig, rig.walk(index))
+        keys.append(frame_id)
+    animations[f"{key}_walk"] = {
+        "name_zh": f"{name}·行走", "frames": keys, "fps": 9, "loop": True,
+        "stride": rig.stride,
+    }
 
 
 def build():
     entries = []
+    animations = {}
     add(entries, "azhao_dodge", "阿照·闪避", dodge(), 85, "azhao", 151)
+    qiliang_rig = None
     for key, (center, collar) in QILIANG_HEADS.items():
         image = head_proportion(crop(key), center, collar, .77, .82)
         image = grade_cloth(image, round(collar * .77), .75)
+        if key == "qiliang_walk_0":
+            qiliang_rig = PaintedPose(image, crop(key).height, WALK["qiliang"], 97)
+        if "_walk_" in key:
+            continue
         name = {
             "qiliang_idle": "七两·看账簿",
             "qiliang_inspect": "七两·检查机关",
             "qiliang_channel": "七两·入灯施法",
             "qiliang_rest": "七两·休息",
-        }.get(key, "七两·行走" + str(int(key[-1]) + 1) if key[-1].isdigit() else "")
-        height = 97 if key.endswith(("walk_0", "walk_1", "walk_2", "walk_3", "idle", "channel")) else 71
+        }[key]
+        height = 97 if key.endswith(("idle", "channel")) else 71
         add(entries, key, name, image, height, "support")
-    for key, (name, source, turn, lean, leg_length, torso_length) in JUMP.items():
-        center, collar = QILIANG_HEADS[source]
-        image = grade_cloth(head_proportion(crop(source), center, collar, .77, .82), round(collar * .77), .75)
-        image = pose(image, turn, lean, leg_length, torso_length)
-        height = round(97 * (.69 * torso_length + .31 * leg_length) / 100)
-        add(entries, key, name, image, height, "support")
+    for key, (name, bob, lean, left, right, _, _) in JUMP.items():
+        add_pose(entries, key, "七两·" + name, qiliang_rig, qiliang_rig.frame(bob, left, right, lean))
+    animations["qiliang_follow_jump"] = {
+        "name_zh": "七两·跟跳", "frames": list(JUMP), "loop": False,
+        "durationMs": [pose[-2] for pose in JUMP.values()],
+        "previewLift": [pose[-1] for pose in JUMP.values()],
+    }
+    add_walk(entries, animations, "qiliang", "七两", qiliang_rig)
     for key, (name, center, collar, height) in RESIDENTS.items():
         image = crop(key)
         scale = max(.76 if key == "child" else .90, min(1, .19 * image.height / collar))
@@ -185,6 +309,12 @@ def build():
         foot = FRAMES[key]["pivot"][0]
         if foot <= 1:
             foot *= image.width
+        if key in WALK:
+            name = name.split("·")[-1] if key != "dupo_idle" else "渡婆"
+            rig = PaintedPose(image, crop(key).height, WALK[key], height)
+            foot = rig.anchor[0]
+            walk_name = "禾婶／搬运工" if key == "grain_keeper" else name
+            add_walk(entries, animations, key, walk_name, rig)
         add(entries, key, name, image, height, "support", foot)
 
     sprite_width = 1500
@@ -209,16 +339,10 @@ def build():
     sheet.save(ROOT / "assets/web" / ASSET.replace(".png", ".webp"), quality=88, method=6)
     metadata = {
         "image": "../../assets/" + ASSET,
+        "revision": "20261201-2",
         "size": list(sheet.size),
         "frames": [frame for frame, _ in placed],
-        "animations": {
-            "qiliang_follow_jump": {
-                "name_zh": "七两·跟跳",
-                "frames": list(JUMP),
-                "fps": 7,
-                "loop": False,
-            },
-        },
+        "animations": animations,
     }
     data = json.dumps(metadata, ensure_ascii=False, indent=2)
     asset_dir = ROOT / "visual-assets/01_角色"

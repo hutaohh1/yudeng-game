@@ -54,7 +54,9 @@ async function run() {
     await gallery.locator('#day').click();
     await gallery.waitForFunction(() => document.body.dataset.ready === 'true');
     await gallery.locator('#preview-status').waitFor({state:'hidden'});
-    assert.equal(await gallery.locator('#grid .card').count(), 84);
+    const stillCount = await gallery.evaluate(() => stillAssets.length);
+    assert.ok(stillCount > 0, 'static assets remain visible');
+    assert.equal(await gallery.locator('#grid .card').count(), stillCount);
     assert.deepEqual(errors, []);
     console.log('Passed: image fallback, stalled request timeout, failed-image retry, legacy canvas, gallery recovery.');
   } finally {
