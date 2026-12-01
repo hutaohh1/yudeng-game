@@ -71,6 +71,17 @@
       "fps": 7,
       "loop": true
     },
+    "qiliang_follow_jump": {
+      "frames": [
+        "qiliang_jump_start",
+        "qiliang_jump_apex",
+        "qiliang_fall",
+        "qiliang_land"
+      ],
+      "fps": 7,
+      "loop": false,
+      "atlas": "river_town_cast.atlas.json"
+    },
     "river_beast_walk": {
       "frames": [
         "river_beast_walk_0",
