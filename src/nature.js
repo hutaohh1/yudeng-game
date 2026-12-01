@@ -1,6 +1,6 @@
 (function(){'use strict';let ctx,model,images,frames,particles,speaker;const ROOMS=window.YuCore.ROOMS;
   const TAU=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-  let lastModel=null,lastPlayer=null,lastDeaths=0,lastTime=0,runPhase=0;
+  let lastModel=null,lastPlayer=null,lastDeaths=0,lastTime=0,runPhase=0,climbPhase=0;
   const follower={x:0,groundY:0,face:1,distance:0,samples:[],wasAirborne:false,airTime:0,landing:0};
   function pivot(f){const p=f.pivot||[.5,1];return[p[0]<=1?p[0]*f.rect[2]:p[0],p[1]<=1?p[1]*f.rect[3]:p[1]];}
   function drawFrame(id,x,y,scale=1,flip=false,alpha=1){const f=frames[id];if(!f)return;const [sx,sy,sw,sh]=f.rect,im=images[f.file];if(!im)return;const [px,py]=pivot(f);ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y);if(flip)ctx.scale(-1,1);ctx.drawImage(im,sx,sy,sw,sh,-px*scale,-py*scale,sw*scale,sh*scale);ctx.restore();}
@@ -40,10 +40,38 @@
   }
   function drawPlatform(o,day){let art=o.art||'wood_dock';if(art==='wood_dock'&&['teahouse','bellroof','lowstreet'].includes(model.room))art='tile_roof';if(art==='wood_dock'&&model.room==='reedbank')art='rock_ledge';const material=art==='branch_platform'?'root':art==='rock_ledge'?'rock':art==='tile_roof'?'roof':'wood';platformSupport(o,material);const h=material==='root'?45:material==='rock'?56:material==='roof'?54:44;ctx.save();ctx.beginPath();ctx.rect(o.x-4,o.y-2,o.w+8,h+7);ctx.clip();texturedStrip(frames['terrain_'+material]?'terrain_'+material:art,o.x-4,o.y-2,o.w+8,h,.98);ctx.restore();ctx.strokeStyle=day?'#d8c893ba':'#a2bea691';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(o.x+3,o.y+.5);ctx.lineTo(o.x+o.w-3,o.y+.5);ctx.stroke();}
   function drawWater(x,y,w,depth,time){if(depth<=0||w<=0)return;ctx.save();ctx.beginPath();ctx.rect(x,y,w,depth);ctx.clip();const fill=ctx.createLinearGradient(0,y,0,y+Math.max(1,depth));fill.addColorStop(0,'#376467c7');fill.addColorStop(1,'#092d39f0');ctx.fillStyle=fill;ctx.fillRect(x,y,w,depth);for(let i=0;i<9;i++){ctx.strokeStyle=i===0?'#abc9bd9c':'#719c9440';ctx.lineWidth=i===0?1.5:1;ctx.beginPath();for(let j=0;j<=w;j+=9){const yy=y+i*9+Math.sin(j*.03+time*1.2+i*.7)*(i?1.1:1.9);j===0?ctx.moveTo(x+j,yy):ctx.lineTo(x+j,yy);}ctx.stroke();}const l=model.lampPoint();if(l.x>x-80&&l.x<x+w+80){for(let i=0;i<12;i++){const width=(25+i*4)*(1+Math.sin(time*1.7+i)*.2);ctx.strokeStyle=`rgba(224,191,119,${.14*(1-i/12)})`;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(l.x-width*.5+Math.sin(time+i)*5,y+7+i*6);ctx.lineTo(l.x+width*.5+Math.sin(time+i)*5,y+7+i*6);ctx.stroke();}}ctx.restore();}
-  function actorFrame(){const p=model.player,t=p.animationTime;if(model.shadeControl)return 'azhao_pull';if(p.attack>0){const n=p.attack>.25?'windup':p.attack>.12?'strike':'recover';return model.lamp?(n==='windup'?'azhao_unlit_attack_windup':n==='strike'?'azhao_unlit_attack':'azhao_unlit_idle'):'azhao_attack_'+n;}
-    if(p.climbing)return model.held.up||model.held.down?'azhao_climb_'+(Math.floor(t*5)%2):'azhao_hang';
-    if(p.landingTimer>.02)return model.lamp?'azhao_unlit_land':'azhao_land';if(p.invincible>.9)return 'azhao_hurt';if(!p.onGround)return model.lamp?(p.vy<0?'azhao_unlit_jump':'azhao_unlit_fall'):(p.vy<0?'azhao_jump_apex':'azhao_fall');
-    if(Math.abs(p.vx)>45){const prefix=model.lamp?'azhao_unlit_walk_':'azhao_run_',count=frames[prefix+'7']?8:4;return prefix+(Math.floor(runPhase*count)%count);}return model.lamp?'azhao_unlit_idle':'azhao_idle_'+(Math.floor(t*1.8)%4);}
+  function actorFrame(){
+    const p=model.player,t=p.animationTime,actions=window.YuCharacterArt.animations;
+    const state=model.lamp?'azhao_unlit_':'azhao_carry_';
+    const jump=actions[state+'jump'].frames;
+    if(model.shadeControl)return 'azhao_pull';
+    if(p.attack>0){
+      const action=actions[state+'attack'];
+      const total=action.durationMs.reduce((sum,ms)=>sum+ms,0);
+      let elapsed=clamp(1-p.attack/.36,0,1)*total;
+      for(let index=0;index<action.frames.length-1;index++){
+        elapsed-=action.durationMs[index];
+        if(elapsed<0)return action.frames[index];
+      }
+      return action.frames.at(-1);
+    }
+    if(p.climbing){
+      const cels=actions.azhao_climb.frames;
+      return cels[(Math.floor(climbPhase)%cels.length+cels.length)%cels.length];
+    }
+    if(p.landingTimer>.02)return jump[p.landingTimer>.082?6:7];
+    if(p.invincible>.9){
+      const cels=actions.azhao_hurt.frames;
+      return cels[clamp(Math.floor((1.5-p.invincible)/.6*(cels.length-1))+1,1,cels.length-1)];
+    }
+    if(!p.onGround)return jump[p.vy<-525?1:p.vy<-400?2:p.vy<-160?3:p.vy<185?4:5];
+    if(Math.abs(p.vx)>45){
+      const cels=actions[model.lamp?'azhao_unlit_walk':'azhao_carry_run'].frames;
+      return cels[Math.floor(runPhase*cels.length)%cels.length];
+    }
+    const cels=actions[state+'idle'].frames;
+    return cels[Math.floor(t*8)%cels.length];
+  }
   function environment(t,foreground=false){
     const r=ROOMS[model.room],day=r.day,room=model.room,water=['ferry','reedbank','grain','ending','lowstreet'].includes(room);
     ctx.save();
@@ -69,7 +97,7 @@
     groundShadow(p.x,p.y,ground?24:17,ground?.35:.14);ctx.save();ctx.translate(p.x,p.y);
     const moving=ground&&speed>45,lean=model.shadeControl&&model.shadeMoving?Math.sin(model.shadeMotion*.065)*.013:moving?clamp(p.vx/285,-1,1)*.018:0;
     ctx.rotate(lean);const land=p.landingTimer>0?Math.sin(p.landingTimer/.16*Math.PI)*.038:0;ctx.scale(1+land,1-land);
-    const breath=!moving&&ground&&!model.shadeControl?Math.sin(t*2)*.27:0;
+    const breath=!f.displayHeight&&!moving&&ground&&!model.shadeControl?Math.sin(t*2)*.27:0;
     drawFrame(id,0,breath,scale,p.face<0,alpha);ctx.restore();
     if(!model.lamp){const l=model.lampPoint();glowing(l.x,l.y,'#f1c573',ground?18:15);}
   }
@@ -101,7 +129,7 @@
       }
     }
     follower.wasAirborne=pose.airborne;
-    let id='qiliang_idle';
+    let id='qiliang_stand';
     if(pose.airborne){
       if(pose.vy>128)id='qiliang_fall';
       else if(follower.airTime<.085&&pose.vy<-355)id='qiliang_jump_start';
@@ -233,12 +261,13 @@
     ctx=c;model=m;images=ims;frames=window.YU_ASSETS.frames;particles=pts||[];speaker=sp;
     const p=m.player,dt=clamp(time-lastTime,0,.05);
     if(lastModel!==m||lastPlayer!==p||lastDeaths!==m.deaths){
-      runPhase=0;
+      runPhase=0;climbPhase=0;
       Object.assign(follower,{x:clamp(p.x-72*p.face,32,1248),groundY:p.y,face:p.face,distance:0,samples:[],wasAirborne:false,airTime:0,landing:0});
       lastModel=m;lastPlayer=p;lastDeaths=m.deaths;
     }
     lastTime=time;
-    runPhase+=dt*Math.abs(p.vx)/142;
+    if(p.onGround)runPhase+=dt*Math.abs(p.vx)/(model.lamp?111:142);
+    if(p.climbing)climbPhase-=dt*p.vy/17;
     renderScene(time,dt);
   }
   function portrait(c,name,time){const id={阿照:'azhao_idle_0',七两:'qiliang_idle',周叔:'ferryman',禾婶:'grain_keeper',沈先生:'teacher',阿绫:'child',茶婆:'tea_woman',陈墨:'craftsman',老严:'old_man',渡婆:'dupo_command'}[name]||'qiliang_idle';const f=window.YU_ASSETS.frames['portrait_'+id]||window.YU_ASSETS.frames[id];if(!f||!images||!images[f.file])return;const [sx,sy,w,h]=f.rect;c.clearRect(0,0,150,190);c.save();c.beginPath();c.rect(0,0,150,190);c.clip();const halo=c.createRadialGradient(78,85,8,78,85,110);halo.addColorStop(0,'#d4b57421');halo.addColorStop(1,'#d4b57400');c.fillStyle=halo;c.fillRect(0,0,150,190);const portraitAsset=!!window.YU_ASSETS.frames['portrait_'+id],cropH=portraitAsset?h:h*.68,scale=Math.max(136/w,182/cropH);c.translate(75,9+Math.sin(time*1.7)*.35);c.drawImage(images[f.file],sx,sy,w,cropH,-w*scale/2,0,w*scale,cropH*scale);c.restore();}

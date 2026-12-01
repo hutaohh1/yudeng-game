@@ -1,34 +1,17 @@
 {
   "image": "../../assets/river_town_cast.png",
-  "revision": "20261201-3",
+  "revision": "20261201-4",
   "size": [
-    1500,
-    5859
+    2400,
+    4769
   ],
   "frames": [
-    {
-      "id": "azhao_dodge",
-      "name_zh": "阿照·闪避",
-      "file": "river_town_cast.png",
-      "rect": [
-        8,
-        8,
-        376,
-        242
-      ],
-      "pivot": [
-        202,
-        242
-      ],
-      "displayHeight": 85,
-      "category": "azhao"
-    },
     {
       "id": "qiliang_idle",
       "name_zh": "七两·看账簿",
       "file": "river_town_cast.png",
       "rect": [
-        392,
+        8,
         8,
         220,
         343
@@ -45,7 +28,7 @@
       "name_zh": "七两·检查机关",
       "file": "river_town_cast.png",
       "rect": [
-        620,
+        236,
         8,
         260,
         253
@@ -62,7 +45,7 @@
       "name_zh": "七两·入灯施法",
       "file": "river_town_cast.png",
       "rect": [
-        888,
+        504,
         8,
         284,
         343
@@ -79,7 +62,7 @@
       "name_zh": "七两·休息",
       "file": "river_town_cast.png",
       "rect": [
-        1180,
+        796,
         8,
         266,
         221
@@ -92,403 +75,12 @@
       "category": "support"
     },
     {
-      "id": "qiliang_jump_prepare",
-      "name_zh": "七两·蓄力",
-      "file": "river_town_cast.png",
-      "rect": [
-        8,
-        359,
-        120,
-        187
-      ],
-      "pivot": [
-        61,
-        186
-      ],
-      "displayHeight": 93.5,
-      "category": "support"
-    },
-    {
-      "id": "qiliang_jump_start",
-      "name_zh": "七两·蹬地",
-      "file": "river_town_cast.png",
-      "rect": [
-        136,
-        359,
-        135,
-        204
-      ],
-      "pivot": [
-        81,
-        201
-      ],
-      "displayHeight": 102.0,
-      "category": "support"
-    },
-    {
-      "id": "qiliang_jump_rise",
-      "name_zh": "七两·上升收腿",
-      "file": "river_town_cast.png",
-      "rect": [
-        279,
-        359,
-        121,
-        180
-      ],
-      "pivot": [
-        61,
-        198
-      ],
-      "displayHeight": 90.0,
-      "category": "support"
-    },
-    {
-      "id": "qiliang_jump_apex",
-      "name_zh": "七两·腾空屈膝",
-      "file": "river_town_cast.png",
-      "rect": [
-        408,
-        359,
-        121,
-        177
-      ],
-      "pivot": [
-        67,
-        197
-      ],
-      "displayHeight": 88.5,
-      "category": "support"
-    },
-    {
-      "id": "qiliang_fall",
-      "name_zh": "七两·下落伸脚",
-      "file": "river_town_cast.png",
-      "rect": [
-        537,
-        359,
-        134,
-        197
-      ],
-      "pivot": [
-        72,
-        197
-      ],
-      "displayHeight": 98.5,
-      "category": "support"
-    },
-    {
-      "id": "qiliang_land",
-      "name_zh": "七两·触地屈膝",
-      "file": "river_town_cast.png",
-      "rect": [
-        679,
-        359,
-        122,
-        186
-      ],
-      "pivot": [
-        67,
-        183
-      ],
-      "displayHeight": 93.0,
-      "category": "support"
-    },
-    {
-      "id": "qiliang_jump_recover",
-      "name_zh": "七两·回稳",
-      "file": "river_town_cast.png",
-      "rect": [
-        809,
-        359,
-        119,
-        191
-      ],
-      "pivot": [
-        62,
-        190
-      ],
-      "displayHeight": 95.5,
-      "category": "support"
-    },
-    {
-      "id": "qiliang_walk_0",
-      "name_zh": "七两·左脚触地",
-      "file": "river_town_cast.png",
-      "rect": [
-        936,
-        359,
-        117,
-        196
-      ],
-      "pivot": [
-        62,
-        195
-      ],
-      "displayHeight": 98.0,
-      "category": "support"
-    },
-    {
-      "id": "qiliang_walk_1",
-      "name_zh": "七两·左脚承重",
-      "file": "river_town_cast.png",
-      "rect": [
-        1061,
-        359,
-        118,
-        193
-      ],
-      "pivot": [
-        62,
-        193
-      ],
-      "displayHeight": 96.5,
-      "category": "support"
-    },
-    {
-      "id": "qiliang_walk_2",
-      "name_zh": "七两·右脚过步",
-      "file": "river_town_cast.png",
-      "rect": [
-        1187,
-        359,
-        118,
-        196
-      ],
-      "pivot": [
-        62,
-        196
-      ],
-      "displayHeight": 98.0,
-      "category": "support"
-    },
-    {
-      "id": "qiliang_walk_3",
-      "name_zh": "七两·左脚蹬地",
-      "file": "river_town_cast.png",
-      "rect": [
-        1313,
-        359,
-        117,
-        196
-      ],
-      "pivot": [
-        62,
-        196
-      ],
-      "displayHeight": 98.0,
-      "category": "support"
-    },
-    {
-      "id": "qiliang_walk_4",
-      "name_zh": "七两·右脚触地",
-      "file": "river_town_cast.png",
-      "rect": [
-        8,
-        571,
-        120,
-        196
-      ],
-      "pivot": [
-        62,
-        195
-      ],
-      "displayHeight": 98.0,
-      "category": "support"
-    },
-    {
-      "id": "qiliang_walk_5",
-      "name_zh": "七两·右脚承重",
-      "file": "river_town_cast.png",
-      "rect": [
-        136,
-        571,
-        118,
-        194
-      ],
-      "pivot": [
-        62,
-        193
-      ],
-      "displayHeight": 97.0,
-      "category": "support"
-    },
-    {
-      "id": "qiliang_walk_6",
-      "name_zh": "七两·左脚过步",
-      "file": "river_town_cast.png",
-      "rect": [
-        262,
-        571,
-        118,
-        197
-      ],
-      "pivot": [
-        62,
-        196
-      ],
-      "displayHeight": 98.5,
-      "category": "support"
-    },
-    {
-      "id": "qiliang_walk_7",
-      "name_zh": "七两·右脚蹬地",
-      "file": "river_town_cast.png",
-      "rect": [
-        388,
-        571,
-        117,
-        197
-      ],
-      "pivot": [
-        62,
-        196
-      ],
-      "displayHeight": 98.5,
-      "category": "support"
-    },
-    {
-      "id": "dupo_idle_walk_0",
-      "name_zh": "渡婆·左脚触地",
-      "file": "river_town_cast.png",
-      "rect": [
-        513,
-        571,
-        164,
-        259
-      ],
-      "pivot": [
-        70,
-        257
-      ],
-      "displayHeight": 129.5,
-      "category": "support"
-    },
-    {
-      "id": "dupo_idle_walk_1",
-      "name_zh": "渡婆·左脚承重",
-      "file": "river_town_cast.png",
-      "rect": [
-        685,
-        571,
-        165,
-        259
-      ],
-      "pivot": [
-        68,
-        255
-      ],
-      "displayHeight": 129.5,
-      "category": "support"
-    },
-    {
-      "id": "dupo_idle_walk_2",
-      "name_zh": "渡婆·右脚过步",
-      "file": "river_town_cast.png",
-      "rect": [
-        858,
-        571,
-        165,
-        260
-      ],
-      "pivot": [
-        69,
-        258
-      ],
-      "displayHeight": 130.0,
-      "category": "support"
-    },
-    {
-      "id": "dupo_idle_walk_3",
-      "name_zh": "渡婆·左脚蹬地",
-      "file": "river_town_cast.png",
-      "rect": [
-        1031,
-        571,
-        164,
-        260
-      ],
-      "pivot": [
-        69,
-        258
-      ],
-      "displayHeight": 130.0,
-      "category": "support"
-    },
-    {
-      "id": "dupo_idle_walk_4",
-      "name_zh": "渡婆·右脚触地",
-      "file": "river_town_cast.png",
-      "rect": [
-        1203,
-        571,
-        164,
-        259
-      ],
-      "pivot": [
-        70,
-        257
-      ],
-      "displayHeight": 129.5,
-      "category": "support"
-    },
-    {
-      "id": "dupo_idle_walk_5",
-      "name_zh": "渡婆·右脚承重",
-      "file": "river_town_cast.png",
-      "rect": [
-        8,
-        839,
-        165,
-        259
-      ],
-      "pivot": [
-        68,
-        255
-      ],
-      "displayHeight": 129.5,
-      "category": "support"
-    },
-    {
-      "id": "dupo_idle_walk_6",
-      "name_zh": "渡婆·左脚过步",
-      "file": "river_town_cast.png",
-      "rect": [
-        181,
-        839,
-        165,
-        259
-      ],
-      "pivot": [
-        69,
-        258
-      ],
-      "displayHeight": 129.5,
-      "category": "support"
-    },
-    {
-      "id": "dupo_idle_walk_7",
-      "name_zh": "渡婆·右脚蹬地",
-      "file": "river_town_cast.png",
-      "rect": [
-        354,
-        839,
-        164,
-        259
-      ],
-      "pivot": [
-        69,
-        258
-      ],
-      "displayHeight": 129.5,
-      "category": "support"
-    },
-    {
       "id": "dupo_idle",
       "name_zh": "渡婆",
       "file": "river_town_cast.png",
       "rect": [
-        526,
-        839,
+        1070,
+        8,
         271,
         429
       ],
@@ -504,8 +96,8 @@
       "name_zh": "渡婆·唤水",
       "file": "river_town_cast.png",
       "rect": [
-        805,
-        839,
+        1349,
+        8,
         261,
         425
       ],
@@ -517,148 +109,12 @@
       "category": "support"
     },
     {
-      "id": "grain_keeper_walk_0",
-      "name_zh": "禾婶／搬运工·左脚触地",
-      "file": "river_town_cast.png",
-      "rect": [
-        1074,
-        839,
-        117,
-        242
-      ],
-      "pivot": [
-        70,
-        241
-      ],
-      "displayHeight": 121.0,
-      "category": "support"
-    },
-    {
-      "id": "grain_keeper_walk_1",
-      "name_zh": "禾婶／搬运工·左脚承重",
-      "file": "river_town_cast.png",
-      "rect": [
-        1199,
-        839,
-        117,
-        240
-      ],
-      "pivot": [
-        68,
-        239
-      ],
-      "displayHeight": 120.0,
-      "category": "support"
-    },
-    {
-      "id": "grain_keeper_walk_2",
-      "name_zh": "禾婶／搬运工·右脚过步",
-      "file": "river_town_cast.png",
-      "rect": [
-        1324,
-        839,
-        117,
-        243
-      ],
-      "pivot": [
-        69,
-        242
-      ],
-      "displayHeight": 121.5,
-      "category": "support"
-    },
-    {
-      "id": "grain_keeper_walk_3",
-      "name_zh": "禾婶／搬运工·左脚蹬地",
-      "file": "river_town_cast.png",
-      "rect": [
-        8,
-        1276,
-        116,
-        243
-      ],
-      "pivot": [
-        69,
-        242
-      ],
-      "displayHeight": 121.5,
-      "category": "support"
-    },
-    {
-      "id": "grain_keeper_walk_4",
-      "name_zh": "禾婶／搬运工·右脚触地",
-      "file": "river_town_cast.png",
-      "rect": [
-        132,
-        1276,
-        117,
-        242
-      ],
-      "pivot": [
-        70,
-        241
-      ],
-      "displayHeight": 121.0,
-      "category": "support"
-    },
-    {
-      "id": "grain_keeper_walk_5",
-      "name_zh": "禾婶／搬运工·右脚承重",
-      "file": "river_town_cast.png",
-      "rect": [
-        257,
-        1276,
-        117,
-        240
-      ],
-      "pivot": [
-        68,
-        239
-      ],
-      "displayHeight": 120.0,
-      "category": "support"
-    },
-    {
-      "id": "grain_keeper_walk_6",
-      "name_zh": "禾婶／搬运工·左脚过步",
-      "file": "river_town_cast.png",
-      "rect": [
-        382,
-        1276,
-        117,
-        243
-      ],
-      "pivot": [
-        69,
-        242
-      ],
-      "displayHeight": 121.5,
-      "category": "support"
-    },
-    {
-      "id": "grain_keeper_walk_7",
-      "name_zh": "禾婶／搬运工·右脚蹬地",
-      "file": "river_town_cast.png",
-      "rect": [
-        507,
-        1276,
-        116,
-        243
-      ],
-      "pivot": [
-        69,
-        242
-      ],
-      "displayHeight": 121.5,
-      "category": "support"
-    },
-    {
       "id": "grain_keeper",
       "name_zh": "禾婶",
       "file": "river_town_cast.png",
       "rect": [
-        631,
-        1276,
+        1618,
+        8,
         220,
         461
       ],
@@ -670,148 +126,12 @@
       "category": "support"
     },
     {
-      "id": "ferryman_walk_0",
-      "name_zh": "周叔·左脚触地",
-      "file": "river_town_cast.png",
-      "rect": [
-        859,
-        1276,
-        163,
-        249
-      ],
-      "pivot": [
-        88,
-        247
-      ],
-      "displayHeight": 124.5,
-      "category": "support"
-    },
-    {
-      "id": "ferryman_walk_1",
-      "name_zh": "周叔·左脚承重",
-      "file": "river_town_cast.png",
-      "rect": [
-        1030,
-        1276,
-        162,
-        247
-      ],
-      "pivot": [
-        87,
-        245
-      ],
-      "displayHeight": 123.5,
-      "category": "support"
-    },
-    {
-      "id": "ferryman_walk_2",
-      "name_zh": "周叔·右脚过步",
-      "file": "river_town_cast.png",
-      "rect": [
-        1200,
-        1276,
-        162,
-        250
-      ],
-      "pivot": [
-        87,
-        248
-      ],
-      "displayHeight": 125.0,
-      "category": "support"
-    },
-    {
-      "id": "ferryman_walk_3",
-      "name_zh": "周叔·左脚蹬地",
-      "file": "river_town_cast.png",
-      "rect": [
-        8,
-        1745,
-        163,
-        250
-      ],
-      "pivot": [
-        88,
-        248
-      ],
-      "displayHeight": 125.0,
-      "category": "support"
-    },
-    {
-      "id": "ferryman_walk_4",
-      "name_zh": "周叔·右脚触地",
-      "file": "river_town_cast.png",
-      "rect": [
-        179,
-        1745,
-        163,
-        249
-      ],
-      "pivot": [
-        88,
-        247
-      ],
-      "displayHeight": 124.5,
-      "category": "support"
-    },
-    {
-      "id": "ferryman_walk_5",
-      "name_zh": "周叔·右脚承重",
-      "file": "river_town_cast.png",
-      "rect": [
-        350,
-        1745,
-        162,
-        247
-      ],
-      "pivot": [
-        87,
-        245
-      ],
-      "displayHeight": 123.5,
-      "category": "support"
-    },
-    {
-      "id": "ferryman_walk_6",
-      "name_zh": "周叔·左脚过步",
-      "file": "river_town_cast.png",
-      "rect": [
-        520,
-        1745,
-        162,
-        250
-      ],
-      "pivot": [
-        87,
-        248
-      ],
-      "displayHeight": 125.0,
-      "category": "support"
-    },
-    {
-      "id": "ferryman_walk_7",
-      "name_zh": "周叔·右脚蹬地",
-      "file": "river_town_cast.png",
-      "rect": [
-        690,
-        1745,
-        163,
-        250
-      ],
-      "pivot": [
-        88,
-        248
-      ],
-      "displayHeight": 125.0,
-      "category": "support"
-    },
-    {
       "id": "ferryman",
       "name_zh": "周叔",
       "file": "river_town_cast.png",
       "rect": [
-        861,
-        1745,
+        1846,
+        8,
         286,
         457
       ],
@@ -823,148 +143,12 @@
       "category": "support"
     },
     {
-      "id": "teacher_walk_0",
-      "name_zh": "沈先生·左脚触地",
-      "file": "river_town_cast.png",
-      "rect": [
-        1155,
-        1745,
-        137,
-        245
-      ],
-      "pivot": [
-        59,
-        245
-      ],
-      "displayHeight": 122.5,
-      "category": "support"
-    },
-    {
-      "id": "teacher_walk_1",
-      "name_zh": "沈先生·左脚承重",
-      "file": "river_town_cast.png",
-      "rect": [
-        1300,
-        1745,
-        140,
-        243
-      ],
-      "pivot": [
-        59,
-        243
-      ],
-      "displayHeight": 121.5,
-      "category": "support"
-    },
-    {
-      "id": "teacher_walk_2",
-      "name_zh": "沈先生·右脚过步",
-      "file": "river_town_cast.png",
-      "rect": [
-        8,
-        2210,
-        139,
-        246
-      ],
-      "pivot": [
-        59,
-        246
-      ],
-      "displayHeight": 123.0,
-      "category": "support"
-    },
-    {
-      "id": "teacher_walk_3",
-      "name_zh": "沈先生·左脚蹬地",
-      "file": "river_town_cast.png",
-      "rect": [
-        155,
-        2210,
-        138,
-        246
-      ],
-      "pivot": [
-        59,
-        246
-      ],
-      "displayHeight": 123.0,
-      "category": "support"
-    },
-    {
-      "id": "teacher_walk_4",
-      "name_zh": "沈先生·右脚触地",
-      "file": "river_town_cast.png",
-      "rect": [
-        301,
-        2210,
-        137,
-        245
-      ],
-      "pivot": [
-        59,
-        245
-      ],
-      "displayHeight": 122.5,
-      "category": "support"
-    },
-    {
-      "id": "teacher_walk_5",
-      "name_zh": "沈先生·右脚承重",
-      "file": "river_town_cast.png",
-      "rect": [
-        446,
-        2210,
-        140,
-        243
-      ],
-      "pivot": [
-        59,
-        243
-      ],
-      "displayHeight": 121.5,
-      "category": "support"
-    },
-    {
-      "id": "teacher_walk_6",
-      "name_zh": "沈先生·左脚过步",
-      "file": "river_town_cast.png",
-      "rect": [
-        594,
-        2210,
-        139,
-        246
-      ],
-      "pivot": [
-        59,
-        246
-      ],
-      "displayHeight": 123.0,
-      "category": "support"
-    },
-    {
-      "id": "teacher_walk_7",
-      "name_zh": "沈先生·右脚蹬地",
-      "file": "river_town_cast.png",
-      "rect": [
-        741,
-        2210,
-        138,
-        246
-      ],
-      "pivot": [
-        59,
-        246
-      ],
-      "displayHeight": 123.0,
-      "category": "support"
-    },
-    {
       "id": "teacher",
       "name_zh": "沈先生",
       "file": "river_town_cast.png",
       "rect": [
-        887,
-        2210,
+        8,
+        477,
         364,
         647
       ],
@@ -976,148 +160,12 @@
       "category": "support"
     },
     {
-      "id": "child_walk_0",
-      "name_zh": "阿绫·左脚触地",
-      "file": "river_town_cast.png",
-      "rect": [
-        1259,
-        2210,
-        174,
-        197
-      ],
-      "pivot": [
-        74,
-        194
-      ],
-      "displayHeight": 98.5,
-      "category": "support"
-    },
-    {
-      "id": "child_walk_1",
-      "name_zh": "阿绫·左脚承重",
-      "file": "river_town_cast.png",
-      "rect": [
-        8,
-        2865,
-        175,
-        195
-      ],
-      "pivot": [
-        73,
-        192
-      ],
-      "displayHeight": 97.5,
-      "category": "support"
-    },
-    {
-      "id": "child_walk_2",
-      "name_zh": "阿绫·右脚过步",
-      "file": "river_town_cast.png",
-      "rect": [
-        191,
-        2865,
-        175,
-        198
-      ],
-      "pivot": [
-        74,
-        195
-      ],
-      "displayHeight": 99.0,
-      "category": "support"
-    },
-    {
-      "id": "child_walk_3",
-      "name_zh": "阿绫·左脚蹬地",
-      "file": "river_town_cast.png",
-      "rect": [
-        374,
-        2865,
-        174,
-        198
-      ],
-      "pivot": [
-        74,
-        195
-      ],
-      "displayHeight": 99.0,
-      "category": "support"
-    },
-    {
-      "id": "child_walk_4",
-      "name_zh": "阿绫·右脚触地",
-      "file": "river_town_cast.png",
-      "rect": [
-        556,
-        2865,
-        174,
-        197
-      ],
-      "pivot": [
-        74,
-        194
-      ],
-      "displayHeight": 98.5,
-      "category": "support"
-    },
-    {
-      "id": "child_walk_5",
-      "name_zh": "阿绫·右脚承重",
-      "file": "river_town_cast.png",
-      "rect": [
-        738,
-        2865,
-        175,
-        195
-      ],
-      "pivot": [
-        73,
-        192
-      ],
-      "displayHeight": 97.5,
-      "category": "support"
-    },
-    {
-      "id": "child_walk_6",
-      "name_zh": "阿绫·左脚过步",
-      "file": "river_town_cast.png",
-      "rect": [
-        921,
-        2865,
-        175,
-        198
-      ],
-      "pivot": [
-        74,
-        195
-      ],
-      "displayHeight": 99.0,
-      "category": "support"
-    },
-    {
-      "id": "child_walk_7",
-      "name_zh": "阿绫·右脚蹬地",
-      "file": "river_town_cast.png",
-      "rect": [
-        1104,
-        2865,
-        174,
-        198
-      ],
-      "pivot": [
-        74,
-        195
-      ],
-      "displayHeight": 99.0,
-      "category": "support"
-    },
-    {
       "id": "child",
       "name_zh": "阿绫",
       "file": "river_town_cast.png",
       "rect": [
-        8,
-        3071,
+        380,
+        477,
         386,
         450
       ],
@@ -1129,148 +177,12 @@
       "category": "support"
     },
     {
-      "id": "craftsman_walk_0",
-      "name_zh": "陈墨·左脚触地",
-      "file": "river_town_cast.png",
-      "rect": [
-        402,
-        3071,
-        138,
-        251
-      ],
-      "pivot": [
-        68,
-        250
-      ],
-      "displayHeight": 125.5,
-      "category": "support"
-    },
-    {
-      "id": "craftsman_walk_1",
-      "name_zh": "陈墨·左脚承重",
-      "file": "river_town_cast.png",
-      "rect": [
-        548,
-        3071,
-        136,
-        249
-      ],
-      "pivot": [
-        66,
-        248
-      ],
-      "displayHeight": 124.5,
-      "category": "support"
-    },
-    {
-      "id": "craftsman_walk_2",
-      "name_zh": "陈墨·右脚过步",
-      "file": "river_town_cast.png",
-      "rect": [
-        692,
-        3071,
-        137,
-        253
-      ],
-      "pivot": [
-        67,
-        252
-      ],
-      "displayHeight": 126.5,
-      "category": "support"
-    },
-    {
-      "id": "craftsman_walk_3",
-      "name_zh": "陈墨·左脚蹬地",
-      "file": "river_town_cast.png",
-      "rect": [
-        837,
-        3071,
-        138,
-        253
-      ],
-      "pivot": [
-        68,
-        252
-      ],
-      "displayHeight": 126.5,
-      "category": "support"
-    },
-    {
-      "id": "craftsman_walk_4",
-      "name_zh": "陈墨·右脚触地",
-      "file": "river_town_cast.png",
-      "rect": [
-        983,
-        3071,
-        138,
-        251
-      ],
-      "pivot": [
-        68,
-        250
-      ],
-      "displayHeight": 125.5,
-      "category": "support"
-    },
-    {
-      "id": "craftsman_walk_5",
-      "name_zh": "陈墨·右脚承重",
-      "file": "river_town_cast.png",
-      "rect": [
-        1129,
-        3071,
-        136,
-        248
-      ],
-      "pivot": [
-        66,
-        248
-      ],
-      "displayHeight": 124.0,
-      "category": "support"
-    },
-    {
-      "id": "craftsman_walk_6",
-      "name_zh": "陈墨·左脚过步",
-      "file": "river_town_cast.png",
-      "rect": [
-        1273,
-        3071,
-        137,
-        252
-      ],
-      "pivot": [
-        67,
-        252
-      ],
-      "displayHeight": 126.0,
-      "category": "support"
-    },
-    {
-      "id": "craftsman_walk_7",
-      "name_zh": "陈墨·右脚蹬地",
-      "file": "river_town_cast.png",
-      "rect": [
-        8,
-        3529,
-        138,
-        252
-      ],
-      "pivot": [
-        68,
-        252
-      ],
-      "displayHeight": 126.0,
-      "category": "support"
-    },
-    {
       "id": "craftsman",
       "name_zh": "陈墨",
       "file": "river_town_cast.png",
       "rect": [
-        154,
-        3529,
+        774,
+        477,
         363,
         645
       ],
@@ -1282,148 +194,12 @@
       "category": "support"
     },
     {
-      "id": "old_man_walk_0",
-      "name_zh": "老严·左脚触地",
-      "file": "river_town_cast.png",
-      "rect": [
-        525,
-        3529,
-        160,
-        242
-      ],
-      "pivot": [
-        69,
-        239
-      ],
-      "displayHeight": 121.0,
-      "category": "support"
-    },
-    {
-      "id": "old_man_walk_1",
-      "name_zh": "老严·左脚承重",
-      "file": "river_town_cast.png",
-      "rect": [
-        693,
-        3529,
-        161,
-        240
-      ],
-      "pivot": [
-        68,
-        237
-      ],
-      "displayHeight": 120.0,
-      "category": "support"
-    },
-    {
-      "id": "old_man_walk_2",
-      "name_zh": "老严·右脚过步",
-      "file": "river_town_cast.png",
-      "rect": [
-        862,
-        3529,
-        160,
-        243
-      ],
-      "pivot": [
-        68,
-        240
-      ],
-      "displayHeight": 121.5,
-      "category": "support"
-    },
-    {
-      "id": "old_man_walk_3",
-      "name_zh": "老严·左脚蹬地",
-      "file": "river_town_cast.png",
-      "rect": [
-        1030,
-        3529,
-        160,
-        243
-      ],
-      "pivot": [
-        69,
-        240
-      ],
-      "displayHeight": 121.5,
-      "category": "support"
-    },
-    {
-      "id": "old_man_walk_4",
-      "name_zh": "老严·右脚触地",
-      "file": "river_town_cast.png",
-      "rect": [
-        1198,
-        3529,
-        160,
-        242
-      ],
-      "pivot": [
-        69,
-        239
-      ],
-      "displayHeight": 121.0,
-      "category": "support"
-    },
-    {
-      "id": "old_man_walk_5",
-      "name_zh": "老严·右脚承重",
-      "file": "river_town_cast.png",
-      "rect": [
-        8,
-        4182,
-        161,
-        240
-      ],
-      "pivot": [
-        68,
-        237
-      ],
-      "displayHeight": 120.0,
-      "category": "support"
-    },
-    {
-      "id": "old_man_walk_6",
-      "name_zh": "老严·左脚过步",
-      "file": "river_town_cast.png",
-      "rect": [
-        177,
-        4182,
-        160,
-        243
-      ],
-      "pivot": [
-        68,
-        240
-      ],
-      "displayHeight": 121.5,
-      "category": "support"
-    },
-    {
-      "id": "old_man_walk_7",
-      "name_zh": "老严·右脚蹬地",
-      "file": "river_town_cast.png",
-      "rect": [
-        345,
-        4182,
-        160,
-        243
-      ],
-      "pivot": [
-        69,
-        240
-      ],
-      "displayHeight": 121.5,
-      "category": "support"
-    },
-    {
       "id": "old_man",
       "name_zh": "老严",
       "file": "river_town_cast.png",
       "rect": [
-        513,
-        4182,
+        1145,
+        477,
         359,
         546
       ],
@@ -1435,148 +211,12 @@
       "category": "support"
     },
     {
-      "id": "tea_woman_walk_0",
-      "name_zh": "茶婆·左脚触地",
-      "file": "river_town_cast.png",
-      "rect": [
-        880,
-        4182,
-        141,
-        239
-      ],
-      "pivot": [
-        62,
-        237
-      ],
-      "displayHeight": 119.5,
-      "category": "support"
-    },
-    {
-      "id": "tea_woman_walk_1",
-      "name_zh": "茶婆·左脚承重",
-      "file": "river_town_cast.png",
-      "rect": [
-        1029,
-        4182,
-        141,
-        237
-      ],
-      "pivot": [
-        60,
-        235
-      ],
-      "displayHeight": 118.5,
-      "category": "support"
-    },
-    {
-      "id": "tea_woman_walk_2",
-      "name_zh": "茶婆·右脚过步",
-      "file": "river_town_cast.png",
-      "rect": [
-        1178,
-        4182,
-        141,
-        241
-      ],
-      "pivot": [
-        61,
-        239
-      ],
-      "displayHeight": 120.5,
-      "category": "support"
-    },
-    {
-      "id": "tea_woman_walk_3",
-      "name_zh": "茶婆·左脚蹬地",
-      "file": "river_town_cast.png",
-      "rect": [
-        1327,
-        4182,
-        140,
-        240
-      ],
-      "pivot": [
-        61,
-        238
-      ],
-      "displayHeight": 120.0,
-      "category": "support"
-    },
-    {
-      "id": "tea_woman_walk_4",
-      "name_zh": "茶婆·右脚触地",
-      "file": "river_town_cast.png",
-      "rect": [
-        8,
-        4736,
-        141,
-        239
-      ],
-      "pivot": [
-        62,
-        237
-      ],
-      "displayHeight": 119.5,
-      "category": "support"
-    },
-    {
-      "id": "tea_woman_walk_5",
-      "name_zh": "茶婆·右脚承重",
-      "file": "river_town_cast.png",
-      "rect": [
-        157,
-        4736,
-        141,
-        236
-      ],
-      "pivot": [
-        60,
-        235
-      ],
-      "displayHeight": 118.0,
-      "category": "support"
-    },
-    {
-      "id": "tea_woman_walk_6",
-      "name_zh": "茶婆·左脚过步",
-      "file": "river_town_cast.png",
-      "rect": [
-        306,
-        4736,
-        141,
-        240
-      ],
-      "pivot": [
-        61,
-        239
-      ],
-      "displayHeight": 120.0,
-      "category": "support"
-    },
-    {
-      "id": "tea_woman_walk_7",
-      "name_zh": "茶婆·右脚蹬地",
-      "file": "river_town_cast.png",
-      "rect": [
-        455,
-        4736,
-        140,
-        239
-      ],
-      "pivot": [
-        61,
-        238
-      ],
-      "displayHeight": 119.5,
-      "category": "support"
-    },
-    {
       "id": "tea_woman",
       "name_zh": "茶婆",
       "file": "river_town_cast.png",
       "rect": [
-        603,
-        4736,
+        1512,
+        477,
         329,
         551
       ],
@@ -1588,148 +228,12 @@
       "category": "support"
     },
     {
-      "id": "boat_hand_walk_0",
-      "name_zh": "船工·左脚触地",
-      "file": "river_town_cast.png",
-      "rect": [
-        940,
-        4736,
-        159,
-        249
-      ],
-      "pivot": [
-        88,
-        247
-      ],
-      "displayHeight": 124.5,
-      "category": "support"
-    },
-    {
-      "id": "boat_hand_walk_1",
-      "name_zh": "船工·左脚承重",
-      "file": "river_town_cast.png",
-      "rect": [
-        1107,
-        4736,
-        160,
-        247
-      ],
-      "pivot": [
-        86,
-        245
-      ],
-      "displayHeight": 123.5,
-      "category": "support"
-    },
-    {
-      "id": "boat_hand_walk_2",
-      "name_zh": "船工·右脚过步",
-      "file": "river_town_cast.png",
-      "rect": [
-        1275,
-        4736,
-        159,
-        250
-      ],
-      "pivot": [
-        86,
-        248
-      ],
-      "displayHeight": 125.0,
-      "category": "support"
-    },
-    {
-      "id": "boat_hand_walk_3",
-      "name_zh": "船工·左脚蹬地",
-      "file": "river_town_cast.png",
-      "rect": [
-        8,
-        5295,
-        159,
-        250
-      ],
-      "pivot": [
-        87,
-        248
-      ],
-      "displayHeight": 125.0,
-      "category": "support"
-    },
-    {
-      "id": "boat_hand_walk_4",
-      "name_zh": "船工·右脚触地",
-      "file": "river_town_cast.png",
-      "rect": [
-        175,
-        5295,
-        159,
-        249
-      ],
-      "pivot": [
-        88,
-        247
-      ],
-      "displayHeight": 124.5,
-      "category": "support"
-    },
-    {
-      "id": "boat_hand_walk_5",
-      "name_zh": "船工·右脚承重",
-      "file": "river_town_cast.png",
-      "rect": [
-        342,
-        5295,
-        160,
-        247
-      ],
-      "pivot": [
-        86,
-        245
-      ],
-      "displayHeight": 123.5,
-      "category": "support"
-    },
-    {
-      "id": "boat_hand_walk_6",
-      "name_zh": "船工·左脚过步",
-      "file": "river_town_cast.png",
-      "rect": [
-        510,
-        5295,
-        159,
-        250
-      ],
-      "pivot": [
-        86,
-        248
-      ],
-      "displayHeight": 125.0,
-      "category": "support"
-    },
-    {
-      "id": "boat_hand_walk_7",
-      "name_zh": "船工·右脚蹬地",
-      "file": "river_town_cast.png",
-      "rect": [
-        677,
-        5295,
-        159,
-        250
-      ],
-      "pivot": [
-        87,
-        248
-      ],
-      "displayHeight": 125.0,
-      "category": "support"
-    },
-    {
       "id": "boat_hand",
       "name_zh": "船工",
       "file": "river_town_cast.png",
       "rect": [
-        844,
-        5295,
+        1849,
+        477,
         352,
         556
       ],
@@ -1739,6 +243,3270 @@
       ],
       "displayHeight": 122,
       "category": "support"
+    },
+    {
+      "id": "qiliang_stand",
+      "name_zh": "七两·站立",
+      "file": "river_town_cast.png",
+      "rect": [
+        2209,
+        477,
+        98,
+        196
+      ],
+      "pivot": [
+        41.0,
+        196
+      ],
+      "displayHeight": 98.0,
+      "category": "support"
+    },
+    {
+      "id": "qiliang_jump_prepare",
+      "name_zh": "七两·蓄力",
+      "file": "river_town_cast.png",
+      "rect": [
+        8,
+        1132,
+        113,
+        182
+      ],
+      "pivot": [
+        52.1,
+        182
+      ],
+      "displayHeight": 91.0,
+      "category": "support"
+    },
+    {
+      "id": "qiliang_jump_start",
+      "name_zh": "七两·蹬地",
+      "file": "river_town_cast.png",
+      "rect": [
+        129,
+        1132,
+        118,
+        184
+      ],
+      "pivot": [
+        59.4,
+        184
+      ],
+      "displayHeight": 92.0,
+      "category": "support"
+    },
+    {
+      "id": "qiliang_jump_rise",
+      "name_zh": "七两·上升收腿",
+      "file": "river_town_cast.png",
+      "rect": [
+        255,
+        1132,
+        108,
+        185
+      ],
+      "pivot": [
+        51.6,
+        185
+      ],
+      "displayHeight": 92.5,
+      "category": "support"
+    },
+    {
+      "id": "qiliang_jump_apex",
+      "name_zh": "七两·腾空",
+      "file": "river_town_cast.png",
+      "rect": [
+        371,
+        1132,
+        127,
+        188
+      ],
+      "pivot": [
+        58.5,
+        188
+      ],
+      "displayHeight": 94.0,
+      "category": "support"
+    },
+    {
+      "id": "qiliang_fall",
+      "name_zh": "七两·下落伸脚",
+      "file": "river_town_cast.png",
+      "rect": [
+        506,
+        1132,
+        113,
+        175
+      ],
+      "pivot": [
+        53.9,
+        175
+      ],
+      "displayHeight": 87.5,
+      "category": "support"
+    },
+    {
+      "id": "qiliang_land",
+      "name_zh": "七两·触地屈膝",
+      "file": "river_town_cast.png",
+      "rect": [
+        627,
+        1132,
+        114,
+        185
+      ],
+      "pivot": [
+        56.7,
+        185
+      ],
+      "displayHeight": 92.5,
+      "category": "support"
+    },
+    {
+      "id": "qiliang_jump_recover",
+      "name_zh": "七两·回稳",
+      "file": "river_town_cast.png",
+      "rect": [
+        749,
+        1132,
+        98,
+        190
+      ],
+      "pivot": [
+        42.9,
+        190
+      ],
+      "displayHeight": 95.0,
+      "category": "support"
+    },
+    {
+      "id": "qiliang_walk_0",
+      "name_zh": "七两·第一步触地",
+      "file": "river_town_cast.png",
+      "rect": [
+        855,
+        1132,
+        94,
+        194
+      ],
+      "pivot": [
+        51.4,
+        194
+      ],
+      "displayHeight": 97.0,
+      "category": "support"
+    },
+    {
+      "id": "qiliang_walk_1",
+      "name_zh": "七两·第一步承重",
+      "file": "river_town_cast.png",
+      "rect": [
+        957,
+        1132,
+        93,
+        194
+      ],
+      "pivot": [
+        49.6,
+        194
+      ],
+      "displayHeight": 97.0,
+      "category": "support"
+    },
+    {
+      "id": "qiliang_walk_2",
+      "name_zh": "七两·第一步过步",
+      "file": "river_town_cast.png",
+      "rect": [
+        1058,
+        1132,
+        92,
+        194
+      ],
+      "pivot": [
+        48.7,
+        194
+      ],
+      "displayHeight": 97.0,
+      "category": "support"
+    },
+    {
+      "id": "qiliang_walk_3",
+      "name_zh": "七两·第一步前伸",
+      "file": "river_town_cast.png",
+      "rect": [
+        1158,
+        1132,
+        112,
+        194
+      ],
+      "pivot": [
+        48.7,
+        194
+      ],
+      "displayHeight": 97.0,
+      "category": "support"
+    },
+    {
+      "id": "qiliang_walk_4",
+      "name_zh": "七两·第二步触地",
+      "file": "river_town_cast.png",
+      "rect": [
+        1278,
+        1132,
+        96,
+        194
+      ],
+      "pivot": [
+        51.4,
+        194
+      ],
+      "displayHeight": 97.0,
+      "category": "support"
+    },
+    {
+      "id": "qiliang_walk_5",
+      "name_zh": "七两·第二步承重",
+      "file": "river_town_cast.png",
+      "rect": [
+        1382,
+        1132,
+        93,
+        194
+      ],
+      "pivot": [
+        49.6,
+        194
+      ],
+      "displayHeight": 97.0,
+      "category": "support"
+    },
+    {
+      "id": "qiliang_walk_6",
+      "name_zh": "七两·第二步过步",
+      "file": "river_town_cast.png",
+      "rect": [
+        1483,
+        1132,
+        93,
+        193
+      ],
+      "pivot": [
+        49.2,
+        193
+      ],
+      "displayHeight": 96.5,
+      "category": "support"
+    },
+    {
+      "id": "qiliang_walk_7",
+      "name_zh": "七两·第二步前伸",
+      "file": "river_town_cast.png",
+      "rect": [
+        1584,
+        1132,
+        108,
+        194
+      ],
+      "pivot": [
+        48.7,
+        194
+      ],
+      "displayHeight": 97.0,
+      "category": "support"
+    },
+    {
+      "id": "dupo_idle_walk_0",
+      "name_zh": "渡婆·第一步触地",
+      "file": "river_town_cast.png",
+      "rect": [
+        1700,
+        1132,
+        150,
+        255
+      ],
+      "pivot": [
+        63.2,
+        255
+      ],
+      "displayHeight": 127.5,
+      "category": "support"
+    },
+    {
+      "id": "dupo_idle_walk_1",
+      "name_zh": "渡婆·第一步承重",
+      "file": "river_town_cast.png",
+      "rect": [
+        1858,
+        1132,
+        148,
+        255
+      ],
+      "pivot": [
+        59.8,
+        255
+      ],
+      "displayHeight": 127.5,
+      "category": "support"
+    },
+    {
+      "id": "dupo_idle_walk_2",
+      "name_zh": "渡婆·第一步过步",
+      "file": "river_town_cast.png",
+      "rect": [
+        2014,
+        1132,
+        150,
+        255
+      ],
+      "pivot": [
+        62.0,
+        255
+      ],
+      "displayHeight": 127.5,
+      "category": "support"
+    },
+    {
+      "id": "dupo_idle_walk_3",
+      "name_zh": "渡婆·第一步前伸",
+      "file": "river_town_cast.png",
+      "rect": [
+        2172,
+        1132,
+        147,
+        256
+      ],
+      "pivot": [
+        57.6,
+        256
+      ],
+      "displayHeight": 128.0,
+      "category": "support"
+    },
+    {
+      "id": "dupo_idle_walk_4",
+      "name_zh": "渡婆·第二步触地",
+      "file": "river_town_cast.png",
+      "rect": [
+        8,
+        1396,
+        154,
+        255
+      ],
+      "pivot": [
+        67.6,
+        255
+      ],
+      "displayHeight": 127.5,
+      "category": "support"
+    },
+    {
+      "id": "dupo_idle_walk_5",
+      "name_zh": "渡婆·第二步承重",
+      "file": "river_town_cast.png",
+      "rect": [
+        170,
+        1396,
+        153,
+        255
+      ],
+      "pivot": [
+        65.4,
+        255
+      ],
+      "displayHeight": 127.5,
+      "category": "support"
+    },
+    {
+      "id": "dupo_idle_walk_6",
+      "name_zh": "渡婆·第二步过步",
+      "file": "river_town_cast.png",
+      "rect": [
+        331,
+        1396,
+        151,
+        255
+      ],
+      "pivot": [
+        63.7,
+        255
+      ],
+      "displayHeight": 127.5,
+      "category": "support"
+    },
+    {
+      "id": "dupo_idle_walk_7",
+      "name_zh": "渡婆·第二步前伸",
+      "file": "river_town_cast.png",
+      "rect": [
+        490,
+        1396,
+        148,
+        256
+      ],
+      "pivot": [
+        58.1,
+        256
+      ],
+      "displayHeight": 128.0,
+      "category": "support"
+    },
+    {
+      "id": "grain_keeper_walk_0",
+      "name_zh": "禾婶·第一步触地",
+      "file": "river_town_cast.png",
+      "rect": [
+        646,
+        1396,
+        103,
+        240
+      ],
+      "pivot": [
+        51.9,
+        240
+      ],
+      "displayHeight": 120.0,
+      "category": "support"
+    },
+    {
+      "id": "grain_keeper_walk_1",
+      "name_zh": "禾婶·第一步承重",
+      "file": "river_town_cast.png",
+      "rect": [
+        757,
+        1396,
+        121,
+        237
+      ],
+      "pivot": [
+        51.9,
+        237
+      ],
+      "displayHeight": 118.5,
+      "category": "support"
+    },
+    {
+      "id": "grain_keeper_walk_2",
+      "name_zh": "禾婶·第一步过步",
+      "file": "river_town_cast.png",
+      "rect": [
+        886,
+        1396,
+        103,
+        239
+      ],
+      "pivot": [
+        51.9,
+        239
+      ],
+      "displayHeight": 119.5,
+      "category": "support"
+    },
+    {
+      "id": "grain_keeper_walk_3",
+      "name_zh": "禾婶·第一步前伸",
+      "file": "river_town_cast.png",
+      "rect": [
+        997,
+        1396,
+        120,
+        239
+      ],
+      "pivot": [
+        52.5,
+        239
+      ],
+      "displayHeight": 119.5,
+      "category": "support"
+    },
+    {
+      "id": "grain_keeper_walk_4",
+      "name_zh": "禾婶·第二步触地",
+      "file": "river_town_cast.png",
+      "rect": [
+        1125,
+        1396,
+        113,
+        238
+      ],
+      "pivot": [
+        51.4,
+        238
+      ],
+      "displayHeight": 119.0,
+      "category": "support"
+    },
+    {
+      "id": "grain_keeper_walk_5",
+      "name_zh": "禾婶·第二步承重",
+      "file": "river_town_cast.png",
+      "rect": [
+        1246,
+        1396,
+        105,
+        240
+      ],
+      "pivot": [
+        51.9,
+        240
+      ],
+      "displayHeight": 120.0,
+      "category": "support"
+    },
+    {
+      "id": "grain_keeper_walk_6",
+      "name_zh": "禾婶·第二步过步",
+      "file": "river_town_cast.png",
+      "rect": [
+        1359,
+        1396,
+        105,
+        239
+      ],
+      "pivot": [
+        51.9,
+        239
+      ],
+      "displayHeight": 119.5,
+      "category": "support"
+    },
+    {
+      "id": "grain_keeper_walk_7",
+      "name_zh": "禾婶·第二步前伸",
+      "file": "river_town_cast.png",
+      "rect": [
+        1472,
+        1396,
+        120,
+        237
+      ],
+      "pivot": [
+        52.5,
+        237
+      ],
+      "displayHeight": 118.5,
+      "category": "support"
+    },
+    {
+      "id": "ferryman_walk_0",
+      "name_zh": "周叔·第一步触地",
+      "file": "river_town_cast.png",
+      "rect": [
+        1600,
+        1396,
+        148,
+        244
+      ],
+      "pivot": [
+        68.6,
+        244
+      ],
+      "displayHeight": 122.0,
+      "category": "support"
+    },
+    {
+      "id": "ferryman_walk_1",
+      "name_zh": "周叔·第一步承重",
+      "file": "river_town_cast.png",
+      "rect": [
+        1756,
+        1396,
+        146,
+        244
+      ],
+      "pivot": [
+        67.0,
+        244
+      ],
+      "displayHeight": 122.0,
+      "category": "support"
+    },
+    {
+      "id": "ferryman_walk_2",
+      "name_zh": "周叔·第一步过步",
+      "file": "river_town_cast.png",
+      "rect": [
+        1910,
+        1396,
+        144,
+        242
+      ],
+      "pivot": [
+        66.4,
+        242
+      ],
+      "displayHeight": 121.0,
+      "category": "support"
+    },
+    {
+      "id": "ferryman_walk_3",
+      "name_zh": "周叔·第一步前伸",
+      "file": "river_town_cast.png",
+      "rect": [
+        2062,
+        1396,
+        144,
+        242
+      ],
+      "pivot": [
+        67.5,
+        242
+      ],
+      "displayHeight": 121.0,
+      "category": "support"
+    },
+    {
+      "id": "ferryman_walk_4",
+      "name_zh": "周叔·第二步触地",
+      "file": "river_town_cast.png",
+      "rect": [
+        2214,
+        1396,
+        145,
+        241
+      ],
+      "pivot": [
+        68.0,
+        241
+      ],
+      "displayHeight": 120.5,
+      "category": "support"
+    },
+    {
+      "id": "ferryman_walk_5",
+      "name_zh": "周叔·第二步承重",
+      "file": "river_town_cast.png",
+      "rect": [
+        8,
+        1660,
+        144,
+        244
+      ],
+      "pivot": [
+        66.4,
+        244
+      ],
+      "displayHeight": 122.0,
+      "category": "support"
+    },
+    {
+      "id": "ferryman_walk_6",
+      "name_zh": "周叔·第二步过步",
+      "file": "river_town_cast.png",
+      "rect": [
+        160,
+        1660,
+        142,
+        242
+      ],
+      "pivot": [
+        65.9,
+        242
+      ],
+      "displayHeight": 121.0,
+      "category": "support"
+    },
+    {
+      "id": "ferryman_walk_7",
+      "name_zh": "周叔·第二步前伸",
+      "file": "river_town_cast.png",
+      "rect": [
+        310,
+        1660,
+        145,
+        241
+      ],
+      "pivot": [
+        67.0,
+        241
+      ],
+      "displayHeight": 120.5,
+      "category": "support"
+    },
+    {
+      "id": "teacher_walk_0",
+      "name_zh": "沈先生·第一步触地",
+      "file": "river_town_cast.png",
+      "rect": [
+        463,
+        1660,
+        121,
+        241
+      ],
+      "pivot": [
+        54.2,
+        241
+      ],
+      "displayHeight": 120.5,
+      "category": "support"
+    },
+    {
+      "id": "teacher_walk_1",
+      "name_zh": "沈先生·第一步承重",
+      "file": "river_town_cast.png",
+      "rect": [
+        592,
+        1660,
+        124,
+        241
+      ],
+      "pivot": [
+        56.4,
+        241
+      ],
+      "displayHeight": 120.5,
+      "category": "support"
+    },
+    {
+      "id": "teacher_walk_2",
+      "name_zh": "沈先生·第一步过步",
+      "file": "river_town_cast.png",
+      "rect": [
+        724,
+        1660,
+        129,
+        241
+      ],
+      "pivot": [
+        61.8,
+        241
+      ],
+      "displayHeight": 120.5,
+      "category": "support"
+    },
+    {
+      "id": "teacher_walk_3",
+      "name_zh": "沈先生·第一步前伸",
+      "file": "river_town_cast.png",
+      "rect": [
+        861,
+        1660,
+        145,
+        243
+      ],
+      "pivot": [
+        68.3,
+        243
+      ],
+      "displayHeight": 121.5,
+      "category": "support"
+    },
+    {
+      "id": "teacher_walk_4",
+      "name_zh": "沈先生·第二步触地",
+      "file": "river_town_cast.png",
+      "rect": [
+        1014,
+        1660,
+        138,
+        242
+      ],
+      "pivot": [
+        63.4,
+        242
+      ],
+      "displayHeight": 121.0,
+      "category": "support"
+    },
+    {
+      "id": "teacher_walk_5",
+      "name_zh": "沈先生·第二步承重",
+      "file": "river_town_cast.png",
+      "rect": [
+        1160,
+        1660,
+        125,
+        243
+      ],
+      "pivot": [
+        58.0,
+        243
+      ],
+      "displayHeight": 121.5,
+      "category": "support"
+    },
+    {
+      "id": "teacher_walk_6",
+      "name_zh": "沈先生·第二步过步",
+      "file": "river_town_cast.png",
+      "rect": [
+        1293,
+        1660,
+        127,
+        243
+      ],
+      "pivot": [
+        60.7,
+        243
+      ],
+      "displayHeight": 121.5,
+      "category": "support"
+    },
+    {
+      "id": "teacher_walk_7",
+      "name_zh": "沈先生·第二步前伸",
+      "file": "river_town_cast.png",
+      "rect": [
+        1428,
+        1660,
+        132,
+        244
+      ],
+      "pivot": [
+        62.4,
+        244
+      ],
+      "displayHeight": 122.0,
+      "category": "support"
+    },
+    {
+      "id": "child_walk_0",
+      "name_zh": "阿绫·第一步触地",
+      "file": "river_town_cast.png",
+      "rect": [
+        1568,
+        1660,
+        146,
+        192
+      ],
+      "pivot": [
+        54.5,
+        192
+      ],
+      "displayHeight": 96.0,
+      "category": "support"
+    },
+    {
+      "id": "child_walk_1",
+      "name_zh": "阿绫·第一步承重",
+      "file": "river_town_cast.png",
+      "rect": [
+        1722,
+        1660,
+        140,
+        192
+      ],
+      "pivot": [
+        50.0,
+        192
+      ],
+      "displayHeight": 96.0,
+      "category": "support"
+    },
+    {
+      "id": "child_walk_2",
+      "name_zh": "阿绫·第一步过步",
+      "file": "river_town_cast.png",
+      "rect": [
+        1870,
+        1660,
+        140,
+        190
+      ],
+      "pivot": [
+        53.6,
+        190
+      ],
+      "displayHeight": 95.0,
+      "category": "support"
+    },
+    {
+      "id": "child_walk_3",
+      "name_zh": "阿绫·第一步前伸",
+      "file": "river_town_cast.png",
+      "rect": [
+        2018,
+        1660,
+        139,
+        190
+      ],
+      "pivot": [
+        54.0,
+        190
+      ],
+      "displayHeight": 95.0,
+      "category": "support"
+    },
+    {
+      "id": "child_walk_4",
+      "name_zh": "阿绫·第二步触地",
+      "file": "river_town_cast.png",
+      "rect": [
+        2165,
+        1660,
+        146,
+        192
+      ],
+      "pivot": [
+        54.5,
+        192
+      ],
+      "displayHeight": 96.0,
+      "category": "support"
+    },
+    {
+      "id": "child_walk_5",
+      "name_zh": "阿绫·第二步承重",
+      "file": "river_town_cast.png",
+      "rect": [
+        8,
+        1912,
+        140,
+        192
+      ],
+      "pivot": [
+        50.9,
+        192
+      ],
+      "displayHeight": 96.0,
+      "category": "support"
+    },
+    {
+      "id": "child_walk_6",
+      "name_zh": "阿绫·第二步过步",
+      "file": "river_town_cast.png",
+      "rect": [
+        156,
+        1912,
+        139,
+        190
+      ],
+      "pivot": [
+        52.2,
+        190
+      ],
+      "displayHeight": 95.0,
+      "category": "support"
+    },
+    {
+      "id": "child_walk_7",
+      "name_zh": "阿绫·第二步前伸",
+      "file": "river_town_cast.png",
+      "rect": [
+        303,
+        1912,
+        140,
+        188
+      ],
+      "pivot": [
+        53.6,
+        188
+      ],
+      "displayHeight": 94.0,
+      "category": "support"
+    },
+    {
+      "id": "craftsman_walk_0",
+      "name_zh": "陈墨·第一步触地",
+      "file": "river_town_cast.png",
+      "rect": [
+        451,
+        1912,
+        124,
+        246
+      ],
+      "pivot": [
+        49.9,
+        246
+      ],
+      "displayHeight": 123.0,
+      "category": "support"
+    },
+    {
+      "id": "craftsman_walk_1",
+      "name_zh": "陈墨·第一步承重",
+      "file": "river_town_cast.png",
+      "rect": [
+        583,
+        1912,
+        119,
+        245
+      ],
+      "pivot": [
+        47.3,
+        245
+      ],
+      "displayHeight": 122.5,
+      "category": "support"
+    },
+    {
+      "id": "craftsman_walk_2",
+      "name_zh": "陈墨·第一步过步",
+      "file": "river_town_cast.png",
+      "rect": [
+        710,
+        1912,
+        119,
+        246
+      ],
+      "pivot": [
+        48.3,
+        246
+      ],
+      "displayHeight": 123.0,
+      "category": "support"
+    },
+    {
+      "id": "craftsman_walk_3",
+      "name_zh": "陈墨·第一步前伸",
+      "file": "river_town_cast.png",
+      "rect": [
+        837,
+        1912,
+        119,
+        245
+      ],
+      "pivot": [
+        47.8,
+        245
+      ],
+      "displayHeight": 122.5,
+      "category": "support"
+    },
+    {
+      "id": "craftsman_walk_4",
+      "name_zh": "陈墨·第二步触地",
+      "file": "river_town_cast.png",
+      "rect": [
+        964,
+        1912,
+        118,
+        245
+      ],
+      "pivot": [
+        46.8,
+        245
+      ],
+      "displayHeight": 122.5,
+      "category": "support"
+    },
+    {
+      "id": "craftsman_walk_5",
+      "name_zh": "陈墨·第二步承重",
+      "file": "river_town_cast.png",
+      "rect": [
+        1090,
+        1912,
+        117,
+        247
+      ],
+      "pivot": [
+        46.8,
+        247
+      ],
+      "displayHeight": 123.5,
+      "category": "support"
+    },
+    {
+      "id": "craftsman_walk_6",
+      "name_zh": "陈墨·第二步过步",
+      "file": "river_town_cast.png",
+      "rect": [
+        1215,
+        1912,
+        127,
+        246
+      ],
+      "pivot": [
+        51.5,
+        246
+      ],
+      "displayHeight": 123.0,
+      "category": "support"
+    },
+    {
+      "id": "craftsman_walk_7",
+      "name_zh": "陈墨·第二步前伸",
+      "file": "river_town_cast.png",
+      "rect": [
+        1350,
+        1912,
+        120,
+        248
+      ],
+      "pivot": [
+        50.4,
+        248
+      ],
+      "displayHeight": 124.0,
+      "category": "support"
+    },
+    {
+      "id": "old_man_walk_0",
+      "name_zh": "老严·第一步触地",
+      "file": "river_town_cast.png",
+      "rect": [
+        1478,
+        1912,
+        145,
+        236
+      ],
+      "pivot": [
+        64.5,
+        236
+      ],
+      "displayHeight": 118.0,
+      "category": "support"
+    },
+    {
+      "id": "old_man_walk_1",
+      "name_zh": "老严·第一步承重",
+      "file": "river_town_cast.png",
+      "rect": [
+        1631,
+        1912,
+        140,
+        235
+      ],
+      "pivot": [
+        63.4,
+        235
+      ],
+      "displayHeight": 117.5,
+      "category": "support"
+    },
+    {
+      "id": "old_man_walk_2",
+      "name_zh": "老严·第一步过步",
+      "file": "river_town_cast.png",
+      "rect": [
+        1779,
+        1912,
+        139,
+        235
+      ],
+      "pivot": [
+        64.5,
+        235
+      ],
+      "displayHeight": 117.5,
+      "category": "support"
+    },
+    {
+      "id": "old_man_walk_3",
+      "name_zh": "老严·第一步前伸",
+      "file": "river_town_cast.png",
+      "rect": [
+        1926,
+        1912,
+        138,
+        235
+      ],
+      "pivot": [
+        66.1,
+        235
+      ],
+      "displayHeight": 117.5,
+      "category": "support"
+    },
+    {
+      "id": "old_man_walk_4",
+      "name_zh": "老严·第二步触地",
+      "file": "river_town_cast.png",
+      "rect": [
+        2072,
+        1912,
+        142,
+        235
+      ],
+      "pivot": [
+        64.5,
+        235
+      ],
+      "displayHeight": 117.5,
+      "category": "support"
+    },
+    {
+      "id": "old_man_walk_5",
+      "name_zh": "老严·第二步承重",
+      "file": "river_town_cast.png",
+      "rect": [
+        2222,
+        1912,
+        140,
+        234
+      ],
+      "pivot": [
+        62.9,
+        234
+      ],
+      "displayHeight": 117.0,
+      "category": "support"
+    },
+    {
+      "id": "old_man_walk_6",
+      "name_zh": "老严·第二步过步",
+      "file": "river_town_cast.png",
+      "rect": [
+        8,
+        2168,
+        141,
+        234
+      ],
+      "pivot": [
+        64.5,
+        234
+      ],
+      "displayHeight": 117.0,
+      "category": "support"
+    },
+    {
+      "id": "old_man_walk_7",
+      "name_zh": "老严·第二步前伸",
+      "file": "river_town_cast.png",
+      "rect": [
+        157,
+        2168,
+        140,
+        234
+      ],
+      "pivot": [
+        64.0,
+        234
+      ],
+      "displayHeight": 117.0,
+      "category": "support"
+    },
+    {
+      "id": "tea_woman_walk_0",
+      "name_zh": "茶婆·第一步触地",
+      "file": "river_town_cast.png",
+      "rect": [
+        305,
+        2168,
+        122,
+        235
+      ],
+      "pivot": [
+        63.9,
+        235
+      ],
+      "displayHeight": 117.5,
+      "category": "support"
+    },
+    {
+      "id": "tea_woman_walk_1",
+      "name_zh": "茶婆·第一步承重",
+      "file": "river_town_cast.png",
+      "rect": [
+        435,
+        2168,
+        110,
+        235
+      ],
+      "pivot": [
+        53.5,
+        235
+      ],
+      "displayHeight": 117.5,
+      "category": "support"
+    },
+    {
+      "id": "tea_woman_walk_2",
+      "name_zh": "茶婆·第一步过步",
+      "file": "river_town_cast.png",
+      "rect": [
+        553,
+        2168,
+        121,
+        235
+      ],
+      "pivot": [
+        59.8,
+        235
+      ],
+      "displayHeight": 117.5,
+      "category": "support"
+    },
+    {
+      "id": "tea_woman_walk_3",
+      "name_zh": "茶婆·第一步前伸",
+      "file": "river_town_cast.png",
+      "rect": [
+        682,
+        2168,
+        128,
+        236
+      ],
+      "pivot": [
+        56.7,
+        236
+      ],
+      "displayHeight": 118.0,
+      "category": "support"
+    },
+    {
+      "id": "tea_woman_walk_4",
+      "name_zh": "茶婆·第二步触地",
+      "file": "river_town_cast.png",
+      "rect": [
+        818,
+        2168,
+        111,
+        236
+      ],
+      "pivot": [
+        56.1,
+        236
+      ],
+      "displayHeight": 118.0,
+      "category": "support"
+    },
+    {
+      "id": "tea_woman_walk_5",
+      "name_zh": "茶婆·第二步承重",
+      "file": "river_town_cast.png",
+      "rect": [
+        937,
+        2168,
+        109,
+        236
+      ],
+      "pivot": [
+        53.0,
+        236
+      ],
+      "displayHeight": 118.0,
+      "category": "support"
+    },
+    {
+      "id": "tea_woman_walk_6",
+      "name_zh": "茶婆·第二步过步",
+      "file": "river_town_cast.png",
+      "rect": [
+        1054,
+        2168,
+        114,
+        236
+      ],
+      "pivot": [
+        56.1,
+        236
+      ],
+      "displayHeight": 118.0,
+      "category": "support"
+    },
+    {
+      "id": "tea_woman_walk_7",
+      "name_zh": "茶婆·第二步前伸",
+      "file": "river_town_cast.png",
+      "rect": [
+        1176,
+        2168,
+        125,
+        235
+      ],
+      "pivot": [
+        54.1,
+        235
+      ],
+      "displayHeight": 117.5,
+      "category": "support"
+    },
+    {
+      "id": "boat_hand_walk_0",
+      "name_zh": "船工·第一步触地",
+      "file": "river_town_cast.png",
+      "rect": [
+        1309,
+        2168,
+        122,
+        244
+      ],
+      "pivot": [
+        71.1,
+        244
+      ],
+      "displayHeight": 122.0,
+      "category": "support"
+    },
+    {
+      "id": "boat_hand_walk_1",
+      "name_zh": "船工·第一步承重",
+      "file": "river_town_cast.png",
+      "rect": [
+        1439,
+        2168,
+        129,
+        243
+      ],
+      "pivot": [
+        68.5,
+        243
+      ],
+      "displayHeight": 121.5,
+      "category": "support"
+    },
+    {
+      "id": "boat_hand_walk_2",
+      "name_zh": "船工·第一步过步",
+      "file": "river_town_cast.png",
+      "rect": [
+        1576,
+        2168,
+        134,
+        242
+      ],
+      "pivot": [
+        68.5,
+        242
+      ],
+      "displayHeight": 121.0,
+      "category": "support"
+    },
+    {
+      "id": "boat_hand_walk_3",
+      "name_zh": "船工·第一步前伸",
+      "file": "river_town_cast.png",
+      "rect": [
+        1718,
+        2168,
+        144,
+        242
+      ],
+      "pivot": [
+        72.2,
+        242
+      ],
+      "displayHeight": 121.0,
+      "category": "support"
+    },
+    {
+      "id": "boat_hand_walk_4",
+      "name_zh": "船工·第二步触地",
+      "file": "river_town_cast.png",
+      "rect": [
+        1870,
+        2168,
+        138,
+        243
+      ],
+      "pivot": [
+        70.6,
+        243
+      ],
+      "displayHeight": 121.5,
+      "category": "support"
+    },
+    {
+      "id": "boat_hand_walk_5",
+      "name_zh": "船工·第二步承重",
+      "file": "river_town_cast.png",
+      "rect": [
+        2016,
+        2168,
+        123,
+        243
+      ],
+      "pivot": [
+        68.0,
+        243
+      ],
+      "displayHeight": 121.5,
+      "category": "support"
+    },
+    {
+      "id": "boat_hand_walk_6",
+      "name_zh": "船工·第二步过步",
+      "file": "river_town_cast.png",
+      "rect": [
+        2147,
+        2168,
+        123,
+        243
+      ],
+      "pivot": [
+        67.0,
+        243
+      ],
+      "displayHeight": 121.5,
+      "category": "support"
+    },
+    {
+      "id": "boat_hand_walk_7",
+      "name_zh": "船工·第二步前伸",
+      "file": "river_town_cast.png",
+      "rect": [
+        8,
+        2420,
+        151,
+        242
+      ],
+      "pivot": [
+        78.4,
+        242
+      ],
+      "displayHeight": 121.0,
+      "category": "support"
+    },
+    {
+      "id": "azhao_idle_0",
+      "name_zh": "阿照·提灯待机·静立",
+      "file": "river_town_cast.png",
+      "rect": [
+        167,
+        2420,
+        162,
+        258
+      ],
+      "pivot": [
+        63.3,
+        258
+      ],
+      "displayHeight": 129.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_idle_1",
+      "name_zh": "阿照·提灯待机·吸气",
+      "file": "river_town_cast.png",
+      "rect": [
+        337,
+        2420,
+        160,
+        258
+      ],
+      "pivot": [
+        64.5,
+        258
+      ],
+      "displayHeight": 129.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_idle_2",
+      "name_zh": "阿照·提灯待机·微抬",
+      "file": "river_town_cast.png",
+      "rect": [
+        505,
+        2420,
+        160,
+        258
+      ],
+      "pivot": [
+        64.5,
+        258
+      ],
+      "displayHeight": 129.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_idle_3",
+      "name_zh": "阿照·提灯待机·舒展",
+      "file": "river_town_cast.png",
+      "rect": [
+        673,
+        2420,
+        163,
+        258
+      ],
+      "pivot": [
+        64.5,
+        258
+      ],
+      "displayHeight": 129.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_idle_4",
+      "name_zh": "阿照·提灯待机·静立",
+      "file": "river_town_cast.png",
+      "rect": [
+        844,
+        2420,
+        163,
+        257
+      ],
+      "pivot": [
+        63.9,
+        257
+      ],
+      "displayHeight": 128.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_idle_5",
+      "name_zh": "阿照·提灯待机·呼气",
+      "file": "river_town_cast.png",
+      "rect": [
+        1015,
+        2420,
+        155,
+        257
+      ],
+      "pivot": [
+        64.5,
+        257
+      ],
+      "displayHeight": 128.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_idle_6",
+      "name_zh": "阿照·提灯待机·微收",
+      "file": "river_town_cast.png",
+      "rect": [
+        1178,
+        2420,
+        161,
+        257
+      ],
+      "pivot": [
+        64.5,
+        257
+      ],
+      "displayHeight": 128.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_idle_7",
+      "name_zh": "阿照·提灯待机·回稳",
+      "file": "river_town_cast.png",
+      "rect": [
+        1347,
+        2420,
+        157,
+        257
+      ],
+      "pivot": [
+        64.5,
+        257
+      ],
+      "displayHeight": 128.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_run_0",
+      "name_zh": "阿照·提灯跑步·第一步触地",
+      "file": "river_town_cast.png",
+      "rect": [
+        1512,
+        2420,
+        231,
+        222
+      ],
+      "pivot": [
+        106.8,
+        222
+      ],
+      "displayHeight": 111.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_run_1",
+      "name_zh": "阿照·提灯跑步·第一步承重",
+      "file": "river_town_cast.png",
+      "rect": [
+        1751,
+        2420,
+        230,
+        214
+      ],
+      "pivot": [
+        106.2,
+        214
+      ],
+      "displayHeight": 107.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_run_2",
+      "name_zh": "阿照·提灯跑步·第一步过步",
+      "file": "river_town_cast.png",
+      "rect": [
+        1989,
+        2420,
+        230,
+        224
+      ],
+      "pivot": [
+        105.5,
+        224
+      ],
+      "displayHeight": 112.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_run_3",
+      "name_zh": "阿照·提灯跑步·第一步前伸",
+      "file": "river_town_cast.png",
+      "rect": [
+        8,
+        2686,
+        239,
+        200
+      ],
+      "pivot": [
+        110.1,
+        200
+      ],
+      "displayHeight": 100.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_run_4",
+      "name_zh": "阿照·提灯跑步·第二步触地",
+      "file": "river_town_cast.png",
+      "rect": [
+        255,
+        2686,
+        229,
+        209
+      ],
+      "pivot": [
+        106.8,
+        209
+      ],
+      "displayHeight": 104.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_run_5",
+      "name_zh": "阿照·提灯跑步·第二步承重",
+      "file": "river_town_cast.png",
+      "rect": [
+        492,
+        2686,
+        230,
+        226
+      ],
+      "pivot": [
+        105.5,
+        226
+      ],
+      "displayHeight": 113.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_run_6",
+      "name_zh": "阿照·提灯跑步·第二步过步",
+      "file": "river_town_cast.png",
+      "rect": [
+        730,
+        2686,
+        229,
+        220
+      ],
+      "pivot": [
+        105.5,
+        220
+      ],
+      "displayHeight": 110.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_run_7",
+      "name_zh": "阿照·提灯跑步·第二步前伸",
+      "file": "river_town_cast.png",
+      "rect": [
+        967,
+        2686,
+        231,
+        222
+      ],
+      "pivot": [
+        108.2,
+        222
+      ],
+      "displayHeight": 111.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_carry_jump_cel_0",
+      "name_zh": "阿照·提灯跳跃·预备",
+      "file": "river_town_cast.png",
+      "rect": [
+        1206,
+        2686,
+        239,
+        236
+      ],
+      "pivot": [
+        98.9,
+        236
+      ],
+      "displayHeight": 118.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_carry_jump_cel_1",
+      "name_zh": "阿照·提灯跳跃·屈膝",
+      "file": "river_town_cast.png",
+      "rect": [
+        1453,
+        2686,
+        239,
+        205
+      ],
+      "pivot": [
+        97.5,
+        205
+      ],
+      "displayHeight": 102.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_carry_jump_cel_2",
+      "name_zh": "阿照·提灯跳跃·蹬地",
+      "file": "river_town_cast.png",
+      "rect": [
+        1700,
+        2686,
+        236,
+        230
+      ],
+      "pivot": [
+        99.6,
+        230
+      ],
+      "displayHeight": 115.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_carry_jump_cel_3",
+      "name_zh": "阿照·提灯跳跃·上升",
+      "file": "river_town_cast.png",
+      "rect": [
+        1944,
+        2686,
+        240,
+        215
+      ],
+      "pivot": [
+        102.4,
+        215
+      ],
+      "displayHeight": 107.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_carry_jump_cel_4",
+      "name_zh": "阿照·提灯跳跃·腾空",
+      "file": "river_town_cast.png",
+      "rect": [
+        8,
+        2930,
+        239,
+        208
+      ],
+      "pivot": [
+        101.7,
+        208
+      ],
+      "displayHeight": 104.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_carry_jump_cel_5",
+      "name_zh": "阿照·提灯跳跃·伸脚",
+      "file": "river_town_cast.png",
+      "rect": [
+        255,
+        2930,
+        235,
+        245
+      ],
+      "pivot": [
+        95.4,
+        245
+      ],
+      "displayHeight": 122.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_carry_jump_cel_6",
+      "name_zh": "阿照·提灯跳跃·触地屈膝",
+      "file": "river_town_cast.png",
+      "rect": [
+        498,
+        2930,
+        238,
+        225
+      ],
+      "pivot": [
+        96.8,
+        225
+      ],
+      "displayHeight": 112.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_carry_jump_cel_7",
+      "name_zh": "阿照·提灯跳跃·回稳",
+      "file": "river_town_cast.png",
+      "rect": [
+        744,
+        2930,
+        236,
+        223
+      ],
+      "pivot": [
+        95.4,
+        223
+      ],
+      "displayHeight": 111.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_carry_attack_cel_0",
+      "name_zh": "阿照·提灯攻击·预备",
+      "file": "river_town_cast.png",
+      "rect": [
+        988,
+        2930,
+        209,
+        219
+      ],
+      "pivot": [
+        94.5,
+        219
+      ],
+      "displayHeight": 109.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_carry_attack_cel_1",
+      "name_zh": "阿照·提灯攻击·移重心",
+      "file": "river_town_cast.png",
+      "rect": [
+        1205,
+        2930,
+        207,
+        219
+      ],
+      "pivot": [
+        91.4,
+        219
+      ],
+      "displayHeight": 109.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_carry_attack_cel_2",
+      "name_zh": "阿照·提灯攻击·收杆",
+      "file": "river_town_cast.png",
+      "rect": [
+        1420,
+        2930,
+        207,
+        218
+      ],
+      "pivot": [
+        90.8,
+        218
+      ],
+      "displayHeight": 109.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_carry_attack_cel_3",
+      "name_zh": "阿照·提灯攻击·送杆",
+      "file": "river_town_cast.png",
+      "rect": [
+        1635,
+        2930,
+        212,
+        215
+      ],
+      "pivot": [
+        91.4,
+        215
+      ],
+      "displayHeight": 107.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_carry_attack_cel_4",
+      "name_zh": "阿照·提灯攻击·出杆",
+      "file": "river_town_cast.png",
+      "rect": [
+        1855,
+        2930,
+        234,
+        221
+      ],
+      "pivot": [
+        89.6,
+        221
+      ],
+      "displayHeight": 110.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_carry_attack_cel_5",
+      "name_zh": "阿照·提灯攻击·顺势",
+      "file": "river_town_cast.png",
+      "rect": [
+        2097,
+        2930,
+        230,
+        220
+      ],
+      "pivot": [
+        90.2,
+        220
+      ],
+      "displayHeight": 110.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_carry_attack_cel_6",
+      "name_zh": "阿照·提灯攻击·收势",
+      "file": "river_town_cast.png",
+      "rect": [
+        8,
+        3183,
+        204,
+        219
+      ],
+      "pivot": [
+        93.9,
+        219
+      ],
+      "displayHeight": 109.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_carry_attack_cel_7",
+      "name_zh": "阿照·提灯攻击·回稳",
+      "file": "river_town_cast.png",
+      "rect": [
+        220,
+        3183,
+        210,
+        221
+      ],
+      "pivot": [
+        96.4,
+        221
+      ],
+      "displayHeight": 110.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_idle_cel_0",
+      "name_zh": "阿照·无灯待机·静立",
+      "file": "river_town_cast.png",
+      "rect": [
+        438,
+        3183,
+        101,
+        244
+      ],
+      "pivot": [
+        49.3,
+        244
+      ],
+      "displayHeight": 122.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_idle_cel_1",
+      "name_zh": "阿照·无灯待机·吸气",
+      "file": "river_town_cast.png",
+      "rect": [
+        547,
+        3183,
+        101,
+        244
+      ],
+      "pivot": [
+        49.9,
+        244
+      ],
+      "displayHeight": 122.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_idle_cel_2",
+      "name_zh": "阿照·无灯待机·微抬",
+      "file": "river_town_cast.png",
+      "rect": [
+        656,
+        3183,
+        101,
+        244
+      ],
+      "pivot": [
+        49.3,
+        244
+      ],
+      "displayHeight": 122.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_idle_cel_3",
+      "name_zh": "阿照·无灯待机·舒展",
+      "file": "river_town_cast.png",
+      "rect": [
+        765,
+        3183,
+        101,
+        244
+      ],
+      "pivot": [
+        49.9,
+        244
+      ],
+      "displayHeight": 122.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_idle_cel_4",
+      "name_zh": "阿照·无灯待机·静立",
+      "file": "river_town_cast.png",
+      "rect": [
+        874,
+        3183,
+        101,
+        244
+      ],
+      "pivot": [
+        49.9,
+        244
+      ],
+      "displayHeight": 122.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_idle_cel_5",
+      "name_zh": "阿照·无灯待机·呼气",
+      "file": "river_town_cast.png",
+      "rect": [
+        983,
+        3183,
+        101,
+        244
+      ],
+      "pivot": [
+        49.9,
+        244
+      ],
+      "displayHeight": 122.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_idle_cel_6",
+      "name_zh": "阿照·无灯待机·微收",
+      "file": "river_town_cast.png",
+      "rect": [
+        1092,
+        3183,
+        101,
+        244
+      ],
+      "pivot": [
+        49.3,
+        244
+      ],
+      "displayHeight": 122.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_idle_cel_7",
+      "name_zh": "阿照·无灯待机·回稳",
+      "file": "river_town_cast.png",
+      "rect": [
+        1201,
+        3183,
+        101,
+        244
+      ],
+      "pivot": [
+        49.9,
+        244
+      ],
+      "displayHeight": 122.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_walk_0",
+      "name_zh": "阿照·无灯行走·第一步触地",
+      "file": "river_town_cast.png",
+      "rect": [
+        1310,
+        3183,
+        132,
+        247
+      ],
+      "pivot": [
+        62.4,
+        247
+      ],
+      "displayHeight": 123.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_walk_1",
+      "name_zh": "阿照·无灯行走·第一步承重",
+      "file": "river_town_cast.png",
+      "rect": [
+        1450,
+        3183,
+        149,
+        244
+      ],
+      "pivot": [
+        61.3,
+        244
+      ],
+      "displayHeight": 122.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_walk_2",
+      "name_zh": "阿照·无灯行走·第一步过步",
+      "file": "river_town_cast.png",
+      "rect": [
+        1607,
+        3183,
+        134,
+        244
+      ],
+      "pivot": [
+        61.3,
+        244
+      ],
+      "displayHeight": 122.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_walk_3",
+      "name_zh": "阿照·无灯行走·第一步前伸",
+      "file": "river_town_cast.png",
+      "rect": [
+        1749,
+        3183,
+        147,
+        246
+      ],
+      "pivot": [
+        59.6,
+        246
+      ],
+      "displayHeight": 123.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_walk_4",
+      "name_zh": "阿照·无灯行走·第二步触地",
+      "file": "river_town_cast.png",
+      "rect": [
+        1904,
+        3183,
+        149,
+        241
+      ],
+      "pivot": [
+        60.2,
+        241
+      ],
+      "displayHeight": 120.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_walk_5",
+      "name_zh": "阿照·无灯行走·第二步承重",
+      "file": "river_town_cast.png",
+      "rect": [
+        2061,
+        3183,
+        130,
+        241
+      ],
+      "pivot": [
+        60.7,
+        241
+      ],
+      "displayHeight": 120.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_walk_6",
+      "name_zh": "阿照·无灯行走·第二步过步",
+      "file": "river_town_cast.png",
+      "rect": [
+        2199,
+        3183,
+        132,
+        241
+      ],
+      "pivot": [
+        60.7,
+        241
+      ],
+      "displayHeight": 120.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_walk_7",
+      "name_zh": "阿照·无灯行走·第二步前伸",
+      "file": "river_town_cast.png",
+      "rect": [
+        8,
+        3438,
+        146,
+        241
+      ],
+      "pivot": [
+        59.6,
+        241
+      ],
+      "displayHeight": 120.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_jump_cel_0",
+      "name_zh": "阿照·无灯跳跃·预备",
+      "file": "river_town_cast.png",
+      "rect": [
+        162,
+        3438,
+        157,
+        243
+      ],
+      "pivot": [
+        70.8,
+        243
+      ],
+      "displayHeight": 121.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_jump_cel_1",
+      "name_zh": "阿照·无灯跳跃·屈膝",
+      "file": "river_town_cast.png",
+      "rect": [
+        327,
+        3438,
+        160,
+        223
+      ],
+      "pivot": [
+        72.4,
+        223
+      ],
+      "displayHeight": 111.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_jump_cel_2",
+      "name_zh": "阿照·无灯跳跃·蹬地",
+      "file": "river_town_cast.png",
+      "rect": [
+        495,
+        3438,
+        176,
+        241
+      ],
+      "pivot": [
+        69.7,
+        241
+      ],
+      "displayHeight": 120.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_jump_cel_3",
+      "name_zh": "阿照·无灯跳跃·上升",
+      "file": "river_town_cast.png",
+      "rect": [
+        679,
+        3438,
+        162,
+        247
+      ],
+      "pivot": [
+        65.4,
+        247
+      ],
+      "displayHeight": 123.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_jump_cel_4",
+      "name_zh": "阿照·无灯跳跃·腾空",
+      "file": "river_town_cast.png",
+      "rect": [
+        849,
+        3438,
+        152,
+        187
+      ],
+      "pivot": [
+        64.9,
+        187
+      ],
+      "displayHeight": 93.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_jump_cel_5",
+      "name_zh": "阿照·无灯跳跃·伸脚",
+      "file": "river_town_cast.png",
+      "rect": [
+        1009,
+        3438,
+        155,
+        233
+      ],
+      "pivot": [
+        69.7,
+        233
+      ],
+      "displayHeight": 116.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_jump_cel_6",
+      "name_zh": "阿照·无灯跳跃·触地屈膝",
+      "file": "river_town_cast.png",
+      "rect": [
+        1172,
+        3438,
+        172,
+        208
+      ],
+      "pivot": [
+        83.1,
+        208
+      ],
+      "displayHeight": 104.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_jump_cel_7",
+      "name_zh": "阿照·无灯跳跃·回稳",
+      "file": "river_town_cast.png",
+      "rect": [
+        1352,
+        3438,
+        160,
+        217
+      ],
+      "pivot": [
+        74.5,
+        217
+      ],
+      "displayHeight": 108.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_attack_cel_0",
+      "name_zh": "阿照·无灯攻击·预备",
+      "file": "river_town_cast.png",
+      "rect": [
+        1520,
+        3438,
+        195,
+        212
+      ],
+      "pivot": [
+        93.4,
+        212
+      ],
+      "displayHeight": 106.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_attack_cel_1",
+      "name_zh": "阿照·无灯攻击·移重心",
+      "file": "river_town_cast.png",
+      "rect": [
+        1723,
+        3438,
+        178,
+        212
+      ],
+      "pivot": [
+        87.5,
+        212
+      ],
+      "displayHeight": 106.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_attack_cel_2",
+      "name_zh": "阿照·无灯攻击·收杆",
+      "file": "river_town_cast.png",
+      "rect": [
+        1909,
+        3438,
+        180,
+        212
+      ],
+      "pivot": [
+        88.8,
+        212
+      ],
+      "displayHeight": 106.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_attack_cel_3",
+      "name_zh": "阿照·无灯攻击·送杆",
+      "file": "river_town_cast.png",
+      "rect": [
+        2097,
+        3438,
+        202,
+        212
+      ],
+      "pivot": [
+        86.8,
+        212
+      ],
+      "displayHeight": 106.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_attack_cel_4",
+      "name_zh": "阿照·无灯攻击·出杆",
+      "file": "river_town_cast.png",
+      "rect": [
+        8,
+        3693,
+        249,
+        208
+      ],
+      "pivot": [
+        92.7,
+        208
+      ],
+      "displayHeight": 104.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_attack_cel_5",
+      "name_zh": "阿照·无灯攻击·顺势",
+      "file": "river_town_cast.png",
+      "rect": [
+        265,
+        3693,
+        241,
+        211
+      ],
+      "pivot": [
+        90.1,
+        211
+      ],
+      "displayHeight": 105.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_attack_cel_6",
+      "name_zh": "阿照·无灯攻击·收势",
+      "file": "river_town_cast.png",
+      "rect": [
+        514,
+        3693,
+        183,
+        214
+      ],
+      "pivot": [
+        89.4,
+        214
+      ],
+      "displayHeight": 107.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_unlit_attack_cel_7",
+      "name_zh": "阿照·无灯攻击·回稳",
+      "file": "river_town_cast.png",
+      "rect": [
+        705,
+        3693,
+        187,
+        214
+      ],
+      "pivot": [
+        87.5,
+        214
+      ],
+      "displayHeight": 107.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_climb_0",
+      "name_zh": "阿照·攀爬·左手上探",
+      "file": "river_town_cast.png",
+      "rect": [
+        900,
+        3693,
+        155,
+        285
+      ],
+      "pivot": [
+        62.7,
+        285
+      ],
+      "displayHeight": 142.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_climb_1",
+      "name_zh": "阿照·攀爬·左脚抬起",
+      "file": "river_town_cast.png",
+      "rect": [
+        1063,
+        3693,
+        150,
+        283
+      ],
+      "pivot": [
+        58.7,
+        283
+      ],
+      "displayHeight": 141.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_climb_2",
+      "name_zh": "阿照·攀爬·身体上移",
+      "file": "river_town_cast.png",
+      "rect": [
+        1221,
+        3693,
+        150,
+        285
+      ],
+      "pivot": [
+        58.7,
+        285
+      ],
+      "displayHeight": 142.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_climb_3",
+      "name_zh": "阿照·攀爬·左脚承重",
+      "file": "river_town_cast.png",
+      "rect": [
+        1379,
+        3693,
+        143,
+        287
+      ],
+      "pivot": [
+        65.1,
+        287
+      ],
+      "displayHeight": 143.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_climb_4",
+      "name_zh": "阿照·攀爬·右手上探",
+      "file": "river_town_cast.png",
+      "rect": [
+        1530,
+        3693,
+        146,
+        283
+      ],
+      "pivot": [
+        63.9,
+        283
+      ],
+      "displayHeight": 141.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_climb_5",
+      "name_zh": "阿照·攀爬·右脚抬起",
+      "file": "river_town_cast.png",
+      "rect": [
+        1684,
+        3693,
+        144,
+        282
+      ],
+      "pivot": [
+        63.3,
+        282
+      ],
+      "displayHeight": 141.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_climb_6",
+      "name_zh": "阿照·攀爬·身体上移",
+      "file": "river_town_cast.png",
+      "rect": [
+        1836,
+        3693,
+        143,
+        281
+      ],
+      "pivot": [
+        62.7,
+        281
+      ],
+      "displayHeight": 140.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_climb_7",
+      "name_zh": "阿照·攀爬·右脚承重",
+      "file": "river_town_cast.png",
+      "rect": [
+        1987,
+        3693,
+        142,
+        281
+      ],
+      "pivot": [
+        62.7,
+        281
+      ],
+      "displayHeight": 140.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_dodge_cel_0",
+      "name_zh": "阿照·闪避·预备",
+      "file": "river_town_cast.png",
+      "rect": [
+        2137,
+        3693,
+        170,
+        257
+      ],
+      "pivot": [
+        67.7,
+        257
+      ],
+      "displayHeight": 128.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_dodge_cel_1",
+      "name_zh": "阿照·闪避·压低重心",
+      "file": "river_town_cast.png",
+      "rect": [
+        8,
+        3988,
+        189,
+        252
+      ],
+      "pivot": [
+        93.3,
+        252
+      ],
+      "displayHeight": 126.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_dodge_cel_2",
+      "name_zh": "阿照·闪避·后脚发力",
+      "file": "river_town_cast.png",
+      "rect": [
+        205,
+        3988,
+        201,
+        251
+      ],
+      "pivot": [
+        106.1,
+        251
+      ],
+      "displayHeight": 125.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_dodge_cel_3",
+      "name_zh": "阿照·闪避·低身腾空",
+      "file": "river_town_cast.png",
+      "rect": [
+        414,
+        3988,
+        191,
+        235
+      ],
+      "pivot": [
+        90.9,
+        235
+      ],
+      "displayHeight": 117.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_dodge_cel_4",
+      "name_zh": "阿照·闪避·伸腿",
+      "file": "river_town_cast.png",
+      "rect": [
+        613,
+        3988,
+        185,
+        242
+      ],
+      "pivot": [
+        87.8,
+        242
+      ],
+      "displayHeight": 121.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_dodge_cel_5",
+      "name_zh": "阿照·闪避·前脚触地",
+      "file": "river_town_cast.png",
+      "rect": [
+        806,
+        3988,
+        194,
+        240
+      ],
+      "pivot": [
+        87.8,
+        240
+      ],
+      "displayHeight": 120.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_dodge_cel_6",
+      "name_zh": "阿照·闪避·屈膝缓冲",
+      "file": "river_town_cast.png",
+      "rect": [
+        1008,
+        3988,
+        195,
+        242
+      ],
+      "pivot": [
+        89.7,
+        242
+      ],
+      "displayHeight": 121.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_dodge_cel_7",
+      "name_zh": "阿照·闪避·回正",
+      "file": "river_town_cast.png",
+      "rect": [
+        1211,
+        3988,
+        172,
+        246
+      ],
+      "pivot": [
+        67.1,
+        246
+      ],
+      "displayHeight": 123.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_hang_cel_0",
+      "name_zh": "阿照·挂灯·提灯",
+      "file": "river_town_cast.png",
+      "rect": [
+        1391,
+        3988,
+        122,
+        257
+      ],
+      "pivot": [
+        30.1,
+        257
+      ],
+      "displayHeight": 128.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_hang_cel_1",
+      "name_zh": "阿照·挂灯·抬手",
+      "file": "river_town_cast.png",
+      "rect": [
+        1521,
+        3988,
+        126,
+        255
+      ],
+      "pivot": [
+        30.1,
+        255
+      ],
+      "displayHeight": 127.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_hang_cel_2",
+      "name_zh": "阿照·挂灯·举灯",
+      "file": "river_town_cast.png",
+      "rect": [
+        1655,
+        3988,
+        131,
+        255
+      ],
+      "pivot": [
+        37.0,
+        255
+      ],
+      "displayHeight": 127.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_hang_cel_3",
+      "name_zh": "阿照·挂灯·对准",
+      "file": "river_town_cast.png",
+      "rect": [
+        1794,
+        3988,
+        131,
+        264
+      ],
+      "pivot": [
+        35.8,
+        264
+      ],
+      "displayHeight": 132.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_hang_cel_4",
+      "name_zh": "阿照·挂灯·挂上",
+      "file": "river_town_cast.png",
+      "rect": [
+        1933,
+        3988,
+        131,
+        264
+      ],
+      "pivot": [
+        35.8,
+        264
+      ],
+      "displayHeight": 132.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_hang_cel_5",
+      "name_zh": "阿照·挂灯·松手",
+      "file": "river_town_cast.png",
+      "rect": [
+        2072,
+        3988,
+        132,
+        262
+      ],
+      "pivot": [
+        35.8,
+        262
+      ],
+      "displayHeight": 131.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_hang_cel_6",
+      "name_zh": "阿照·挂灯·收手",
+      "file": "river_town_cast.png",
+      "rect": [
+        2212,
+        3988,
+        132,
+        262
+      ],
+      "pivot": [
+        37.0,
+        262
+      ],
+      "displayHeight": 131.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_hang_cel_7",
+      "name_zh": "阿照·挂灯·回稳",
+      "file": "river_town_cast.png",
+      "rect": [
+        8,
+        4260,
+        131,
+        262
+      ],
+      "pivot": [
+        35.8,
+        262
+      ],
+      "displayHeight": 131.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_pull_cel_0",
+      "name_zh": "阿照·拉闸·扶稳",
+      "file": "river_town_cast.png",
+      "rect": [
+        147,
+        4260,
+        174,
+        244
+      ],
+      "pivot": [
+        70.3,
+        244
+      ],
+      "displayHeight": 122.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_pull_cel_1",
+      "name_zh": "阿照·拉闸·移重心",
+      "file": "river_town_cast.png",
+      "rect": [
+        329,
+        4260,
+        163,
+        241
+      ],
+      "pivot": [
+        68.5,
+        241
+      ],
+      "displayHeight": 120.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_pull_cel_2",
+      "name_zh": "阿照·拉闸·发力",
+      "file": "river_town_cast.png",
+      "rect": [
+        500,
+        4260,
+        162,
+        231
+      ],
+      "pivot": [
+        68.5,
+        231
+      ],
+      "displayHeight": 115.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_pull_cel_3",
+      "name_zh": "阿照·拉闸·下拉",
+      "file": "river_town_cast.png",
+      "rect": [
+        670,
+        4260,
+        162,
+        219
+      ],
+      "pivot": [
+        68.5,
+        219
+      ],
+      "displayHeight": 109.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_pull_cel_4",
+      "name_zh": "阿照·拉闸·稳住",
+      "file": "river_town_cast.png",
+      "rect": [
+        840,
+        4260,
+        165,
+        223
+      ],
+      "pivot": [
+        70.3,
+        223
+      ],
+      "displayHeight": 111.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_pull_cel_5",
+      "name_zh": "阿照·拉闸·回正",
+      "file": "river_town_cast.png",
+      "rect": [
+        1013,
+        4260,
+        164,
+        238
+      ],
+      "pivot": [
+        70.3,
+        238
+      ],
+      "displayHeight": 119.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_pull_cel_6",
+      "name_zh": "阿照·拉闸·收力",
+      "file": "river_town_cast.png",
+      "rect": [
+        1185,
+        4260,
+        170,
+        240
+      ],
+      "pivot": [
+        70.3,
+        240
+      ],
+      "displayHeight": 120.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_pull_cel_7",
+      "name_zh": "阿照·拉闸·回稳",
+      "file": "river_town_cast.png",
+      "rect": [
+        1363,
+        4260,
+        171,
+        240
+      ],
+      "pivot": [
+        69.1,
+        240
+      ],
+      "displayHeight": 120.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_hurt_cel_0",
+      "name_zh": "阿照·受击回稳·预备",
+      "file": "river_town_cast.png",
+      "rect": [
+        1542,
+        4260,
+        148,
+        250
+      ],
+      "pivot": [
+        61.9,
+        250
+      ],
+      "displayHeight": 125.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_hurt_cel_1",
+      "name_zh": "阿照·受击回稳·后仰",
+      "file": "river_town_cast.png",
+      "rect": [
+        1698,
+        4260,
+        141,
+        244
+      ],
+      "pivot": [
+        56.1,
+        244
+      ],
+      "displayHeight": 122.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_hurt_cel_2",
+      "name_zh": "阿照·受击回稳·后撤",
+      "file": "river_town_cast.png",
+      "rect": [
+        1847,
+        4260,
+        149,
+        229
+      ],
+      "pivot": [
+        66.2,
+        229
+      ],
+      "displayHeight": 114.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_hurt_cel_3",
+      "name_zh": "阿照·受击回稳·压低重心",
+      "file": "river_town_cast.png",
+      "rect": [
+        2004,
+        4260,
+        144,
+        210
+      ],
+      "pivot": [
+        67.7,
+        210
+      ],
+      "displayHeight": 105.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_hurt_cel_4",
+      "name_zh": "阿照·受击回稳·稳住",
+      "file": "river_town_cast.png",
+      "rect": [
+        2156,
+        4260,
+        151,
+        205
+      ],
+      "pivot": [
+        74.6,
+        205
+      ],
+      "displayHeight": 102.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_hurt_cel_5",
+      "name_zh": "阿照·受击回稳·抬身",
+      "file": "river_town_cast.png",
+      "rect": [
+        8,
+        4530,
+        150,
+        217
+      ],
+      "pivot": [
+        68.3,
+        217
+      ],
+      "displayHeight": 108.5,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_hurt_cel_6",
+      "name_zh": "阿照·受击回稳·收脚",
+      "file": "river_town_cast.png",
+      "rect": [
+        166,
+        4530,
+        143,
+        220
+      ],
+      "pivot": [
+        59.8,
+        220
+      ],
+      "displayHeight": 110.0,
+      "category": "azhao"
+    },
+    {
+      "id": "azhao_hurt_cel_7",
+      "name_zh": "阿照·受击回稳·回稳",
+      "file": "river_town_cast.png",
+      "rect": [
+        317,
+        4530,
+        139,
+        231
+      ],
+      "pivot": [
+        58.8,
+        231
+      ],
+      "displayHeight": 115.5,
+      "category": "azhao"
     }
   ],
   "animations": {
@@ -1757,18 +3525,18 @@
       "durationMs": [
         76,
         78,
+        100,
         135,
-        145,
-        175,
+        135,
         85,
         100
       ],
       "previewLift": [
         0,
         14,
-        66,
-        113,
-        76,
+        59,
+        98,
+        49,
         0,
         0
       ]
@@ -1785,9 +3553,19 @@
         "qiliang_walk_6",
         "qiliang_walk_7"
       ],
+      "durationMs": [
+        105,
+        95,
+        102,
+        103,
+        105,
+        95,
+        102,
+        103
+      ],
       "fps": 9,
-      "loop": true,
-      "stride": 58
+      "stride": 58,
+      "loop": true
     },
     "dupo_idle_walk": {
       "name_zh": "渡婆·行走",
@@ -1801,9 +3579,19 @@
         "dupo_idle_walk_6",
         "dupo_idle_walk_7"
       ],
+      "durationMs": [
+        105,
+        95,
+        102,
+        103,
+        105,
+        95,
+        102,
+        103
+      ],
       "fps": 9,
-      "loop": true,
-      "stride": 25
+      "stride": 59,
+      "loop": true
     },
     "grain_keeper_walk": {
       "name_zh": "禾婶／搬运工·行走",
@@ -1817,9 +3605,19 @@
         "grain_keeper_walk_6",
         "grain_keeper_walk_7"
       ],
+      "durationMs": [
+        105,
+        95,
+        102,
+        103,
+        105,
+        95,
+        102,
+        103
+      ],
       "fps": 9,
-      "loop": true,
-      "stride": 24
+      "stride": 55,
+      "loop": true
     },
     "ferryman_walk": {
       "name_zh": "周叔·行走",
@@ -1833,9 +3631,19 @@
         "ferryman_walk_6",
         "ferryman_walk_7"
       ],
+      "durationMs": [
+        105,
+        95,
+        102,
+        103,
+        105,
+        95,
+        102,
+        103
+      ],
       "fps": 9,
-      "loop": true,
-      "stride": 38
+      "stride": 56,
+      "loop": true
     },
     "teacher_walk": {
       "name_zh": "沈先生·行走",
@@ -1849,9 +3657,19 @@
         "teacher_walk_6",
         "teacher_walk_7"
       ],
+      "durationMs": [
+        105,
+        95,
+        102,
+        103,
+        105,
+        95,
+        102,
+        103
+      ],
       "fps": 9,
-      "loop": true,
-      "stride": 28
+      "stride": 56,
+      "loop": true
     },
     "child_walk": {
       "name_zh": "阿绫·行走",
@@ -1865,9 +3683,19 @@
         "child_walk_6",
         "child_walk_7"
       ],
+      "durationMs": [
+        105,
+        95,
+        102,
+        103,
+        105,
+        95,
+        102,
+        103
+      ],
       "fps": 9,
-      "loop": true,
-      "stride": 42
+      "stride": 44,
+      "loop": true
     },
     "craftsman_walk": {
       "name_zh": "陈墨·行走",
@@ -1881,9 +3709,19 @@
         "craftsman_walk_6",
         "craftsman_walk_7"
       ],
+      "durationMs": [
+        105,
+        95,
+        102,
+        103,
+        105,
+        95,
+        102,
+        103
+      ],
       "fps": 9,
-      "loop": true,
-      "stride": 37
+      "stride": 57,
+      "loop": true
     },
     "old_man_walk": {
       "name_zh": "老严·行走",
@@ -1897,9 +3735,19 @@
         "old_man_walk_6",
         "old_man_walk_7"
       ],
+      "durationMs": [
+        105,
+        95,
+        102,
+        103,
+        105,
+        95,
+        102,
+        103
+      ],
       "fps": 9,
-      "loop": true,
-      "stride": 30
+      "stride": 54,
+      "loop": true
     },
     "tea_woman_walk": {
       "name_zh": "茶婆·行走",
@@ -1913,9 +3761,19 @@
         "tea_woman_walk_6",
         "tea_woman_walk_7"
       ],
+      "durationMs": [
+        105,
+        95,
+        102,
+        103,
+        105,
+        95,
+        102,
+        103
+      ],
       "fps": 9,
-      "loop": true,
-      "stride": 24
+      "stride": 54,
+      "loop": true
     },
     "boat_hand_walk": {
       "name_zh": "船工·行走",
@@ -1929,9 +3787,411 @@
         "boat_hand_walk_6",
         "boat_hand_walk_7"
       ],
+      "durationMs": [
+        105,
+        95,
+        102,
+        103,
+        105,
+        95,
+        102,
+        103
+      ],
       "fps": 9,
+      "stride": 56,
+      "loop": true
+    },
+    "azhao_carry_idle": {
+      "name_zh": "阿照·提灯待机",
+      "frames": [
+        "azhao_idle_0",
+        "azhao_idle_1",
+        "azhao_idle_2",
+        "azhao_idle_3",
+        "azhao_idle_4",
+        "azhao_idle_5",
+        "azhao_idle_6",
+        "azhao_idle_7"
+      ],
+      "durationMs": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ],
       "loop": true,
-      "stride": 40
+      "supersedes": []
+    },
+    "azhao_carry_run": {
+      "name_zh": "阿照·提灯跑步",
+      "frames": [
+        "azhao_run_0",
+        "azhao_run_1",
+        "azhao_run_2",
+        "azhao_run_3",
+        "azhao_run_4",
+        "azhao_run_5",
+        "azhao_run_6",
+        "azhao_run_7"
+      ],
+      "durationMs": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true,
+      "supersedes": [],
+      "previewLift": [
+        1,
+        3,
+        7,
+        2,
+        1,
+        4,
+        7,
+        3
+      ]
+    },
+    "azhao_carry_jump": {
+      "name_zh": "阿照·提灯跳跃",
+      "frames": [
+        "azhao_carry_jump_cel_0",
+        "azhao_carry_jump_cel_1",
+        "azhao_carry_jump_cel_2",
+        "azhao_carry_jump_cel_3",
+        "azhao_carry_jump_cel_4",
+        "azhao_carry_jump_cel_5",
+        "azhao_carry_jump_cel_6",
+        "azhao_carry_jump_cel_7"
+      ],
+      "durationMs": [
+        92,
+        80,
+        72,
+        78,
+        105,
+        90,
+        95,
+        116
+      ],
+      "loop": false,
+      "supersedes": [
+        "azhao_jump_start",
+        "azhao_jump_apex",
+        "azhao_fall",
+        "azhao_land"
+      ],
+      "previewLift": [
+        0,
+        0,
+        9,
+        51,
+        91,
+        55,
+        0,
+        0
+      ]
+    },
+    "azhao_carry_attack": {
+      "name_zh": "阿照·提灯攻击",
+      "frames": [
+        "azhao_carry_attack_cel_0",
+        "azhao_carry_attack_cel_1",
+        "azhao_carry_attack_cel_2",
+        "azhao_carry_attack_cel_3",
+        "azhao_carry_attack_cel_4",
+        "azhao_carry_attack_cel_5",
+        "azhao_carry_attack_cel_6",
+        "azhao_carry_attack_cel_7"
+      ],
+      "durationMs": [
+        50,
+        44,
+        42,
+        38,
+        46,
+        40,
+        42,
+        58
+      ],
+      "loop": false,
+      "supersedes": [
+        "azhao_attack_windup",
+        "azhao_attack_strike",
+        "azhao_attack_recover"
+      ]
+    },
+    "azhao_unlit_idle": {
+      "name_zh": "阿照·无灯待机",
+      "frames": [
+        "azhao_unlit_idle_cel_0",
+        "azhao_unlit_idle_cel_1",
+        "azhao_unlit_idle_cel_2",
+        "azhao_unlit_idle_cel_3",
+        "azhao_unlit_idle_cel_4",
+        "azhao_unlit_idle_cel_5",
+        "azhao_unlit_idle_cel_6",
+        "azhao_unlit_idle_cel_7"
+      ],
+      "durationMs": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": true,
+      "supersedes": [
+        "azhao_unlit_idle"
+      ]
+    },
+    "azhao_unlit_walk": {
+      "name_zh": "阿照·无灯行走",
+      "frames": [
+        "azhao_unlit_walk_0",
+        "azhao_unlit_walk_1",
+        "azhao_unlit_walk_2",
+        "azhao_unlit_walk_3",
+        "azhao_unlit_walk_4",
+        "azhao_unlit_walk_5",
+        "azhao_unlit_walk_6",
+        "azhao_unlit_walk_7"
+      ],
+      "durationMs": [
+        105,
+        95,
+        102,
+        103,
+        105,
+        95,
+        102,
+        103
+      ],
+      "loop": true,
+      "supersedes": []
+    },
+    "azhao_unlit_jump": {
+      "name_zh": "阿照·无灯跳跃",
+      "frames": [
+        "azhao_unlit_jump_cel_0",
+        "azhao_unlit_jump_cel_1",
+        "azhao_unlit_jump_cel_2",
+        "azhao_unlit_jump_cel_3",
+        "azhao_unlit_jump_cel_4",
+        "azhao_unlit_jump_cel_5",
+        "azhao_unlit_jump_cel_6",
+        "azhao_unlit_jump_cel_7"
+      ],
+      "durationMs": [
+        92,
+        80,
+        72,
+        78,
+        105,
+        90,
+        95,
+        116
+      ],
+      "loop": false,
+      "supersedes": [
+        "azhao_unlit_jump",
+        "azhao_unlit_fall",
+        "azhao_unlit_land"
+      ],
+      "previewLift": [
+        0,
+        0,
+        9,
+        51,
+        91,
+        55,
+        0,
+        0
+      ]
+    },
+    "azhao_unlit_attack": {
+      "name_zh": "阿照·无灯攻击",
+      "frames": [
+        "azhao_unlit_attack_cel_0",
+        "azhao_unlit_attack_cel_1",
+        "azhao_unlit_attack_cel_2",
+        "azhao_unlit_attack_cel_3",
+        "azhao_unlit_attack_cel_4",
+        "azhao_unlit_attack_cel_5",
+        "azhao_unlit_attack_cel_6",
+        "azhao_unlit_attack_cel_7"
+      ],
+      "durationMs": [
+        50,
+        44,
+        42,
+        38,
+        46,
+        40,
+        42,
+        58
+      ],
+      "loop": false,
+      "supersedes": [
+        "azhao_unlit_attack_windup",
+        "azhao_unlit_attack"
+      ]
+    },
+    "azhao_climb": {
+      "name_zh": "阿照·攀爬",
+      "frames": [
+        "azhao_climb_0",
+        "azhao_climb_1",
+        "azhao_climb_2",
+        "azhao_climb_3",
+        "azhao_climb_4",
+        "azhao_climb_5",
+        "azhao_climb_6",
+        "azhao_climb_7"
+      ],
+      "durationMs": [
+        94,
+        94,
+        94,
+        94,
+        94,
+        94,
+        94,
+        94
+      ],
+      "loop": true,
+      "supersedes": []
+    },
+    "azhao_dodge": {
+      "name_zh": "阿照·闪避",
+      "frames": [
+        "azhao_dodge_cel_0",
+        "azhao_dodge_cel_1",
+        "azhao_dodge_cel_2",
+        "azhao_dodge_cel_3",
+        "azhao_dodge_cel_4",
+        "azhao_dodge_cel_5",
+        "azhao_dodge_cel_6",
+        "azhao_dodge_cel_7"
+      ],
+      "durationMs": [
+        70,
+        60,
+        53,
+        55,
+        58,
+        65,
+        70,
+        95
+      ],
+      "loop": false,
+      "supersedes": [
+        "azhao_dodge"
+      ],
+      "previewLift": [
+        0,
+        0,
+        7,
+        23,
+        15,
+        0,
+        0,
+        0
+      ]
+    },
+    "azhao_hang": {
+      "name_zh": "阿照·挂灯",
+      "frames": [
+        "azhao_hang_cel_0",
+        "azhao_hang_cel_1",
+        "azhao_hang_cel_2",
+        "azhao_hang_cel_3",
+        "azhao_hang_cel_4",
+        "azhao_hang_cel_5",
+        "azhao_hang_cel_6",
+        "azhao_hang_cel_7"
+      ],
+      "durationMs": [
+        90,
+        75,
+        75,
+        85,
+        120,
+        90,
+        75,
+        110
+      ],
+      "loop": false,
+      "supersedes": [
+        "azhao_hang"
+      ]
+    },
+    "azhao_pull": {
+      "name_zh": "阿照·拉闸",
+      "frames": [
+        "azhao_pull_cel_0",
+        "azhao_pull_cel_1",
+        "azhao_pull_cel_2",
+        "azhao_pull_cel_3",
+        "azhao_pull_cel_4",
+        "azhao_pull_cel_5",
+        "azhao_pull_cel_6",
+        "azhao_pull_cel_7"
+      ],
+      "durationMs": [
+        80,
+        75,
+        65,
+        85,
+        120,
+        90,
+        75,
+        100
+      ],
+      "loop": false,
+      "supersedes": [
+        "azhao_pull"
+      ]
+    },
+    "azhao_hurt": {
+      "name_zh": "阿照·受击回稳",
+      "frames": [
+        "azhao_hurt_cel_0",
+        "azhao_hurt_cel_1",
+        "azhao_hurt_cel_2",
+        "azhao_hurt_cel_3",
+        "azhao_hurt_cel_4",
+        "azhao_hurt_cel_5",
+        "azhao_hurt_cel_6",
+        "azhao_hurt_cel_7"
+      ],
+      "durationMs": [
+        70,
+        70,
+        70,
+        70,
+        85,
+        85,
+        90,
+        100
+      ],
+      "loop": false,
+      "supersedes": [
+        "azhao_hurt",
+        "azhao_recover"
+      ]
     }
   }
 }

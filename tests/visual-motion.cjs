@@ -22,7 +22,7 @@ const base=process.env.GAME_URL||'http://127.0.0.1:8774/';
     const atlas=await page.evaluate(()=>YuCharacterArt);
     const expectedFrames=atlas.animations.qiliang_follow_jump.frames;
     assert.equal(new Set(expectedFrames).size,7);
-    const walks=Object.entries(atlas.animations).filter(([id])=>id.endsWith('_walk'));
+    const walks=Object.entries(atlas.animations).filter(([id])=>id.endsWith('_walk')&&!id.startsWith('azhao_'));
     assert.equal(walks.length,10);
     for(const [id,action] of walks){
       assert.ok(animationNames.includes(id));
@@ -31,11 +31,26 @@ const base=process.env.GAME_URL||'http://127.0.0.1:8774/';
     assert.equal(await page.locator('#grid canvas[aria-label="七两·腾空屈膝"]').count(),0);
     await page.selectOption('#animSelect','ferryman_walk');
     await page.locator('#animFrame').evaluate(input=>{input.value='3';input.dispatchEvent(new Event('input'));});
-    await page.waitForFunction(()=>document.querySelector('#animPose').textContent==='3 / 8 · 周叔·右脚过步');
+    await page.waitForFunction(()=>document.querySelector('#animPose').textContent==='3 / 8 · 周叔·第一步过步');
     assert.equal(await page.locator('#animToggle').textContent(),'播放');
-    const dodge=atlas.frames.find(frame=>frame.id==='azhao_dodge');
-    assert.equal(await page.locator('canvas[aria-label="阿照·闪避"]').count(),1);
-    assert.notDeepEqual(dodge.rect,[976,1038,265,173]);
+    assert.equal(await page.locator('canvas[aria-label="阿照·闪避"]').count(),0);
+    const azhao=Object.entries(atlas.animations).filter(([id])=>id.startsWith('azhao_'));
+    assert.equal(azhao.length,13);
+    for(const [id,action] of azhao){
+      assert.ok(animationNames.includes(id));
+      assert.equal(new Set(action.frames).size,8);
+      assert.equal(action.durationMs.length,8);
+    }
+    await page.selectOption('#animSelect','boat_hand_walk');
+    assert.equal(await page.locator('#frameStrip button').count(),8);
+    await page.locator('#frameStrip button').nth(5).click();
+    await page.waitForFunction(()=>document.querySelector('#animPose').textContent.includes('6 / 8 · 船工'));
+    await page.waitForTimeout(100);
+    const [download]=await Promise.all([
+      page.waitForEvent('download'),
+      page.locator('#animDownload').click(),
+    ]);
+    assert.ok(download.suggestedFilename().endsWith('.png'));
     await page.setViewportSize({width:390,height:844});
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
     await page.setViewportSize({width:1280,height:800});
@@ -43,6 +58,7 @@ const base=process.env.GAME_URL||'http://127.0.0.1:8774/';
     await page.addInitScript(()=>{
       window.__qiliangFrames=[];
       window.__npcFrames={};
+      window.__azhaoFrames=[];
       window.__landingDust=0;
       window.__waterParticles=0;
       const draw=CanvasRenderingContext2D.prototype.drawImage;
@@ -52,6 +68,7 @@ const base=process.env.GAME_URL||'http://127.0.0.1:8774/';
           const frame=window.YuCharacterArt.frames.find(frame=>frame.rect[0]===args[1]&&frame.rect[1]===args[2]&&frame.rect[2]===args[3]&&frame.rect[3]===args[4]);
           if(frame?.id.startsWith('qiliang_'))window.__qiliangFrames.push({id:frame.id,y:this.getTransform().f});
           if(frame?.id.startsWith('ferryman_walk_'))window.__npcFrames[frame.id]=true;
+          if(frame?.id.startsWith('azhao_'))window.__azhaoFrames.push(frame.id);
         }
         return draw.apply(this,args);
       };
@@ -66,7 +83,7 @@ const base=process.env.GAME_URL||'http://127.0.0.1:8774/';
     await page.waitForFunction(()=>!document.getElementById('start').disabled);
     await page.locator('#start').click();
     await page.locator('#game').focus();
-    await page.waitForFunction(()=>window.__qiliangFrames.some(frame=>frame.id==='qiliang_idle'));
+    await page.waitForFunction(()=>window.__qiliangFrames.some(frame=>frame.id==='qiliang_stand'));
     await page.keyboard.down('Space');
     await page.waitForFunction(()=>window.__qiliangFrames.some(frame=>frame.id==='qiliang_jump_apex'));
     await page.keyboard.up('Space');
@@ -75,11 +92,20 @@ const base=process.env.GAME_URL||'http://127.0.0.1:8774/';
     const frames=await page.evaluate(()=>window.__qiliangFrames);
     const seen=frames.filter((frame,index)=>index===0||frame.id!==frames[index-1].id).map(frame=>frame.id);
     assert.deepEqual(seen.filter(id=>expectedFrames.includes(id)),expectedFrames);
-    const initialY=frames.find(frame=>frame.id==='qiliang_idle').y;
+    const initialY=frames.find(frame=>frame.id==='qiliang_stand').y;
     assert.ok(frames.some(frame=>frame.id==='qiliang_jump_apex'&&frame.y<initialY-24));
     assert.ok(frames.some(frame=>frame.id==='qiliang_land'&&Math.abs(frame.y-initialY)<1));
     assert.equal(await page.evaluate(()=>window.__waterParticles),0);
     await page.waitForFunction(()=>Object.keys(window.__npcFrames).length>=4);
+    const playerJump=atlas.animations.azhao_carry_jump.frames;
+    for(const index of [1,2,3,4,5,6,7]){
+      assert.ok((await page.evaluate(()=>window.__azhaoFrames)).includes(playerJump[index]));
+    }
+    await page.keyboard.press('KeyJ');
+    const attack=atlas.animations.azhao_carry_attack.frames;
+    await page.waitForFunction(last=>window.__azhaoFrames.includes(last),attack.at(-1));
+    const playerAttack=await page.evaluate(()=>window.__azhaoFrames.filter(id=>id.startsWith('azhao_carry_attack_cel_')));
+    assert.deepEqual([...new Set(playerAttack)],attack);
     assert.deepEqual(errors,[]);
     console.log(JSON.stringify({passed:true,jumpPhases:expectedFrames,walks:walks.length,landingDust:true,assetPage:true,errors:0}));
   }finally{
