@@ -41,13 +41,19 @@
   function drawPlatform(o,day){let art=o.art||'wood_dock';if(art==='wood_dock'&&['teahouse','bellroof','lowstreet'].includes(model.room))art='tile_roof';if(art==='wood_dock'&&model.room==='reedbank')art='rock_ledge';const material=art==='branch_platform'?'root':art==='rock_ledge'?'rock':art==='tile_roof'?'roof':'wood';platformSupport(o,material);const h=material==='root'?45:material==='rock'?56:material==='roof'?54:44;ctx.save();ctx.beginPath();ctx.rect(o.x-4,o.y-2,o.w+8,h+7);ctx.clip();texturedStrip(frames['terrain_'+material]?'terrain_'+material:art,o.x-4,o.y-2,o.w+8,h,.98);ctx.restore();ctx.strokeStyle=day?'#d8c893ba':'#a2bea691';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(o.x+3,o.y+.5);ctx.lineTo(o.x+o.w-3,o.y+.5);ctx.stroke();}
   function drawWater(x,y,w,depth,time){if(depth<=0||w<=0)return;ctx.save();ctx.beginPath();ctx.rect(x,y,w,depth);ctx.clip();const fill=ctx.createLinearGradient(0,y,0,y+Math.max(1,depth));fill.addColorStop(0,'#376467c7');fill.addColorStop(1,'#092d39f0');ctx.fillStyle=fill;ctx.fillRect(x,y,w,depth);for(let i=0;i<9;i++){ctx.strokeStyle=i===0?'#abc9bd9c':'#719c9440';ctx.lineWidth=i===0?1.5:1;ctx.beginPath();for(let j=0;j<=w;j+=9){const yy=y+i*9+Math.sin(j*.03+time*1.2+i*.7)*(i?1.1:1.9);j===0?ctx.moveTo(x+j,yy):ctx.lineTo(x+j,yy);}ctx.stroke();}const l=model.lampPoint();if(l.x>x-80&&l.x<x+w+80){for(let i=0;i<12;i++){const width=(25+i*4)*(1+Math.sin(time*1.7+i)*.2);ctx.strokeStyle=`rgba(224,191,119,${.14*(1-i/12)})`;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(l.x-width*.5+Math.sin(time+i)*5,y+7+i*6);ctx.lineTo(l.x+width*.5+Math.sin(time+i)*5,y+7+i*6);ctx.stroke();}}ctx.restore();}
   function phaseFrame(action,index,progress){
-    const keys=action.keyFrames||action.frames;
-    const id=keys[index];
-    const between=id+'_between';
-    return progress>=.5&&frames[between]?between:id;
+    const start=action.phaseStarts[index],count=action.phaseStarts[index+1]-start;
+    const duration=action.durationMs;
+    let total=0;
+    for(let i=start;i<start+count;i++)total+=duration[i];
+    let remaining=progress*total;
+    for(let i=start;i<start+count-1;i++){
+      remaining-=duration[i];
+      if(remaining<0)return action.frames[i];
+    }
+    return action.frames[start+count-1];
   }
   function gaitFrame(action,cycles){
-    const count=(action.keyFrames||action.frames).length;
+    const count=action.keyFrames.length;
     const phase=(cycles%1+1)%1*count;
     const index=Math.floor(phase);
     return phaseFrame(action,index,phase-index);
@@ -74,7 +80,7 @@
       return action.frames.at(-1);
     }
     if(p.climbing)return gaitFrame(actions.azhao_climb,climbPhase/actions.azhao_climb.keyFrames.length);
-    if(p.landingTimer>.02)return phaseFrame(jump,p.landingTimer>.082?6:7,(.16-p.landingTimer)/.078);
+    if(p.landingTimer>.02)return p.landingTimer>.082?phaseFrame(jump,6,(.16-p.landingTimer)/.078):phaseFrame(jump,7,0);
     if(p.invincible>.9){
       const cels=actions.azhao_hurt.frames;
       return cels[clamp(Math.floor((1.5-p.invincible)/.6*(cels.length-1))+1,1,cels.length-1)];
@@ -83,8 +89,7 @@
     if(Math.abs(p.vx)>45){
       return gaitFrame(actions[model.lamp?'azhao_unlit_walk':'azhao_carry_run'],runPhase);
     }
-    const cels=actions[state+'idle'].frames;
-    return cels[Math.floor(t*8)%cels.length];
+    return gaitFrame(actions[state+'idle'],t/.96);
   }
   function environment(t,foreground=false){
     const r=ROOMS[model.room],day=r.day,room=model.room,water=['ferry','reedbank','grain','ending','lowstreet'].includes(room);
@@ -151,7 +156,7 @@
       const launch=samples.find(sample=>sample.airborne);
       id=phaseFrame(jump,0,(time-launch.time)/.076);
     }else if(follower.landing>0){
-      id=phaseFrame(jump,follower.landing>.085?5:6,(.185-follower.landing)/.10);
+      id=follower.landing>.085?phaseFrame(jump,5,(.185-follower.landing)/.10):phaseFrame(jump,6,0);
     }else if(moving){
       const gait=actions.qiliang_walk;
       id=gaitFrame(gait,follower.distance/gait.stride);
@@ -211,7 +216,22 @@
     if(!r.day){const l=model.lampPoint(),radius=model.lightRadius();const light=ctx.createRadialGradient(l.x,l.y,20,l.x,l.y,radius);light.addColorStop(0,'#ffe5a32c');light.addColorStop(.55,'#eac97c0c');light.addColorStop(1,'#e4bf7400');ctx.fillStyle=light;ctx.fillRect(l.x-radius,l.y-radius,radius*2,radius*2);drawShadow(l,radius);if(r.groups&&r.groups.length){ctx.strokeStyle='#efdaa51c';ctx.lineWidth=1;ctx.setLineDash([2,18]);ctx.beginPath();ctx.arc(l.x,l.y,radius,0,TAU);ctx.stroke();ctx.setLineDash([]);}}
     for(const a of model.npcs||[])drawNPC(a,time,speaker);
     if(model.room==='ending'&&model.plan==='fast')drawFit('grain_sacks',605,590,65,50,.45);
-    const e=model.enemy;if(e&&e.hp>0){let id=e.state==='windup'?'river_beast_windup':e.state==='lunge'?'river_beast_lunge':e.state==='recover'?'river_beast_hurt':'river_beast_walk_'+(Math.floor(time*6)%4);drawFrame(id,e.x,e.y,.46,e.dir<0,e.invincible>0?.68:1);if(e.state==='windup'){ctx.strokeStyle='#d99669';ctx.lineWidth=2;ctx.beginPath();ctx.arc(e.x,e.y-50,35,0,Math.PI*2);ctx.stroke();}ctx.fillStyle='#071d24';ctx.fillRect(e.x-25,e.y-87,50,4);ctx.fillStyle='#92b8a5';ctx.fillRect(e.x-25,e.y-87,50*e.hp/3,4);}
+    const e=model.enemy;
+    if(e&&e.hp>0){
+      const {river_beast_attack:attack,river_beast_walk:walk}=window.YuCharacterArt.animations;
+      let id;
+      if(e.state==='windup')id=phaseFrame(attack,0,1-e.timer/.7);
+      else if(e.state==='lunge')id=phaseFrame(attack,1,(1-e.timer/.42)*.85);
+      else if(e.state==='recover')id=phaseFrame(attack,2,1-e.timer/(e.invincible>0?1.1:1));
+      else id=gaitFrame(walk,time*1.5);
+      const frame=frames[id];
+      drawFrame(id,e.x,e.y,frame.displayHeight/frame.rect[3],e.dir<0,e.invincible>0?.68:1);
+      if(e.state==='windup'){
+        ctx.strokeStyle='#d99669';ctx.lineWidth=2;ctx.beginPath();ctx.arc(e.x,e.y-50,35,0,Math.PI*2);ctx.stroke();
+      }
+      ctx.fillStyle='#071d24';ctx.fillRect(e.x-25,e.y-87,50,4);
+      ctx.fillStyle='#92b8a5';ctx.fillRect(e.x-25,e.y-87,50*e.hp/3,4);
+    }
     drawFollower(p,time,dt);
     drawExtra(time);drawActor(time);
     if(model.carryGrain)drawFit('grain_sacks',p.x+10*p.face,p.y-30,48,55);

@@ -5,8 +5,10 @@ from functools import lru_cache
 from pathlib import Path
 
 from PIL import Image
+import cv2
+import numpy as np
 
-from motion_inbetweens import adjust_head
+from motion_inbetweens import adjust_head, beast_pose, expand_motion
 from painted_motion import HEAD_MODELS, export_previews, export_zip, replace_motion
 
 
@@ -126,7 +128,34 @@ def build():
         add(entries, key, name, image, height, "support", foot)
     replace_motion(entries, animations, ART_SOURCE, add, RESIDENTS, grade_cloth)
 
-    sprite_width = 2400
+    beast_walk = [f"river_beast_walk_{i}" for i in range(4)]
+    beast_attack = ["river_beast_windup", "river_beast_lunge", "river_beast_hurt"]
+    for key, name in zip(beast_walk + beast_attack, ("踏地", "过步", "换脚", "前伸", "蓄势", "扑出", "回稳"), strict=True):
+        image = crop(key)
+        if key != "river_beast_hurt":
+            rgba = np.array(image)
+            _, labels, stats, _ = cv2.connectedComponentsWithStats(np.uint8(rgba[:, :, 3] > 0))
+            rgba[labels != 1 + np.argmax(stats[1:, cv2.CC_STAT_AREA]), 3] = 0
+            image = Image.fromarray(rgba)
+        add(entries, key, f"水兽·{name}", image, (image.getbbox()[3] - image.getbbox()[1]) * .46,
+            "enemy", *FRAMES[key]["pivot"])
+    animations["river_beast_walk"] = dict(name_zh="水兽·行走", frames=beast_walk, loop=True, durationMs=[166, 167] * 2)
+    expand_motion(entries, animations["river_beast_walk"], add, [2, 2, 2, 2])
+    by_id = {entry[0]: entry for entry in entries}
+    ids = []
+    for phase, key in enumerate(beast_attack):
+        _, name, image, pivot, _, _ = by_id[key]
+        ids.append(key)
+        for index, amount in enumerate(([.28, .59, .85, 1], [.38, .70, 1, .74], [.42, .77, 1, .68])[phase], 1):
+            sprite, hip, floor = beast_pose(image, pivot, phase, amount)
+            _, top, _, bottom = sprite.getbbox()
+            cel = f"{key}_between_{index}"
+            add(entries, cel, f"{name} {index + 1}", sprite, (bottom - top) * .46, "enemy", hip, floor)
+            ids.append(cel)
+    animations["river_beast_attack"] = dict(name_zh="水兽·攻击", frames=ids, loop=False,
+        keyFrames=beast_attack, phaseStarts=[0, 5, 10, 15], durationMs=[52] * 5 + [38] * 5 + [56] * 5)
+
+    sprite_width = 3800
     padding = 8
     x = y = padding
     row_height = 0
@@ -148,7 +177,7 @@ def build():
     sheet.save(ROOT / "assets/web" / ASSET.replace(".png", ".webp"), quality=88, method=6)
     metadata = {
         "image": "../../assets/" + ASSET,
-        "revision": "20261201-6",
+        "revision": "20261201-7",
         "size": list(sheet.size),
         "frames": [frame for frame, _ in placed],
         "animations": animations,

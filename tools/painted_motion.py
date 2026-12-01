@@ -6,7 +6,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from PIL import Image
 
-from motion_inbetweens import adjust_head, expand_motion
+from footwork import corrected_feet
+from motion_inbetweens import adjust_head, expand_motion, tuck_rear_leg
 
 
 WALK = ("第一步触地", "第一步承重", "第一步过步", "第一步前伸",
@@ -74,15 +75,24 @@ HEAD_MODELS = {
 # These gaps cross big silhouette changes. Preserve the original drawings
 # across them to avoid smearing boots, crossing limbs, or bending a prop.
 UNSAFE_GAPS = {
-    "qiliang_follow_jump": (4,), "qiliang_walk": (2, 7),
+    "qiliang_follow_jump": (5,), "qiliang_walk": (2, 7),
     "dupo_idle_walk": (6, 8), "grain_keeper_walk": (3, 7),
     "ferryman_walk": (2, 7, 8), "teacher_walk": (3, 5, 7),
     "child_walk": (2, 7), "craftsman_walk": (2, 6), "old_man_walk": (2, 5, 7, 8),
-    "tea_woman_walk": (2, 3, 8), "boat_hand_walk": (1, 2, 5, 7, 8),
+    "tea_woman_walk": (2, 3, 8), "boat_hand_walk": (5, 7, 8),
     "azhao_carry_run": (3, 4, 8), "azhao_carry_jump": (3, 7), "azhao_carry_attack": (6,),
     "azhao_unlit_walk": (3, 5, 6, 7), "azhao_unlit_jump": (1, 4, 5, 6),
-    "azhao_unlit_attack": (4,), "azhao_climb": (3,), "azhao_dodge": (3, 4, 7),
+    "azhao_unlit_attack": (3, 4), "azhao_climb": (3,), "azhao_dodge": (3, 4, 7),
     "azhao_hang": (1, 2, 7), "azhao_hurt": (3,),
+}
+
+# Individual inbetweens rejected during the strip review, indexed by phase and within the gap.
+REJECTED_CELS = {
+    "dupo_idle_walk": ((2, 1),),
+    "grain_keeper_walk": ((1, 2), (2, 2)),
+    "craftsman_walk": ((5, 2),),
+    "azhao_carry_jump": ((6, 3),),
+    "azhao_hurt": ((1, 2),),
 }
 
 AZHAO = {
@@ -111,13 +121,13 @@ AZHAO = {
 }
 
 
-def painted_frames(source, key, height, grade_cloth, indices=range(8)):
+def painted_frames(source, key, height, grade_cloth):
     with Image.open(source / (key + ".webp")) as sheet:
         width, row_height = sheet.size
         tile = width // 4
         row_height //= 2
         cels = []
-        for index in indices:
+        for index in range(8):
             row, col = divmod(index, 4)
             x = col * tile
             edges = CUTS.get((key, row), list(range(0, width + 1, tile)))
@@ -128,6 +138,7 @@ def painted_frames(source, key, height, grade_cloth, indices=range(8)):
             cels.append((cel.crop(box), x + HIPS.get(key, [180] * 8)[index] - edges[col] - box[0]))
     standing = STANDING_PIXELS.get(key, max(cel.height for cel, _ in cels))
     factor = 2 * height / standing
+    sprites = []
     for cel, hip in cels:
         sprite = cel.resize(tuple(round(value * factor) for value in cel.size), Image.Resampling.LANCZOS)
         hip = hip * factor
@@ -137,7 +148,8 @@ def painted_frames(source, key, height, grade_cloth, indices=range(8)):
             sprite, shift = adjust_head(sprite, hip + offset * 2, height * 2, ratio)
             hip += shift
         sprite = grade_cloth(sprite, round(height * .43), .36)
-        yield sprite, round(hip, 1)
+        sprites.append((sprite, hip))
+    yield from corrected_feet(key, sprites)
 
 
 def replace_motion(entries, animations, source, add, residents, grade_cloth):
@@ -145,12 +157,15 @@ def replace_motion(entries, animations, source, add, residents, grade_cloth):
             "qiliang_fall", "qiliang_land", "qiliang_jump_recover")
     animations["qiliang_follow_jump"] = {
         "name_zh": "七两·跟跳", "frames": jump, "loop": False,
-        "durationMs": [76, 78, 100, 135, 135, 85, 100],
-        "previewLift": [0, 14, 59, 98, 49, 0, 0],
+        "durationMs": [76, 78, 100, 119, 157, 100, 90],
+        "previewLift": [0, 12, 64, 98, 52, 0, 0],
     }
     jump_labels = ("蓄力", "蹬地", "上升收腿", "腾空", "下落伸脚", "触地屈膝", "回稳")
-    for frame_id, label, (cel, hip) in zip(("qiliang_stand", *jump), ("站立", *jump_labels),
-                                           painted_frames(source, "qiliang_follow_jump", 97, grade_cloth), strict=True):
+    jump_cels = list(painted_frames(source, "qiliang_follow_jump", 97, grade_cloth))
+    rising, pivot = jump_cels[3]
+    jump_cels[5] = jump_cels[4]
+    jump_cels[4] = tuck_rear_leg(rising, pivot), pivot
+    for frame_id, label, (cel, hip) in zip(("qiliang_stand", *jump), ("站立", *jump_labels), jump_cels, strict=True):
         add(entries, frame_id, f"七两·{label}", cel, cel.height / 2, "support", hip, cel.height)
 
     walks = {"qiliang": ("七两", 97, 58)}
@@ -180,11 +195,12 @@ def replace_motion(entries, animations, source, add, residents, grade_cloth):
             add(entries, frame_id, f"阿照·{title}·{label}", cel, cel.height / 2, "azhao", hip, cel.height)
 
     for action, animation in animations.items():
-        if action in ("azhao_carry_idle", "azhao_unlit_idle"):
-            continue
         skipped = UNSAFE_GAPS.get(action, ())
-        selected = set(range(len(animation["frames"]))) - {i - 1 for i in skipped}
-        expand_motion(entries, animation, add, selected)
+        target = 3 if action in ("boat_hand_walk", "azhao_carry_jump", "qiliang_follow_jump") else 2
+        samples = [0 if phase in skipped else target for phase in range(1, len(animation["frames"]) + 1)]
+        grounded = action.endswith(("_walk", "_idle", "_attack", "_pull", "_hang"))
+        leg_motion = action.endswith(("_walk", "_run", "_jump", "_climb", "_dodge", "_hurt"))
+        expand_motion(entries, animation, add, samples, grounded, REJECTED_CELS.get(action, ()), leg_motion)
 
 
 def export_zip(root, entries, metadata):
